@@ -32,9 +32,11 @@ public class RenderableElement {
     public final double direction; // mesh can be rotated.
     public final double zOffset; //mesh can be shifted up, due to min_height tag.
     private final Mesh mesh;
-    public final int building_passages; //number of building passages cut in this element, used mostly for testing.
-    public boolean isSelected;
 
+    public final int building_passages; //number of building passages cut in this element, used mostly for testing.
+    public final List<Mesh> subMeshes = new ArrayList<>();
+
+    public boolean isSelected;
 
     public final double physicalArea;
 
@@ -522,6 +524,13 @@ public class RenderableElement {
 
     public Mesh getMesh() {
         return this.mesh;
+    }
+
+    public List<Mesh> getMeshes() {
+        List<Mesh> all = new ArrayList<>();
+        all.add(mesh);
+        all.addAll(subMeshes);
+        return all;
     }
 	
     public static Mesh composeMesh(BuildingRecipe buildingRecipe){

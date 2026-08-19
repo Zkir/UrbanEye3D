@@ -1,6 +1,6 @@
 {
   "data_format" : 1,
-  "data_updated" : "20261127T193647Z",
+  "data_updated" : "20261128T193713Z",
   "project" : {
     "name" : "Urban Eye 3D",
     "description" : "JOSM plugin for 3D visualization of buildings",
@@ -82,6 +82,10 @@
     "key" : "amenity",
     "value" : "drinking_water",
     "description" : "A drinking water point, rendered as a 3D model (water column)."
+  }, {
+    "key" : "amenity",
+    "value" : "fountain",
+    "description" : "A fountain, rendered with animated procedural water jets."
   }, {
     "key" : "amenity",
     "value" : "grave_yard",
