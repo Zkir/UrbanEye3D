@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 04:00:24+0300\n"
+"POT-Creation-Date: 2026-11-29 01:57:08+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -183,7 +183,7 @@ msgstr ""
 msgid "Unknown tree species: {0}"
 msgstr ""
 
-#: src/main/java/ru/zkir/urbaneye3d/DialogWindow3D.java:57
+#: src/main/java/ru/zkir/urbaneye3d/DialogWindow3D.java:58
 #: src/main/java/ru/zkir/urbaneye3d/DialogWindow3D.java:60
 #: src/main/java/ru/zkir/urbaneye3d/UrbanEye3dPreferences.java:153
 msgid "Urban Eye 3D"

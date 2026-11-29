@@ -2,6 +2,18 @@
 
 ## Version 2.10.0 (Nov 28, 2026)
 
+## Nov 29, 2026
+
+* The 3D window now **updates only the neighbourhood of an edit**. Before, every change in the data rebuilt the whole scene;
+  now a change marks a dirty area (the bounding box of the changed objects, enlarged by 100 m in every direction),
+  and only the objects which touch that area are removed and rebuilt. Objects far away stay exactly as they were,
+  which is what makes the update of a big downloaded area affordable. The area also covers the **old** position of a moved
+  object, so a moved building leaves no ghost of itself behind.
+* This is a first, deliberately simple step. The known limitation of a distance-based area: an object which is logically
+  connected to the edited one but far away geographically (a long multipolygon, a very big building whose part was moved far away)
+  is only rebuilt while its own bounding box touches the area. A relation is always taken as a whole, which covers the common
+  cases; the next step is to derive the dirty area from the logical links between objects instead of from a distance.
+
 ## Nov 26, 2026
 
 * After the successful proof of concept (see Nov 25), **SeedThree library** has been integrated into the data pipeline, and the

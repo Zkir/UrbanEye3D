@@ -59,10 +59,12 @@ public class Scene {
     public static class SceneUpdate {
         final List<RenderableElement> renderableElements;
         final List<RenderableWire> renderableWires;
+        final Bounds dirtyBounds;
 
-        public SceneUpdate(List<RenderableElement> renderableElements, List<RenderableWire> renderableWires) {
+        public SceneUpdate(List<RenderableElement> renderableElements, List<RenderableWire> renderableWires, Bounds dirtyBounds) {
             this.renderableElements = renderableElements;
             this.renderableWires = renderableWires;
+            this.dirtyBounds = dirtyBounds;
         }
     }
 
@@ -91,29 +93,84 @@ public class Scene {
         return groundPlane;
     }
 
+    /**
+     * Puts the update into the scene.
+     *
+     * @param dirtyBounds the area the update was calculated for (see {@link #calculateUpdate(DataSet, Bounds)}):
+     *                    only the objects of this area are removed from the scene and replaced by the
+     *                    recalculated ones, everything outside stays untouched. null means the whole scene.
+     */
     public void applyUpdate(SceneUpdate update) {
-        renderableElements.clear();
-        renderableWires.clear();
-        objectCount = 0;
-        faceCount = 0;
+        if (update.dirtyBounds == null) {
+            renderableElements.clear();
+            renderableWires.clear();
+        } else if (update != null) {
+            //Primitives which took part in the update: one primitive may produce several objects
+            //(rings of a multipolygon, trees of a forest), so all of its objects are replaced as a whole,
+            //even those which lie slightly outside the dirty area.
+            Set<PrimitiveId> recalculated = new HashSet<>();
+            for (RenderableElement element : update.renderableElements) {
+                recalculated.add(element.primitiveId);
+            }
+            renderableElements.removeIf(element ->
+                    recalculated.contains(element.primitiveId) ||update.dirtyBounds.contains(element.origin));
+            renderableWires.removeIf(wire ->
+                    recalculated.contains(wire.primitive.getPrimitiveId()) || update.dirtyBounds.contains(wire.origin));
+        }
         if (update != null) {
             renderableElements.addAll(update.renderableElements);
             renderableWires.addAll(update.renderableWires);
-            objectCount = renderableElements.size() + renderableWires.size();
-            for (RenderableElement element : renderableElements) {
-                if (element.getMesh() != null && element.getMesh().faces != null) {
-                    faceCount += element.getMesh().faces.size();
-                }
+        }
+        recount();
+    }
+
+
+    /** Recalculates the statistics of the scene, O(number of objects). */
+    private void recount() {
+        objectCount = renderableElements.size() + renderableWires.size();
+        faceCount = 0;
+        for (RenderableElement element : renderableElements) {
+            if (element.getMesh() != null && element.getMesh().faces != null) {
+                faceCount += element.getMesh().faces.size();
             }
         }
+    }
 
+    /**
+     * Is the primitive to be recalculated, i.e. does it touch the dirty area (null area is everything)?
+     * A relation is always taken as a whole: its members may lie far outside the area,
+     * and an incomplete relation is not rendered at all.
+     */
+    private static boolean isInside(OsmPrimitive primitive, Bounds dirty) {
+        if (dirty == null) {
+            return true;
+        }
+        if (primitive instanceof Relation) {
+            for (RelationMember member : ((Relation) primitive).getMembers()) {
+                OsmPrimitive child = member.getMember();
+                if (child != null && isInside(child, dirty)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return dirty.intersects(primitive.getBBox());
     }
 
     public SceneUpdate calculateUpdate(DataSet dataSet) {
+        return calculateUpdate(dataSet, null);
+    }
+
+    /**
+     * Same, but only the primitives which touch the dirty area are taken into account:
+     * everything outside {@code dirty} (null is the whole world) is simply not looked at.
+     * Apply the result with {@link #applyUpdate(SceneUpdate, Bounds)} to keep the rest of the scene as it is.
+     */
+    public SceneUpdate calculateUpdate(DataSet dataSet, Bounds dirty) {
         List<RenderableElement> newElements = new ArrayList<>();
         List<RenderableWire> newWires = new ArrayList<>();
         if (dataSet == null){
-            return new SceneUpdate(newElements, newWires);
+            return new SceneUpdate(newElements, newWires, dirty);
         }
 
         // A map to cache the expensive-to-create Contour objects for each primitive.
@@ -199,7 +256,7 @@ public class Scene {
          */
         List<Way> passages = new ArrayList<>();
         for (Way way : dataSet.getWays()) {
-            if (BuildingPassage.isPassage(way) && !way.isIncomplete()) {
+            if (BuildingPassage.isPassage(way) && !way.isIncomplete() && isInside(way, dirty)) {
                 passages.add(way);
             }
         }
@@ -211,6 +268,12 @@ public class Scene {
         for (OsmPrimitive primitive : allCandidates) {
             if (partParents.containsValue(primitive)){
                 continue; //skip a building which became a parent of parts - its own parts replace its volume
+            }
+
+            if (!isInside(primitive, dirty)){
+                //If the object is outside the dirty area, it's creation should be skipped.
+                //TODO: is it the correct place for buildings/parts?
+                continue;
             }
 
             OsmPrimitive parent = partParents.get(primitive);
@@ -249,7 +312,7 @@ public class Scene {
         * Barriers
         */
         for (OsmPrimitive primitive : dataSet.allPrimitives()) {
-            if (isBuildingOrPart(primitive)){
+            if (isBuildingOrPart(primitive) || !isInside(primitive, dirty)){
                 continue;
             }
             if (primitive instanceof Way && primitive.hasKey("barrier")) {
@@ -298,7 +361,7 @@ public class Scene {
          * Trees, street furniture, and other objects (using AssetConfig).
          */
         for (Node node : dataSet.getNodes()) {
-            if (node.isDeleted() || alreadyRenderedPrimitiveIds.contains(node.getPrimitiveId())) {
+            if (node.isDeleted() || !isInside(node, dirty) || alreadyRenderedPrimitiveIds.contains(node.getPrimitiveId())) {
                 continue;
             }
 
@@ -512,7 +575,7 @@ public class Scene {
          * Power Lines (Wires)
          */
         for (Way way : dataSet.getWays()) {
-            if (way.isDeleted() || !way.hasKey("power")) continue;
+            if (way.isDeleted() || !way.hasKey("power") || !isInside(way, dirty)) continue;
             String power = way.get("power");
             if (!"line".equals(power) && !"minor_line".equals(power)) continue;
 
@@ -599,7 +662,7 @@ public class Scene {
             double minDist = (DEFAULT_TREE_HEIGHT / 3.0) / Math.sqrt(densityRatio);
 
             for (OsmPrimitive primitive : dataSet.allPrimitives()) {
-                if (primitive instanceof Node || !isPrimitiveComplete(primitive)) {
+                if (primitive instanceof Node || !isPrimitiveComplete(primitive) || !isInside(primitive, dirty)) {
                     continue;
                 }
 
@@ -678,7 +741,7 @@ public class Scene {
             }
         }
 		
-        return new SceneUpdate(newElements, newWires);
+        return new SceneUpdate(newElements, newWires, dirty);
     }
 
     /**

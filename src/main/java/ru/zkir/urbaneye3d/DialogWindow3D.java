@@ -20,6 +20,7 @@ import ru.zkir.urbaneye3d.josmactions.ResetCameraAction;
 import ru.zkir.urbaneye3d.josmactions.ToggleFakeAOAction;
 import ru.zkir.urbaneye3d.josmactions.ToggleSatelliteAction;
 import ru.zkir.urbaneye3d.josmactions.ToggleWireframeAction;
+import ru.zkir.urbaneye3d.utils.FlatEarth;
 
 import javax.swing.*;
 import java.awt.Cursor;
@@ -50,6 +51,9 @@ public class DialogWindow3D extends ToggleDialog
     private boolean isDestroyed = false;
     private final ExecutorService sceneUpdateExecutor = Executors.newSingleThreadExecutor();
     private Future<?> pendingSceneUpdate;
+
+    /** How wide the dirty area is around a changed object, in meters. */
+    private static final double DIRTY_MARGIN_M = 100.0;
 
     //private long lastDataChangedTimestamp = 0; //TODO: remove when no longer needed
 
@@ -172,6 +176,12 @@ public class DialogWindow3D extends ToggleDialog
         requestSceneUpdate(null);
     }
 
+    /**
+     * Recalculates the 3D scene.
+     *
+     * @param dirtyBounds area affected by the change (see {@link #calculateDirtyBounds});
+     *                    only this area is recalculated. null means "recalculate everything".
+     */
     public void requestSceneUpdate(Bounds dirtyBounds) {
         if (!this.isUpdateRequired() ){
             return;
@@ -186,7 +196,7 @@ public class DialogWindow3D extends ToggleDialog
         final DataSet dataSet = (listenedLayer != null) ? listenedLayer.getDataSet() : null;
         pendingSceneUpdate = sceneUpdateExecutor.submit(() -> {
             try {
-                final Scene.SceneUpdate update = scene3d.calculateUpdate(dataSet);
+                final Scene.SceneUpdate update = scene3d.calculateUpdate(dataSet, dirtyBounds);
                 SwingUtilities.invokeLater(() -> {
                     scene3d.applyUpdate(update);
                     renderer3D.repaint();
@@ -216,16 +226,33 @@ public class DialogWindow3D extends ToggleDialog
 
     /**
      * Calculates area which is affected by the given primitives.
-     * Should be called from change events
+     * Should be called from change events, before the scene is updated.
+     * Both positions of a moved object are covered: the new one comes from the primitive,
+     * the old one from the renderable element which is currently in the scene.
      * @param primitives list of changed primitives
-     * @return geographical bounds that are affected
+     * @return geographical bounds that are affected, enlarged by {@link #DIRTY_MARGIN_M} meters
      */
     private Bounds calculateDirtyBounds(List<? extends OsmPrimitive> primitives){
         var bbox = new BBox();
+        Set<PrimitiveId> changedIds = new HashSet<>();
         for (var primitive: primitives ){
             bbox.add(primitive.getBBox());
+            changedIds.add(primitive.getPrimitiveId());
+            //a moved node belongs to a way or a relation, and the scene object is built from that parent
+            for (OsmPrimitive referrer : primitive.getReferrers()) {
+                changedIds.add(referrer.getPrimitiveId());
+            }
         }
-        return new Bounds(bbox.getMinLat(), bbox.getMinLon(), bbox.getMaxLat(), bbox.getMaxLon());
+        for (RenderableElement element : scene3d.renderableElements) {
+            if (changedIds.contains(element.primitiveId)) {
+                bbox.add(element.origin);
+            }
+        }
+        Bounds bounds = new Bounds(bbox.getMinLat(), bbox.getMinLon(), bbox.getMaxLat(), bbox.getMaxLon());
+        double dLat = DIRTY_MARGIN_M / FlatEarth.GRAD_LENGTH_M;
+        double dLon = DIRTY_MARGIN_M / (Math.cos(Math.toRadians(bounds.getCenter().lat())) * FlatEarth.GRAD_LENGTH_M);
+        return new Bounds(bounds.getMinLat() - dLat, bounds.getMinLon() - dLon,
+                          bounds.getMaxLat() + dLat, bounds.getMaxLon() + dLon);
     }
 
 
@@ -261,7 +288,7 @@ public class DialogWindow3D extends ToggleDialog
         }
         lastDataChangedTimestamp = System.nanoTime();*/
 
-        requestSceneUpdate(calculateDirtyBounds(event.getPrimitives()) );
+        requestSceneUpdate(calculateDirtyBounds(event.getPrimitives()));
     }
 
     @Override
