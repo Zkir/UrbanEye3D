@@ -36,6 +36,7 @@ import java.awt.event.MouseWheelListener;
 import java.util.List;
 
 import static ru.zkir.urbaneye3d.UrbanEye3dPlugin.debugMsg;
+import static ru.zkir.urbaneye3d.utils.FlatEarth.GRAD_LENGTH_M;
 
 public class Renderer3D extends GLJPanel implements GLEventListener {
     private final Scene scene;
@@ -395,8 +396,8 @@ public class Renderer3D extends GLJPanel implements GLEventListener {
             LatLon tileCenter = tile.bounds.getCenter();
             double dx = tileCenter.lon() - mapCenter.lon();
             double dy = tileCenter.lat() - mapCenter.lat();
-            double transX = dx * cos_lat * 111320.0;
-            double transY = dy * 111320.0;
+            double transX = dx * GRAD_LENGTH_M * cos_lat;
+            double transY = dy * GRAD_LENGTH_M;
 
             Mesh tileMesh = tile.getMesh();
             Point3D minB = tileMesh.getMinBounds();
@@ -430,8 +431,8 @@ public class Renderer3D extends GLJPanel implements GLEventListener {
                 // Check distance visibility
                 double dxMap = element.origin.lon() - mapCenter.lon();
                 double dyMap = element.origin.lat() - mapCenter.lat();
-                double transX = dxMap * cos_lat * 111320.0;
-                double transY = dyMap * 111320.0;
+                double transX = dxMap * GRAD_LENGTH_M * cos_lat ;
+                double transY = dyMap * GRAD_LENGTH_M;
                 double transZ = element.zOffset;
 
                 // Real 3D distance from the camera eye
@@ -489,8 +490,8 @@ public class Renderer3D extends GLJPanel implements GLEventListener {
 
                 double dxMap = wire.origin.lon() - mapCenter.lon();
                 double dyMap = wire.origin.lat() - mapCenter.lat();
-                double transX = dxMap * cos_lat * 111320.0;
-                double transY = dyMap * 111320.0;
+                double transX = dxMap * GRAD_LENGTH_M * cos_lat;
+                double transY = dyMap * GRAD_LENGTH_M;
 
                 // Simple frustum check
                 Point3D pStart = wire.points.get(0);
@@ -875,8 +876,8 @@ public class Renderer3D extends GLJPanel implements GLEventListener {
 
             double dx = element.origin.lon() - mapCenter.lon();
             double dy = element.origin.lat() - mapCenter.lat();
-            double transX = dx * cos_lat * 111320.0;
-            double transY = dy * 111320.0;
+            double transX = dx * GRAD_LENGTH_M * cos_lat;
+            double transY = dy * GRAD_LENGTH_M;
             double transZ = element.zOffset;
             Point3D translation = new Point3D(transX, transY, transZ);
 
