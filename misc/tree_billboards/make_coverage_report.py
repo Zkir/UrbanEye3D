@@ -119,8 +119,20 @@ def main():
     total_top = sum(total for _, total, _, _, _ in top)
     covered_top = sum(total for _, total, _, p, _ in top if p)
     n_top_cov = sum(1 for _, _, _, p, _ in top if p)
-    covered_all = sum(total for _name, total, names in groups if best_match(names)[0])
+
+    # Position of every species in the ranking above, including the ones below the table. A
+    # preset serves the species its own Latin selects directly or as a synonym of it, so the
+    # rank of that species is the rank of the heaviest group the preset is used for.
+    ranked = []
+    for name, total, names in groups:
+        preset, _how = best_match(names)
+        ranked.append((preset, total, name))
+    covered_all = sum(total for preset, total, _name in ranked if preset)
     covered_pct = covered_all * 100.0 / total_all
+    rank_of = {}
+    for i, (preset, _total, _name) in enumerate(ranked, 1):
+        if preset:
+            rank_of.setdefault(preset["key"], i)
 
     # A preset gives a tree a species-specific texture only if its Latin binomial is in the
     # species database, which is also the set of the valid species of OSM tree data. The header
@@ -162,16 +174,16 @@ def main():
         out.append("")
         out.append("## All SeedThree presets, by OSM occurrences")
         out.append("")
-        out.append("| # | Latin | OSM occurrences | preset | biome / foliage | MapCSS rule | texture |")
+        out.append("| OSM rank | Latin | OSM occurrences | preset | biome / foliage | MapCSS rule | texture |")
         out.append("|---:|---|---:|---|---|---|---|")
         preset_rows = sorted(((sum(c for n, c in rows if match(n)[0] is p), p,
                                norm_key(p.get("latin") or p["name"])) for p in presets),
                              key=lambda x: -x[0])
-        for i, (osm_count, p, k) in enumerate(preset_rows, 1):
+        for osm_count, p, k in preset_rows:
             rule = "yes" if k in known else "no (not in tree_species.csv)"
             biome = f"{p.get('biome', '?')} / {p.get('foliageType', '?')}"
-            out.append(f"| {i} | {p.get('latin') or p['name']} | {osm_count} | `{p['key']}` "
-                       f"| {biome} | {rule} | {img(texture_of(p))} |")
+            out.append(f"| {rank_of.get(p['key'], '-')} | {p.get('latin') or p['name']} "
+                       f"| {osm_count} | `{p['key']}` | {biome} | {rule} | {img(texture_of(p))} |")
         out.append("")
         return out
 

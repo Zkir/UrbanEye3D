@@ -170,26 +170,26 @@ The 150 most popular species covers 88% of all the trees carrying a `species` ta
 
 ## All SeedThree presets, by OSM occurrences
 
-| # | Latin | OSM occurrences | preset | biome / foliage | MapCSS rule | texture |
+| OSM rank | Latin | OSM occurrences | preset | biome / foliage | MapCSS rule | texture |
 |---:|---|---:|---|---|---|---|
-| 1 | Acer rubrum | 17995 | `redMaple` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Acer_rubrum_01.png" width="128" alt="Acer_rubrum_01.png"> |
-| 2 | Prunus avium | 17051 | `cherry` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Prunus_avium_01.png" width="128" alt="Prunus_avium_01.png"> |
-| 3 | Liquidambar styraciflua | 14421 | `sweetgum` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Liquidambar_styraciflua_01.png" width="128" alt="Liquidambar_styraciflua_01.png"> |
-| 4 | Malus domestica | 9130 | `apple` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Malus_domestica_01.png" width="128" alt="Malus_domestica_01.png"> |
-| 5 | Liriodendron tulipifera | 6813 | `tulipPoplar` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Liriodendron_tulipifera_01.png" width="128" alt="Liriodendron_tulipifera_01.png"> |
-| 6 | Salix babylonica | 3610 | `weepingWillow` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Salix_babylonica_01.png" width="128" alt="Salix_babylonica_01.png"> |
-| 7 | Platanus occidentalis | 3511 | `americanSycamore` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Platanus_occidentalis_01.png" width="128" alt="Platanus_occidentalis_01.png"> |
-| 8 | Pseudotsuga menziesii | 2462 | `douglasFir` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Pseudotsuga_menziesii_01.png" width="128" alt="Pseudotsuga_menziesii_01.png"> |
-| 9 | Betula papyrifera | 2343 | `paperBirch` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Betula_papyrifera_01.png" width="128" alt="Betula_papyrifera_01.png"> |
-| 10 | Quercus alba | 2201 | `whiteOak` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Quercus_alba_01.png" width="128" alt="Quercus_alba_01.png"> |
-| 11 | Populus tremuloides | 1178 | `quakingAspen` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Populus_tremuloides_01.png" width="128" alt="Populus_tremuloides_01.png"> |
-| 12 | Cornus florida | 734 | `floweringDogwood` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Cornus_florida_01.png" width="128" alt="Cornus_florida_01.png"> |
-| 13 | Pinus taeda | 488 | `loblolly` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Pinus_taeda_01.png" width="128" alt="Pinus_taeda_01.png"> |
-| 14 | Fagus grandifolia | 197 | `americanBeech` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Fagus_grandifolia_01.png" width="128" alt="Fagus_grandifolia_01.png"> |
-| 15 | Pinus ponderosa | 197 | `pine` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Pinus_ponderosa_01.png" width="128" alt="Pinus_ponderosa_01.png"> |
-| 16 | Carnegiea gigantea | 24 | `saguaro` | desert / rosette | yes | <img src="../src/main/resources/textures/trees/Carnegiea_gigantea_01.png" width="128" alt="Carnegiea_gigantea_01.png"> |
-| 17 | Yucca brevifolia | 17 | `joshuaTree` | desert / rosette | yes | <img src="../src/main/resources/textures/trees/Yucca_brevifolia_01.png" width="128" alt="Yucca_brevifolia_01.png"> |
-| 18 | Larrea tridentata | 0 | `creosote` | desert / sprayClusters | no (not in tree_species.csv) | <img src="../src/main/resources/textures/trees/Larrea_tridentata_01.png" width="128" alt="Larrea_tridentata_01.png"> |
-| 19 | Coleogyne ramosissima | 0 | `blackbrush` | desert / sprayClusters | no (not in tree_species.csv) | <img src="../src/main/resources/textures/trees/Coleogyne_ramosissima_01.png" width="128" alt="Coleogyne_ramosissima_01.png"> |
-| 20 | Artemisia tridentata | 0 | `sagebrush` | desert / sprayClusters | no (not in tree_species.csv) | <img src="../src/main/resources/textures/trees/Artemisia_tridentata_01.png" width="128" alt="Artemisia_tridentata_01.png"> |
+| 26 | Acer rubrum | 17995 | `redMaple` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Acer_rubrum_01.png" width="128" alt="Acer_rubrum_01.png"> |
+| 28 | Prunus avium | 17051 | `cherry` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Prunus_avium_01.png" width="128" alt="Prunus_avium_01.png"> |
+| 33 | Liquidambar styraciflua | 14421 | `sweetgum` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Liquidambar_styraciflua_01.png" width="128" alt="Liquidambar_styraciflua_01.png"> |
+| 49 | Malus domestica | 9130 | `apple` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Malus_domestica_01.png" width="128" alt="Malus_domestica_01.png"> |
+| 63 | Liriodendron tulipifera | 6813 | `tulipPoplar` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Liriodendron_tulipifera_01.png" width="128" alt="Liriodendron_tulipifera_01.png"> |
+| 100 | Salix babylonica | 3610 | `weepingWillow` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Salix_babylonica_01.png" width="128" alt="Salix_babylonica_01.png"> |
+| 101 | Platanus occidentalis | 3511 | `americanSycamore` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Platanus_occidentalis_01.png" width="128" alt="Platanus_occidentalis_01.png"> |
+| 127 | Pseudotsuga menziesii | 2462 | `douglasFir` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Pseudotsuga_menziesii_01.png" width="128" alt="Pseudotsuga_menziesii_01.png"> |
+| 131 | Betula papyrifera | 2343 | `paperBirch` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Betula_papyrifera_01.png" width="128" alt="Betula_papyrifera_01.png"> |
+| 137 | Quercus alba | 2201 | `whiteOak` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Quercus_alba_01.png" width="128" alt="Quercus_alba_01.png"> |
+| 191 | Populus tremuloides | 1178 | `quakingAspen` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Populus_tremuloides_01.png" width="128" alt="Populus_tremuloides_01.png"> |
+| 250 | Cornus florida | 734 | `floweringDogwood` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Cornus_florida_01.png" width="128" alt="Cornus_florida_01.png"> |
+| 295 | Pinus taeda | 488 | `loblolly` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Pinus_taeda_01.png" width="128" alt="Pinus_taeda_01.png"> |
+| 433 | Fagus grandifolia | 197 | `americanBeech` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Fagus_grandifolia_01.png" width="128" alt="Fagus_grandifolia_01.png"> |
+| 434 | Pinus ponderosa | 197 | `pine` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Pinus_ponderosa_01.png" width="128" alt="Pinus_ponderosa_01.png"> |
+| 1249 | Carnegiea gigantea | 24 | `saguaro` | desert / rosette | yes | <img src="../src/main/resources/textures/trees/Carnegiea_gigantea_01.png" width="128" alt="Carnegiea_gigantea_01.png"> |
+| 1471 | Yucca brevifolia | 17 | `joshuaTree` | desert / rosette | yes | <img src="../src/main/resources/textures/trees/Yucca_brevifolia_01.png" width="128" alt="Yucca_brevifolia_01.png"> |
+| - | Larrea tridentata | 0 | `creosote` | desert / sprayClusters | no (not in tree_species.csv) | <img src="../src/main/resources/textures/trees/Larrea_tridentata_01.png" width="128" alt="Larrea_tridentata_01.png"> |
+| - | Coleogyne ramosissima | 0 | `blackbrush` | desert / sprayClusters | no (not in tree_species.csv) | <img src="../src/main/resources/textures/trees/Coleogyne_ramosissima_01.png" width="128" alt="Coleogyne_ramosissima_01.png"> |
+| - | Artemisia tridentata | 0 | `sagebrush` | desert / sprayClusters | no (not in tree_species.csv) | <img src="../src/main/resources/textures/trees/Artemisia_tridentata_01.png" width="128" alt="Artemisia_tridentata_01.png"> |
 
