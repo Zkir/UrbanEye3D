@@ -116,9 +116,25 @@ window.__bake = async (job) => {
     const cropW = Math.round((size * halfW) / iso);
     const cropH = Math.round((size * halfH) / iso);
     for (const v of Object.keys(baked)) {
-      window.__pix[v] = toB64(baked[v].albedo.data);
+      const a = baked[v].albedo;
+      // Upstream rev 253ee35+ returns {levels:[{data,width,height},...]} from the
+      // coverage-preserving mip chain, and its rows are now BOTTOM-first (three's
+      // DataTexture convention) where the old {data} form was top-first. Flip to
+      // top-first for sharp. Older revisions returned {data}, unflipped.
+      if (a.levels) {
+        const d = a.levels[0], b = d.data;
+        for (let y = 0, row = d.width * 4; y < (d.height >> 1); y++) {
+          const t = y * row, u = (d.height - 1 - y) * row;
+          for (let x = 0; x < row; x++) { const s = b[t + x]; b[t + x] = b[u + x]; b[u + x] = s; }
+        }
+        window.__pix[v] = toB64(b);
+      } else {
+        window.__pix[v] = toB64(a.data);
+      }
       for (const ch of Object.keys(baked[v])) {
-        if (ch !== 'albedo') baked[v][ch].data = null; // free the unused channels
+        if (ch === 'albedo') continue;
+        baked[v][ch].levels = null;
+        baked[v][ch].data = null; // free the unused channels
       }
     }
     disposeTree(root);
@@ -131,6 +147,9 @@ window.__bake = async (job) => {
         species, seed, size,
         realHeightMeters: +s.y.toFixed(3), realWidthMeters: +Math.max(s.x, s.z).toFixed(3),
         halfW: +halfW.toFixed(4), halfH: +halfH.toFixed(4), iso: +iso.toFixed(4),
+        // row (top-first) of the world y=0 ground line; some presets hang leaf cards
+        // below it and bake.mjs crops the texture bottom there,
+        groundPx: +(size * (iso + center.y) / (2 * iso)).toFixed(2),
         cropW, cropH,
         cropX: Math.round((size - cropW) / 2),
         cropY: Math.round((size - cropH) / 2),

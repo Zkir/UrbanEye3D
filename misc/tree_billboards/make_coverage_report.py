@@ -88,6 +88,19 @@ def main():
     syn = load_synonyms()
     known = load_master_keys()
 
+    # A preset gives a tree a species-specific texture only if its Latin binomial is in the
+    # species database, which is also the set of the valid species of OSM tree data. The header
+    # line of that file is loaded along with the species, so it is excluded here. Everything the
+    # report ranks and counts below is restricted to these names: a tag value that is not in
+    # tree_species.csv is a typo or a one-worder, the plugin can do nothing with it, and it would
+    # only inflate the ranking (there were more than 5000 such groups in the OSM statistics).
+    valid_species = known - {"species"}
+
+    def is_known_species(name, names):
+        """Does the plugin know this species: itself, one of its spellings or its accepted name?"""
+        return any(norm_key(candidate) in valid_species
+                   for candidate in [name] + [raw for raw, _count in names])
+
     def texture_of(p):
         t = f"{latin_slug(p.get('latin') or p['name'])}_01.png"
         return t if (DATA / t).exists() else ""
@@ -111,11 +124,19 @@ def main():
         return None, ""
 
     groups = group_by_synonyms(rows, load_accepted_species())
+    # Synonyms and spelling variants are merged first and only then filtered, so the occurrences
+    # of one and the same species stay added up in a single row.
+    known_groups = [(name, total, names) for name, total, names in groups
+                    if is_known_species(name, names)]
+    n_unknown_groups = len(groups) - len(known_groups)
+
     top = []
-    for name, total, names in groups[:args.top]:
+    for name, total, names in known_groups[:args.top]:
         p, how = best_match(names)
         top.append((name, total, names, p, how))
     total_all = sum(c for _, c in rows)
+    total_known = sum(total for _name, total, _names in known_groups)
+    unknown_trees = total_all - total_known
     total_top = sum(total for _, total, _, _, _ in top)
     covered_top = sum(total for _, total, _, p, _ in top if p)
     n_top_cov = sum(1 for _, _, _, p, _ in top if p)
@@ -124,20 +145,22 @@ def main():
     # preset serves the species its own Latin selects directly or as a synonym of it, so the
     # rank of that species is the rank of the heaviest group the preset is used for.
     ranked = []
-    for name, total, names in groups:
+    for name, total, names in known_groups:
         preset, _how = best_match(names)
         ranked.append((preset, total, name))
     covered_all = sum(total for preset, total, _name in ranked if preset)
-    covered_pct = covered_all * 100.0 / total_all
+    covered_pct = covered_all * 100.0 / total_known if total_known else 0.0
     rank_of = {}
     for i, (preset, _total, _name) in enumerate(ranked, 1):
         if preset:
             rank_of.setdefault(preset["key"], i)
+    # Occurrences a preset is responsible for, counted over the same known species as the ranking,
+    # so that the two tables of the report never disagree.
+    preset_trees = defaultdict(int)
+    for preset, total, _name in ranked:
+        if preset:
+            preset_trees[preset["key"]] += total
 
-    # A preset gives a tree a species-specific texture only if its Latin binomial is in the
-    # species database, which is also the set of the valid species of OSM tree data. The header
-    # line of that file is loaded along with the species, so it is excluded here.
-    valid_species = known - {"species"}
     textured = sum(1 for key, p in preset_key.items() if texture_of(p) and key in valid_species)
 
     def build_lines():
@@ -154,13 +177,17 @@ def main():
         out.append(f"Trees getting species-specific model from a SeedThree preset: <br />")
         out.append(bar(covered_pct))
         out.append(f"**{covered_pct:1.1f}%**")
-
         out.append("")
+        out.append(f"The share is counted over the **{total_known:,}** trees whose `species` value is "
+                   f"[a species the plugin knows](tree_species.md). The other {unknown_trees:,} trees carry a "
+                   f"value that is not in that list — {n_unknown_groups:,} more species names, mostly typos, "
+                   "one-worders and cultivars — and cannot get a species-specific model at all.")
        
         out.append("")
         out.append(f"## Top {len(top)} OSM species")
-        out.append(f"The {len(top)} most popular species covers "
-                   f"{total_top * 100 / total_all:.0f}% of all the trees carrying a `species` tag."
+        out.append(f"These {len(top)} are the most popular species among the ones the plugin knows. "
+                   f"They cover {total_top * 100 / total_known:.0f}% of the trees carrying a valid "
+                   f"`species` tag."
                    f" <br /> **{n_top_cov}** of these species have a preset, so within them "
                    f"**{covered_top * 100 / total_top:.0f}%** of the trees get a species-specific "
                    "model.")
@@ -173,10 +200,12 @@ def main():
                        f"{img(texture_of(p)) if p else ''} |")
         out.append("")
         out.append("## All SeedThree presets, by OSM occurrences")
+        out.append("Both the rank and the occurrences are counted over the known species, the very "
+                   "same set as in the table above, so the two tables cannot disagree.")
         out.append("")
         out.append("| OSM rank | Latin | OSM occurrences | preset | biome / foliage | MapCSS rule | texture |")
         out.append("|---:|---|---:|---|---|---|---|")
-        preset_rows = sorted(((sum(c for n, c in rows if match(n)[0] is p), p,
+        preset_rows = sorted(((preset_trees[p["key"]], p,
                                norm_key(p.get("latin") or p["name"])) for p in presets),
                              key=lambda x: -x[0])
         for osm_count, p, k in preset_rows:

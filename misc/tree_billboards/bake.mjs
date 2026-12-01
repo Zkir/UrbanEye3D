@@ -33,7 +33,7 @@ const argOf = (name, dflt = null) => {
 };
 const jobsFile = argOf('jobs');
 const listFile = argOf('list-species'); // dump SeedThree's own species registry and exit
-const OUT = (argOf('out', `${HARNESS}/out`) || '').replace(/\\/g, '/');
+const OUT = (argOf('out') || '').replace(/\\/g, '/'); // no default: the pipeline passes the stage dir
 const MANIFEST = argOf('manifest', `${OUT}/bake-manifest.json`).replace(/\\/g, '/');
 const FLAT_BG = argOf('flatten', null); // hex color => also write flattened previews
 if (!jobsFile && !listFile) {
@@ -41,7 +41,11 @@ if (!jobsFile && !listFile) {
   console.error('   or: node bake.mjs --list-species FILE  (writes SeedThree\'s species registry JSON, no baking)');
   process.exit(2);
 }
-fs.mkdirSync(OUT, { recursive: true });
+if (jobsFile && !OUT) {
+  console.error('--jobs requires --out DIR');
+  process.exit(2);
+}
+if (OUT) fs.mkdirSync(OUT, { recursive: true });
 
 const require = createRequire(`${SEEDTHREE}/package.json`);
 const sharp = require('sharp');
@@ -179,69 +183,176 @@ manifest.runAt = new Date().toISOString();
 
 let okCount = 0; let failCount = 0;
 for (const job of jobs) {
-  const size = job.size ?? spec.size ?? 512;
+  const size = job.size ?? spec.size ?? 512; // final texture long side, px
+  // Bake into a somewhat larger square raster so that after the silhouette crop the long
+  // side is >= size and only ever needs DOWN-scaling (never upscale, never blurry).
+  const bakeSize = Math.max(size, (Math.round(size * 1.25) + 1) & ~1);
   const views = job.views ?? [0];
-  const bakeJob = {
-    species: job.species, seed: job.seed, size, views,
-    controls: job.controls ?? {}, lod: job.lod ?? {},
-    dilate: job.dilate ?? spec.dilate ?? 4, margin: job.margin ?? spec.margin ?? 1.03,
-  };
-  let res;
-  try {
-    res = await evaluate(`window.__bake(${JSON.stringify(bakeJob)})`);
-  } catch (err) {
-    res = { ok: false, error: String(err).slice(0, 800) };
-  }
+  const baseMargin = job.margin ?? spec.margin ?? 1.03;
   const entry = {
     id: job.id, species: job.species, seed: job.seed,
-    controls: bakeJob.controls, lod: bakeJob.lod, size, views,
+    controls: job.controls ?? {}, lod: job.lod ?? {}, size, views,
     rev: seedthreeRev, bakedAt: new Date().toISOString(),
   };
-  if (!res?.ok) {
-    entry.error = res?.error ?? 'bake returned no result';
-    failCount += 1;
-    console.error(`FAIL ${job.id}: ${entry.error.split('\n')[0]}`);
-    manifest.entries[job.id] = entry;
-    continue;
-  }
-  entry.ms = res.ms;
-  entry.stats = res.stats;
-  Object.assign(entry, res.meta);
-
-  const alpha = { transparent: 0, mid: 0, high: 0, opaque: 0 };
-  for (const view of res.views) {
-    const name = res.views.length > 1 ? `${job.id}-${view}` : job.id;
-    const b64 = await evaluate(`window.__pixTake(${JSON.stringify(view)})`);
-    if (!b64) { entry.error = `missing pixels for view ${view}`; break; }
-    const raw = Buffer.from(b64, 'base64');
-    for (let y = res.meta.cropY; y < res.meta.cropY + res.meta.cropH; y++) {
-      for (let x = res.meta.cropX; x < res.meta.cropX + res.meta.cropW; x++) {
-        const a = raw[(y * size + x) * 4 + 3];
-        if (a === 0) alpha.transparent += 1;
-        else if (a <= 128) alpha.mid += 1;
-        else if (a < 255) alpha.high += 1;
-        else alpha.opaque += 1;
+  // Attempt 0: standard framing. If the silhouette comes out smaller than the final
+  // target, one retry rebakes the SAME job with a zoomed-in frustum (margin shrunk in
+  // proportion) so the raster resolves the tree at full target size — no upscaling.
+  let jobMargin = baseMargin;
+  let expanded = false, didZoom = false;
+  let res;
+  for (;;) {
+    const bakeJob = {
+      species: job.species, seed: job.seed, size: bakeSize, views,
+      controls: entry.controls, lod: entry.lod,
+      dilate: job.dilate ?? spec.dilate ?? 4, margin: jobMargin,
+    };
+    try {
+      res = await evaluate(`window.__bake(${JSON.stringify(bakeJob)})`);
+    } catch (err) {
+      res = { ok: false, error: String(err).slice(0, 800) };
+    }
+    if (!res?.ok) {
+      entry.error = res?.error ?? 'bake returned no result';
+      failCount += 1;
+      console.error(`FAIL ${job.id}: ${entry.error.split('\n')[0]}`);
+      manifest.entries[job.id] = entry;
+      break;
+    }
+    const shots = [];
+    let minLong = Infinity;
+    let maxOff = 0;
+    let errText = null;
+    for (const view of res.views) {
+      const b64 = await evaluate(`window.__pixTake(${JSON.stringify(view)})`);
+      if (!b64) { errText = `missing pixels for view ${view}`; break; }
+      const raw = Buffer.from(b64, 'base64');
+      // Crop: measure the baked frame's nonzero-alpha extent. Vertical: crop to the
+      // silhouette, so the bottom opaque row is the trunk base — the plugin puts the
+      // PNG's bottom edge on the ground, and the old geometry-bbox crop (+margin) left
+      // transparent bands and floating trees. Horizontal: do NOT follow the silhouette —
+      // keep the crop symmetric about the trunk axis (x = bakeSize/2): the two crossed
+      // billboard quads share one texture, and an off-centre trunk draws two trunks.
+      let top = bakeSize, bottom = -1, left = bakeSize, right = -1;
+      for (let y = 0; y < bakeSize; y++) {
+        for (let x = 0; x < bakeSize; x++) {
+          if (raw[(y * bakeSize + x) * 4 + 3] > 0) {
+            if (y < top) top = y;
+            if (y > bottom) bottom = y;
+            if (x < left) left = x;
+            if (x > right) right = x;
+          }
+        }
+      }
+      if (bottom < 0) { errText = 'fully transparent bake'; break; }
+      const edge = left === 0 || right === bakeSize - 1 || top === 0 || bottom === bakeSize - 1;
+      // Upstream quirk: some presets (Douglas fir, blackbrush, juniper...) hang branch /
+      // leaf cards below the world y=0 ground line. The plugin pins the texture's bottom
+      // edge to the ground, so crop at the GROUND LINE, not at the silhouette bottom -
+      // the dangling tips get trimmed and the trunk base lands exactly on the bottom row.
+      // (If nothing actually crosses the ground line - e.g. the frame bottom already sits
+      // above it - keep the silhouette bottom as before.)
+      const gp = Math.floor(res.meta.groundPx);
+      if (gp > top + 7 && gp < bottom && gp <= bakeSize - 1) {
+        for (let x = left; x <= right; x++) {
+          if (raw[(gp * bakeSize + x) * 4 + 3] > 0) { bottom = gp; break; }
+        }
+      }
+      const axis = bakeSize / 2;
+      const half = Math.max(right - axis + 1, axis - left);
+      const crop = { left: axis - half, top, width: half * 2, height: bottom - top + 1 };
+      // Zoom scales content about the frame centre, so the binding limit is the
+      // silhouette's biggest offset from that centre, not its own extent: the tree
+      // base sits at the bottom of the geometry box, well below centre.
+      const off = Math.max(bottom - axis + 1, axis - top, half);
+      minLong = Math.min(minLong, crop.width, crop.height);
+      maxOff = Math.max(maxOff, off);
+      shots.push({ view, raw, crop, edge });
+    }
+    if (errText) {
+      entry.error = errText;
+      failCount += 1;
+      console.error(`FAIL ${job.id}: ${errText}`);
+      manifest.entries[job.id] = entry;
+      break;
+    }
+    // The page-side 3D bbox underestimates leaf-card instances (their bounding spheres
+    // are computed inside bakeGroupToTextures itself), so at the standard margin the
+    // silhouette can still be clipped at the frame edge. If it touches an edge: widen
+    // the frustum and rebake the job.
+    if (shots.some((s) => s.edge) && !expanded) {
+      expanded = true;
+      jobMargin = +(jobMargin * 1.3).toFixed(3);
+      console.log(`EXPAND ${job.id}: silhouette touches frame edge, margin -> ${jobMargin}`);
+      continue;
+    }
+    // Zoom in for short silhouettes (derived from the MEASURED silhouette; the offset
+    // cap keeps every silhouette point inside the frame): the final PNG then has its
+    // long side exactly `size`, with no upscaling ever.
+    if (minLong < size && !didZoom) {
+      const scale = Math.min((size + 8) / minLong, (bakeSize / 2 - 8) / maxOff);
+      if (scale > 1.001) {
+        const target = +(jobMargin / scale).toFixed(3);
+        if (target < jobMargin) {
+          didZoom = true;
+          jobMargin = target;
+          console.log(`ZOOM ${job.id}: silhouette ${minLong}px < ${size}, margin -> ${jobMargin}`);
+          continue;
+        }
       }
     }
-    entry.png = `${name}.png`;
-    await sharp(raw, { raw: { width: size, height: size, channels: 4 } })
-      .extract({ left: res.meta.cropX, top: res.meta.cropY, width: res.meta.cropW, height: res.meta.cropH })
-      .png()
-      .toFile(`${OUT}/${name}.png`);
-    if (FLAT_BG) {
-      entry.flatPng = `${name}-flat.png`;
-      await sharp(raw, { raw: { width: size, height: size, channels: 4 } })
-        .extract({ left: res.meta.cropX, top: res.meta.cropY, width: res.meta.cropW, height: res.meta.cropH })
-        .flatten({ background: FLAT_BG })
-        .png()
-        .toFile(`${OUT}/${name}-flat.png`);
+    if (shots.some((s) => s.edge)) console.warn(`NOTE ${job.id}: silhouette still touches frame edge`);
+    entry.ms = res.ms;
+    entry.stats = res.stats;
+    entry.margin = jobMargin;
+    Object.assign(entry, res.meta);
+    const alpha = { transparent: 0, mid: 0, high: 0, opaque: 0 };
+    const mpp = res.meta.iso * 2 / bakeSize; // metres per raster pixel
+    for (const { view, raw, crop } of shots) {
+      const name = res.views.length > 1 ? `${job.id}-${view}` : job.id;
+      // Downscale only when needed so the final long side equals `size` exactly.
+      const long = Math.max(crop.width, crop.height);
+      let pxW = crop.width, pxH = crop.height;
+      if (long > size) {
+        if (crop.width >= crop.height) { pxW = size; pxH = Math.round((crop.height * size) / crop.width); }
+        else { pxH = size; pxW = Math.round((crop.width * size) / crop.height); }
+      } else if (long < size) {
+        console.warn(`NOTE ${job.id}: silhouette ${long}px < target ${size}px (kept, no upscale)`);
+      }
+      Object.assign(entry, {
+        cropX: crop.left, cropY: crop.top, cropW: crop.width, cropH: crop.height, pxW, pxH,
+        realHeightMeters: +(crop.height * mpp).toFixed(3),
+        realWidthMeters: +(crop.width * mpp).toFixed(3),
+      });
+      for (let y = crop.top; y < crop.top + crop.height; y++) {
+        for (let x = crop.left; x < crop.left + crop.width; x++) {
+          const a = raw[(y * bakeSize + x) * 4 + 3];
+          if (a === 0) alpha.transparent += 1;
+          else if (a <= 128) alpha.mid += 1;
+          else if (a < 255) alpha.high += 1;
+          else alpha.opaque += 1;
+        }
+      }
+      entry.png = `${name}.png`;
+      const shopped = () => sharp(raw, { raw: { width: bakeSize, height: bakeSize, channels: 4 } })
+        .extract(crop)
+        .resize({ width: pxW, height: pxH });
+      await shopped().png().toFile(`${OUT}/${name}.png`);
+      if (FLAT_BG) {
+        entry.flatPng = `${name}-flat.png`;
+        await shopped().flatten({ background: FLAT_BG })
+          .png()
+          .toFile(`${OUT}/${name}-flat.png`);
+      }
     }
+    entry.size = size; // final spec (res.meta.size carries the bake raster size)
+    entry.alpha = alpha;
+    okCount += 1;
+    console.log(`OK ${job.id} ${entry.realWidthMeters}x${entry.realHeightMeters}m `
+      + `${entry.pxW}x${entry.pxH}px (bake ${bakeSize}, crop ${entry.cropW}x${entry.cropH}) `
+      + `${res.ms}ms alpha=${JSON.stringify(alpha)}`);
+    manifest.entries[job.id] = entry;
+    break;
   }
-  entry.alpha = alpha;
-  okCount += 1;
-  console.log(`OK ${job.id} ${entry.realWidthMeters}x${entry.realHeightMeters}m `
-    + `${res.meta.cropW}x${res.meta.cropH}px ${res.ms}ms alpha=${JSON.stringify(alpha)}`);
-  manifest.entries[job.id] = entry;
 }
 
 fs.writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);

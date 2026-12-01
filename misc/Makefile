@@ -56,6 +56,12 @@ data/05_extracts/wind_generators.osm: data/00_planet/planet-latest-updated.osm.p
 data/10_trees/tree_stats_%.csv: data/10_trees/trees.csv 
 	python analyze_trees.py --group-by $*
 
+data/03_powo_db/wcvp_dwca.zip: | data/03_powo_db
+	cd data\03_powo_db && aria2c https://sftp.kew.org/pub/data-repositories/WCVP/wcvp_dwca.zip
+
+data/03_powo_db/wcvp_index.sqlite: data/03_powo_db/wcvp_dwca.zip
+	python wcvpdb.py --build
+
 data/10_trees/trees.csv: data/05_extracts/trees.osm | data/10_trees ## Generate trees CSV from the source OSM file
 	python osm_to_csv.py --input $< --output $@ --columns $(TREE_COLUMNS)
 
@@ -68,10 +74,10 @@ data/10_trees/tree_species_all.csv: data/10_trees/trees.csv
 data/10_trees/correlations.txt: data/10_trees/trees_cleaned.csv
 	python cor1.py > $@		
 	
-data/15_trees_output/tree_synonyms.csv : data/10_trees/tree_species_curated.csv  data/10_trees/tree_stats_species.csv | data/15_trees_output	 ## Creates additions to curated list based on actual osm data
+data/15_trees_output/tree_synonyms.csv : data/10_trees/tree_species_curated.csv  data/10_trees/tree_stats_species.csv data/03_powo_db/wcvp_index.sqlite | data/15_trees_output	 ## Creates additions to curated list based on actual osm data
 	python compare_tree_stats.py
 	
-data/15_trees_output/tree_species.csv: data/10_trees/tree_species_curated.csv data/15_trees_output/tree_synonyms.csv
+data/15_trees_output/tree_species.csv: data/10_trees/tree_species_curated.csv data/15_trees_output/tree_synonyms.csv data/03_powo_db/wcvp_index.sqlite
 	python merge_tree_data.py
 	copy /b/v/y data\15_trees_output\tree_species.csv ..\src\main\resources\data\
 
@@ -83,10 +89,10 @@ data/15_trees_output/map_leaf_types.png: data/15_trees_output/spatial_stats_5x5.
 	python make_tree_map.py data\15_trees_output\spatial_stats_5x5.json  --png $@
 	copy /b/v/y data\15_trees_output\map_leaf_types.png ..\docs\
 
-data/15_trees_output/tree_species_invalid.md: data/10_trees/tree_species_all.csv  data/15_trees_output/tree_species.csv
+data/15_trees_output/tree_species_invalid.md: data/10_trees/tree_species_all.csv  data/15_trees_output/tree_species.csv data/03_powo_db/wcvp_index.sqlite
 	python report_invalid_species.py	
 
-data/15_trees_output/leaf_type_family_violations.csv: data/15_trees_output/tree_species.csv
+data/15_trees_output/leaf_type_family_violations.csv: data/15_trees_output/tree_species.csv data/03_powo_db/wcvp_index.sqlite
 	python verify_leaf_types.py
 
 # Stage 17: SeedThree tree billboard textures (see misc/AGENTS.md, stage 17 section).
@@ -100,6 +106,7 @@ data/17_seedthree_textures/assets_trees.mapcss: data/17_seedthree_textures/bake.
 	python tree_billboards\make_tree_assets.py
 	cmd /c "copy /b /v /y data\17_seedthree_textures\assets_trees.mapcss ..\src\main\resources\"
 	cmd /c "copy /b /v /y data\17_seedthree_textures\*_01.png ..\src\main\resources\textures\trees\"
+	cmd /c "copy /b /v /y data\17_seedthree_textures\provenance.csv ..\src\main\resources\textures\trees\"
 
 data/17_seedthree_textures/coverage.md: data/17_seedthree_textures/assets_trees.mapcss data/10_trees/tree_species_all.csv
 	python tree_billboards\make_coverage_report.py
@@ -151,6 +158,9 @@ data/40_wind_generators/turbine_rules.json: data/40_wind_generators/generators.c
 data:
 	@mkdir data
 	
+data/03_powo_db: | data
+	@mkdir data\03_powo_db
+
 data/04_wikidata: | data	
 	@mkdir data\04_wikidata
 	

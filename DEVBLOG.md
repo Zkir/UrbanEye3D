@@ -1,6 +1,29 @@
 # Development History
 
-## Version 2.10.0 (Nov 28, 2026)
+## Dec 3, 2026
+
+* The pipeline that builds the plugin's tree species database works again. Plants of the World Online, which
+  was used to validate OSM species name, now refuses scripts behind a bot wall. So this stage of the pipeline 
+  has been rewritten: the POWO species DB (**WCVP (World Checklist of Vascular Plants)**)
+  is now downloaded and processed offline. 
+
+
+## Dec 1, 2026
+
+* The species-specific tree textures nearly doubled: from 20 to **38** species. The
+  [SeedThree](https://github.com/SkyeShark/SeedThree) library grew a set of European street trees —
+  Norway maple, English oak, small-leaved and common limes, horse-chestnut, ash, walnut and more —
+  so now **all ten most-mapped tree species in OSM have their own texture**. 
+  The coverage percentage [increased from 3.9% to 41.2%](docs/seedthree_coverage.md).
+* Provenance and licensing of pipeline-generated textures became automatic: a `provenance.csv`
+  shipped next to the textures records source, license and bake details of every file, and the asset
+  audit reads it — adding a species no longer requires hand-maintained lists.
+* Tree textures now stand on the ground properly: SeedThree's procedural models of some species
+  (Douglas fir, juniper, walnut…) let branches and leaves hang below the ground line, which left the
+  billboards floating or sprouting foliage under the ground. The pipeline now cuts every texture's
+  bottom edge exactly at the ground line, so a tree's base always sits on the ground in the 3D view.
+
+## Version 2.10.0 (Nov 28, 2026)  
 
 ## Nov 26, 2026
 

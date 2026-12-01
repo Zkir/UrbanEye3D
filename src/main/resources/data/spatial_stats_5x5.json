@@ -1634,7 +1634,8 @@
       "Ficus religiosa",
       "Ficus benghalensis",
       "Ficus benjamina",
-      "Delonix regia"
+      "Delonix regia",
+      "Dracontomelon duperreanum"
     ],
     "total_trees": 1761
   },
@@ -1984,7 +1985,8 @@
       "Hyophorbe lagenicaulis",
       "Mangifera indica",
       "Psidium guajava",
-      "Cedrus deodara"
+      "Cedrus deodara",
+      "Butea monosperma"
     ],
     "total_trees": 1323
   },
@@ -6024,7 +6026,6 @@
     "top_species": [
       "Adansonia digitata",
       "Persea americana",
-      "Ficus thonningii",
       "Jacaranda mimosifolia",
       "Ficus elastica",
       "Eucalyptus globulus",
@@ -6189,6 +6190,7 @@
     },
     "top_species": [
       "Mangifera indica",
+      "Bertholletia excelsa",
       "Handroanthus albus"
     ],
     "total_trees": 1140
@@ -6256,9 +6258,7 @@
       "broadleaved": 0.976,
       "needleleaved": 0.024
     },
-    "top_species": [
-      "Ficus thonningii"
-    ],
+    "top_species": [],
     "total_trees": 102
   },
   "-10+020": {
@@ -6394,6 +6394,7 @@
     },
     "top_species": [
       "Cocos nucifera",
+      "Eriotheca macrophylla",
       "Terminalia catappa",
       "Pterocarpus violaceus",
       "Spathodea campanulata",
@@ -6401,8 +6402,7 @@
       "Adansonia digitata",
       "Carica papaya",
       "Mangifera indica",
-      "Anacardium occidentale",
-      "Ceiba pentandra"
+      "Anacardium occidentale"
     ],
     "total_trees": 2036
   },
@@ -6674,11 +6674,12 @@
   },
   "-15-070": {
     "leaf_type_prob": {
-      "broadleaved": 0.782,
-      "needleleaved": 0.022,
-      "palm": 0.196
+      "broadleaved": 0.999,
+      "needleleaved": 0.0,
+      "palm": 0.001
     },
     "top_species": [
+      "Bertholletia excelsa",
       "Mangifera indica"
     ],
     "total_trees": 12015
@@ -6725,7 +6726,6 @@
     },
     "top_species": [
       "Adansonia digitata",
-      "Ficus thonningii",
       "Eucalyptus melliodora"
     ],
     "total_trees": 311
@@ -6942,22 +6942,22 @@
   },
   "-20-070": {
     "leaf_type_prob": {
-      "broadleaved": 0.813,
-      "leafless": 0.007,
-      "needleleaved": 0.089,
-      "palm": 0.091
+      "broadleaved": 0.819,
+      "leafless": 0.003,
+      "needleleaved": 0.088,
+      "palm": 0.09
     },
     "top_species": [
       "Phoenix dactylifera",
       "Schinus molle",
+      "Browningia candelaris",
       "Trachycarpus fortunei",
       "Phoenix canariensis",
       "Citrus \u00d7 limon",
       "Cordyline australis",
       "Eucalyptus camaldulensis",
       "Casuarina cunninghamiana",
-      "Jubaea chilensis",
-      "Prunus domestica"
+      "Jubaea chilensis"
     ],
     "total_trees": 4560
   },
