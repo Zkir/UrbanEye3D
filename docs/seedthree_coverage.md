@@ -1,162 +1,172 @@
-# OSM species vs [SeedThree](https://github.com/SkyeShark/SeedThree) coverage
+# OSM species vs SeedThree coverage
 
-Top 150 OSM species cover 81% of all 13566 species names in OSM tree data.
-Of them 10 already have a SeedThree texture (weighted by occurrences: 4% of the top-150 tag occurrences).
+To generate tree textures, the plugin uses the [SeedThree](https://github.com/SkyeShark/SeedThree) library. This report shows how well (or poorly) the SeedThree presets cover the tree species found in OSM.
+
+|  | OSM/UrbanEye | SeedThree
+|---|---:|---:|
+**Known species** | 1,956 | 17|
+**Trees covered** | 100% | **3.9%**|
+
+Trees getting species-specific model from a SeedThree preset: <br />
+██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
+**3.9%**
+
 
 ## Top 150 OSM species
+The 150 most popular species covers 88% of all the trees carrying a `species` tag. <br /> **10** of these species have a preset, so within them **4%** of the trees get a species-specific model.
 
 | # | species (OSM) | occurrences | SeedThree coverage | texture |
 |---:|---|---:|---|---|
-| 1 | Acer platanoides | 114662 | no |  |
-| 2 | Quercus robur | 85552 | no |  |
-| 3 | Tilia cordata | 75415 | no |  |
-| 4 | Aesculus hippocastanum | 68168 | no |  |
-| 5 | Tilia x europaea | 60915 | no |  |
-| 6 | Platanus × hispanica | 53093 | no |  |
-| 7 | Fraxinus excelsior | 50646 | no |  |
-| 8 | Acer pseudoplatanus | 46397 | no |  |
-| 9 | Juglans regia | 38273 | no |  |
-| 10 | Olea europaea | 38239 | no |  |
-| 11 | Carpinus betulus | 36598 | no |  |
-| 12 | Robinia pseudoacacia | 34299 | no |  |
-| 13 | Celtis australis | 32889 | no |  |
-| 14 | Acer campestre | 29216 | no |  |
-| 15 | Betula pendula | 28847 | no |  |
-| 16 | Platanus x hispanica | 28803 | no |  |
-| 17 | Tilia platyphyllos | 28194 | no |  |
-| 18 | Gleditsia triacanthos | 23059 | no |  |
-| 19 | Platanus acerifolia | 21321 | no |  |
-| 20 | Tilia tomentosa | 20849 | no |  |
-| 21 | Platanus x acerifolia | 20721 | no |  |
-| 22 | Quercus rubra | 20230 | no |  |
-| 23 | Acer saccharum | 19078 | no |  |
-| 24 | Cocos nucifera | 18763 | no |  |
-| 25 | Acer rubrum | 17135 | yes, exact (`redMaple`) | <img src="../src/main/resources/textures/trees/Acer_rubrum_01.png" width="128" alt="Acer_rubrum_01.png"> |
-| 26 | Acer saccharinum | 17037 | no |  |
-| 27 | Populus nigra | 16437 | no |  |
-| 28 | Prunus avium | 15728 | yes, exact (`cherry`) | <img src="../src/main/resources/textures/trees/Prunus_avium_01.png" width="128" alt="Prunus_avium_01.png"> |
-| 29 | Fagus sylvatica | 14789 | no |  |
-| 30 | Cupressus sempervirens | 14316 | no |  |
-| 31 | Ginkgo biloba | 14250 | no |  |
-| 32 | Liquidambar styraciflua | 14014 | yes, exact (`sweetgum`) | <img src="../src/main/resources/textures/trees/Liquidambar_styraciflua_01.png" width="128" alt="Liquidambar_styraciflua_01.png"> |
-| 33 | Prunus cerasifera | 13724 | no |  |
-| 34 | Quercus ilex | 13346 | no |  |
-| 35 | Styphnolobium japonicum | 13232 | no |  |
-| 36 | Acer negundo | 13135 | no |  |
-| 37 | Corylus colurna | 12839 | no |  |
+| 1 | Platanus × hispanica | 138960 | no |  |
+| 2 | Acer platanoides | 119889 | no |  |
+| 3 | Quercus robur | 87950 | no |  |
+| 4 | Tilia cordata | 79106 | no |  |
+| 5 | Tilia × europaea | 74567 | no |  |
+| 6 | Aesculus hippocastanum | 68544 | no |  |
+| 7 | Fraxinus excelsior | 53206 | no |  |
+| 8 | Acer pseudoplatanus | 47863 | no |  |
+| 9 | Carpinus betulus | 40456 | no |  |
+| 10 | Juglans regia | 38400 | no |  |
+| 11 | Olea europaea | 38296 | no |  |
+| 12 | Robinia pseudoacacia | 37860 | no |  |
+| 13 | Celtis australis | 32891 | no |  |
+| 14 | Betula pendula | 31707 | no |  |
+| 15 | Acer campestre | 31680 | no |  |
+| 16 | Tilia platyphyllos | 28562 | no |  |
+| 17 | Gleditsia triacanthos | 26244 | no |  |
+| 18 | Populus nigra | 26214 | no |  |
+| 19 | Tilia tomentosa | 21728 | no |  |
+| 20 | Quercus rubra | 20265 | no |  |
+| 21 | Styphnolobium japonicum | 20015 | no |  |
+| 22 | Acer saccharum | 19144 | no |  |
+| 23 | Prunus cerasifera | 19137 | no |  |
+| 24 | Cocos nucifera | 18768 | no |  |
+| 25 | Acer saccharinum | 18034 | no |  |
+| 26 | Acer rubrum | 17995 | yes, exact (`redMaple`) | <img src="../src/main/resources/textures/trees/Acer_rubrum_01.png" width="128" alt="Acer_rubrum_01.png"> |
+| 27 | Pyrus calleryana | 17840 | no |  |
+| 28 | Prunus avium | 17051 | yes, exact (`cherry`) | <img src="../src/main/resources/textures/trees/Prunus_avium_01.png" width="128" alt="Prunus_avium_01.png"> |
+| 29 | Fagus sylvatica | 16686 | no |  |
+| 30 | Pinus nigra | 15389 | no |  |
+| 31 | Ginkgo biloba | 14606 | no |  |
+| 32 | Prunus serrulata | 14531 | no |  |
+| 33 | Liquidambar styraciflua | 14421 | yes, exact (`sweetgum`) | <img src="../src/main/resources/textures/trees/Liquidambar_styraciflua_01.png" width="128" alt="Liquidambar_styraciflua_01.png"> |
+| 34 | Cupressus sempervirens | 14413 | no |  |
+| 35 | Quercus ilex | 13404 | no |  |
+| 36 | Acer negundo | 13376 | no |  |
+| 37 | Corylus colurna | 12840 | no |  |
 | 38 | Adansonia grandidieri | 12807 | no |  |
-| 39 | Fraxinus americana | 12568 | no |  |
-| 40 | Pinus pinea | 12384 | no |  |
-| 41 | Pyrus calleryana | 12091 | no |  |
-| 42 | Fraxinus pennsylvanica | 12081 | no |  |
-| 43 | Bertholletia excelsa | 11960 | no |  |
-| 44 | Prunus serrulata | 11448 | no |  |
-| 45 | Pinus sylvestris | 11417 | no |  |
-| 46 | Pinus nigra | 10705 | no |  |
-| 47 | Picea pungens | 10015 | no |  |
-| 48 | Phoenix canariensis | 9151 | no |  |
-| 49 | Alnus glutinosa | 8496 | no |  |
-| 50 | Castanea sativa | 8467 | no |  |
-| 51 | Platanus orientalis | 8007 | no |  |
-| 52 | Malus domestica | 7855 | yes, exact (`apple`) | <img src="../src/main/resources/textures/trees/Malus_domestica_01.png" width="128" alt="Malus_domestica_01.png"> |
-| 53 | Taxus baccata | 7717 | no |  |
-| 54 | Populus alba | 7675 | no |  |
-| 55 | Sorbus intermedia | 7531 | no |  |
-| 56 | Picea abies | 7427 | no |  |
-| 57 | Salix alba | 7355 | no |  |
-| 58 | Syringa reticulata | 6920 | no |  |
-| 59 | Sorbus aucuparia | 6841 | no |  |
-| 60 | Fraxinus ornus | 6835 | no |  |
-| 61 | Fraxinus angustifolia | 6810 | no |  |
-| 62 | Liriodendron tulipifera | 6743 | yes, exact (`tulipPoplar`) | <img src="../src/main/resources/textures/trees/Liriodendron_tulipifera_01.png" width="128" alt="Liriodendron_tulipifera_01.png"> |
-| 63 | Sophora japonica | 6533 | no |  |
-| 64 | Quercus palustris | 6375 | no |  |
-| 65 | Cercis siliquastrum | 6311 | no |  |
-| 66 | Tilia × europaea | 6235 | no |  |
-| 67 | Populus nigra 'Italica' | 6129 | no |  |
-| 68 | Eucalyptus leucoxylon | 6016 | no |  |
-| 69 | Picea glauca | 5996 | no |  |
-| 70 | Platanus X hispanica | 5992 | no |  |
-| 71 | Jubaea chilensis | 5902 | no |  |
-| 72 | Quercus cerris | 5860 | no |  |
-| 73 | Ulmus americana | 5389 | no |  |
-| 74 | Sorbus aria | 5282 | no |  |
-| 75 | Lagerstroemia indica | 5279 | no |  |
-| 76 | Camphora officinarum | 5266 | no |  |
-| 77 | Platanus acerifolia x | 5210 | no |  |
-| 78 | Cerasus × yedoensis | 5208 | no |  |
-| 79 | Phoenix dactylifera | 5202 | no |  |
-| 80 | Catalpa bignonioides | 4900 | no |  |
-| 81 | Ailanthus altissima | 4842 | no |  |
-| 82 | Magnolia grandiflora | 4788 | no |  |
-| 83 | Thuja occidentalis | 4666 | no |  |
-| 84 | Washingtonia robusta | 4664 | no |  |
-| 85 | Koelreuteria paniculata | 4627 | no |  |
-| 86 | Morus alba | 4347 | no |  |
-| 87 | Platanus ×hispanica | 4277 | no |  |
-| 88 | Citrus × aurantium | 4246 | no |  |
-| 89 | Zelkova serrata | 4193 | no |  |
-| 90 | Crataegus monogyna | 4177 | no |  |
-| 91 | Ulmus pumila | 4161 | no |  |
-| 92 | Trachycarpus fortunei | 3978 | no |  |
-| 93 | Melia azedarach | 3938 | no |  |
-| 94 | Prunus domestica | 3926 | no |  |
-| 95 | Eucalyptus camaldulensis | 3919 | no |  |
-| 96 | Aesculus × carnea | 3896 | no |  |
-| 97 | Cedrus atlantica | 3815 | no |  |
-| 98 | Tilia euchlora x | 3682 | no |  |
-| 99 | Cedrus deodara | 3604 | no |  |
-| 100 | Melaleuca armillaris | 3593 | no |  |
-| 101 | Pyrus communis | 3566 | no |  |
-| 102 | Tilia americana | 3533 | no |  |
-| 103 | Platanus occidentalis | 3511 | yes, exact (`americanSycamore`) | <img src="../src/main/resources/textures/trees/Platanus_occidentalis_01.png" width="128" alt="Platanus_occidentalis_01.png"> |
-| 104 | Persea americana | 3476 | no |  |
-| 105 | Chamaecyparis lawsoniana | 3399 | no |  |
-| 106 | Quercus pubescens | 3280 | no |  |
-| 107 | Tilia europaea | 3213 | no |  |
-| 108 | Azadirachta indica | 3135 | no |  |
-| 109 | Roystonea regia | 3121 | no |  |
-| 110 | Juglans nigra | 3105 | no |  |
-| 111 | Quercus petraea | 3085 | no |  |
-| 112 | Quercus suber | 2991 | no |  |
-| 113 | Callistemon viminalis | 2987 | no |  |
-| 114 | Salix babylonica | 2935 | yes, exact (`weepingWillow`) | <img src="../src/main/resources/textures/trees/Salix_babylonica_01.png" width="128" alt="Salix_babylonica_01.png"> |
-| 115 | Acer ginnala | 2927 | no |  |
-| 116 | Alnus cordata | 2925 | no |  |
-| 117 | Pinus strobus | 2835 | no |  |
-| 118 | Lophostemon confertus | 2819 | no |  |
-| 119 | Mangifera indica | 2813 | no |  |
-| 120 | Tilia × euchlora | 2797 | no |  |
-| 121 | Ulmus minor | 2793 | no |  |
-| 122 | Aesculus x carnea | 2708 | no |  |
-| 123 | Celtis occidentalis | 2691 | no |  |
-| 124 | Corymbia maculata | 2649 | no |  |
-| 125 | Jacaranda mimosifolia | 2585 | no |  |
-| 126 | Sorbus domestica | 2575 | no |  |
-| 127 | Ostrya carpinifolia | 2556 | no |  |
-| 128 | Ilex aquifolium | 2484 | no |  |
-| 129 | Ulmus glabra | 2480 | no |  |
-| 130 | Crataegus laevigata | 2456 | no |  |
-| 131 | Prunus padus | 2434 | no |  |
-| 132 | Artocarpus altilis | 2405 | no |  |
-| 133 | Pseudotsuga menziesii | 2381 | yes, exact (`douglasFir`) | <img src="../src/main/resources/textures/trees/Pseudotsuga_menziesii_01.png" width="128" alt="Pseudotsuga_menziesii_01.png"> |
-| 134 | Ilex rotunda | 2374 | no |  |
-| 135 | Acacia raddiana | 2371 | no |  |
-| 136 | Betula papyrifera | 2343 | yes, exact (`paperBirch`) | <img src="../src/main/resources/textures/trees/Betula_papyrifera_01.png" width="128" alt="Betula_papyrifera_01.png"> |
-| 137 | Citrus aurantium | 2325 | no |  |
-| 138 | Quercus macrocarpa | 2312 | no |  |
-| 139 | Paulownia tomentosa | 2294 | no |  |
-| 140 | Washingtonia filifera | 2286 | no |  |
-| 141 | Sequoiadendron giganteum | 2211 | no |  |
-| 142 | Quercus alba | 2190 | yes, exact (`whiteOak`) | <img src="../src/main/resources/textures/trees/Quercus_alba_01.png" width="128" alt="Quercus_alba_01.png"> |
-| 143 | Ligustrum japonicum | 2179 | no |  |
-| 144 | Populus x canadensis | 2131 | no |  |
-| 145 | Quercus bicolor | 2127 | no |  |
-| 146 | Livistona chinensis | 2067 | no |  |
-| 147 | Prunus cerasus | 2040 | no |  |
-| 148 | Eucalyptus cladocalyx | 2034 | no |  |
-| 149 | Morus nigra | 2033 | no |  |
-| 150 | Populus tremula | 2011 | no |  |
+| 39 | Fraxinus americana | 12749 | no |  |
+| 40 | Fraxinus pennsylvanica | 12502 | no |  |
+| 41 | Pinus pinea | 12389 | no |  |
+| 42 | Bertholletia excelsa | 11960 | no |  |
+| 43 | Pinus sylvestris | 11551 | no |  |
+| 44 | Picea pungens | 10271 | no |  |
+| 45 | Fraxinus angustifolia | 9998 | no |  |
+| 46 | Citrus × aurantium | 9669 | no |  |
+| 47 | Phoenix canariensis | 9573 | no |  |
+| 48 | Populus alba | 9382 | no |  |
+| 49 | Malus domestica | 9130 | yes, exact (`apple`) | <img src="../src/main/resources/textures/trees/Malus_domestica_01.png" width="128" alt="Malus_domestica_01.png"> |
+| 50 | Alnus glutinosa | 8715 | no |  |
+| 51 | Castanea sativa | 8556 | no |  |
+| 52 | Aesculus × carnea | 8429 | no |  |
+| 53 | Platanus orientalis | 8330 | no |  |
+| 54 | Taxus baccata | 7917 | no |  |
+| 55 | Sorbus intermedia | 7745 | no |  |
+| 56 | Picea abies | 7742 | no |  |
+| 57 | Salix alba | 7690 | no |  |
+| 58 | Fraxinus ornus | 7177 | no |  |
+| 59 | Sorbus aucuparia | 7147 | no |  |
+| 60 | Phoenix dactylifera | 7116 | no |  |
+| 61 | Washingtonia filifera | 6979 | no |  |
+| 62 | Syringa reticulata | 6957 | no |  |
+| 63 | Liriodendron tulipifera | 6813 | yes, exact (`tulipPoplar`) | <img src="../src/main/resources/textures/trees/Liriodendron_tulipifera_01.png" width="128" alt="Liriodendron_tulipifera_01.png"> |
+| 64 | Tilia × euchlora | 6660 | no |  |
+| 65 | Quercus palustris | 6427 | no |  |
+| 66 | Cercis siliquastrum | 6331 | no |  |
+| 67 | Prunus × yedoensis | 6225 | no |  |
+| 68 | Eucalyptus leucoxylon | 6065 | no |  |
+| 69 | Picea glauca | 6000 | no |  |
+| 70 | Aria edulis | 6000 | no |  |
+| 71 | Ulmus americana | 5923 | no |  |
+| 72 | Jubaea chilensis | 5904 | no |  |
+| 73 | Quercus cerris | 5870 | no |  |
+| 74 | Lagerstroemia indica | 5558 | no |  |
+| 75 | Camphora officinarum | 5266 | no |  |
+| 76 | Thuja occidentalis | 5258 | no |  |
+| 77 | Platanus acerifolia × | 5210 | no |  |
+| 78 | Crataegus monogyna | 5055 | no |  |
+| 79 | Cedrus atlantica | 5006 | no |  |
+| 80 | Catalpa bignonioides | 4960 | no |  |
+| 81 | Ailanthus altissima | 4874 | no |  |
+| 82 | Magnolia grandiflora | 4853 | no |  |
+| 83 | Koelreuteria paniculata | 4838 | no |  |
+| 84 | Zelkova serrata | 4584 | no |  |
+| 85 | Prunus domestica | 4544 | no |  |
+| 86 | Morus alba | 4427 | no |  |
+| 87 | Acer × freemanii | 4366 | no |  |
+| 88 | Ulmus pumila | 4168 | no |  |
+| 89 | Acer tataricum | 4116 | no |  |
+| 90 | Pyrus communis | 4099 | no |  |
+| 91 | Trachycarpus fortunei | 3984 | no |  |
+| 92 | Melia azedarach | 3940 | no |  |
+| 93 | Eucalyptus camaldulensis | 3922 | no |  |
+| 94 | Populus × canadensis | 3886 | no |  |
+| 95 | Chamaecyparis lawsoniana | 3837 | no |  |
+| 96 | Melaleuca armillaris | 3812 | no |  |
+| 97 | Tilia americana | 3691 | no |  |
+| 98 | Cedrus deodara | 3683 | no |  |
+| 99 | Tilia euchlora × | 3682 | no |  |
+| 100 | Salix babylonica | 3610 | yes, exact (`weepingWillow`) | <img src="../src/main/resources/textures/trees/Salix_babylonica_01.png" width="128" alt="Salix_babylonica_01.png"> |
+| 101 | Platanus occidentalis | 3511 | yes, exact (`americanSycamore`) | <img src="../src/main/resources/textures/trees/Platanus_occidentalis_01.png" width="128" alt="Platanus_occidentalis_01.png"> |
+| 102 | Persea americana | 3495 | no |  |
+| 103 | Ulmus glabra | 3471 | no |  |
+| 104 | Roystonea regia | 3338 | no |  |
+| 105 | Ulmus minor | 3329 | no |  |
+| 106 | Quercus pubescens | 3323 | no |  |
+| 107 | Quercus petraea | 3213 | no |  |
+| 108 | Azadirachta indica | 3145 | no |  |
+| 109 | Juglans nigra | 3118 | no |  |
+| 110 | Cormus domestica | 3092 | no |  |
+| 111 | Pinus strobus | 3059 | no |  |
+| 112 | Melaleuca viminalis | 3004 | no |  |
+| 113 | Quercus suber | 2997 | no |  |
+| 114 | Mangifera indica | 2952 | no |  |
+| 115 | Alnus cordata | 2941 | no |  |
+| 116 | Crataegus laevigata | 2862 | no |  |
+| 117 | Lophostemon confertus | 2820 | no |  |
+| 118 | Celtis occidentalis | 2693 | no |  |
+| 119 | Corymbia maculata | 2649 | no |  |
+| 120 | Ilex aquifolium | 2643 | no |  |
+| 121 | Jacaranda mimosifolia | 2632 | no |  |
+| 122 | Populus tremula | 2598 | no |  |
+| 123 | Populus × canescens | 2582 | no |  |
+| 124 | Ostrya carpinifolia | 2578 | no |  |
+| 125 | Betula pubescens | 2559 | no |  |
+| 126 | Prunus padus | 2515 | no |  |
+| 127 | Pseudotsuga menziesii | 2462 | yes, exact (`douglasFir`) | <img src="../src/main/resources/textures/trees/Pseudotsuga_menziesii_01.png" width="128" alt="Pseudotsuga_menziesii_01.png"> |
+| 128 | Artocarpus altilis | 2405 | no |  |
+| 129 | Vachellia tortilis | 2378 | no |  |
+| 130 | Ilex rotunda | 2374 | no |  |
+| 131 | Betula papyrifera | 2343 | yes, exact (`paperBirch`) | <img src="../src/main/resources/textures/trees/Betula_papyrifera_01.png" width="128" alt="Betula_papyrifera_01.png"> |
+| 132 | Ligustrum japonicum | 2321 | no |  |
+| 133 | Quercus macrocarpa | 2315 | no |  |
+| 134 | Paulownia tomentosa | 2314 | no |  |
+| 135 | Sequoiadendron giganteum | 2297 | no |  |
+| 136 | Prunus virginiana | 2250 | no |  |
+| 137 | Quercus alba | 2201 | yes, exact (`whiteOak`) | <img src="../src/main/resources/textures/trees/Quercus_alba_01.png" width="128" alt="Quercus_alba_01.png"> |
+| 138 | Betula utilis | 2200 | no |  |
+| 139 | Platycladus orientalis | 2180 | no |  |
+| 140 | Quercus bicolor | 2144 | no |  |
+| 141 | Prunus cerasus | 2120 | no |  |
+| 142 | Livistona chinensis | 2074 | no |  |
+| 143 | Morus nigra | 2041 | no |  |
+| 144 | Eucalyptus cladocalyx | 2035 | no |  |
+| 145 | Ligustrum lucidum | 2001 | no |  |
+| 146 | Sabal palmetto | 1963 | no |  |
+| 147 | Acacia implexa | 1960 | no |  |
+| 148 | Ficus carica | 1939 | no |  |
+| 149 | Prunus sp. | 1909 | no |  |
+| 150 | Taxodium distichum | 1884 | no |  |
 
 ## All SeedThree presets, by OSM occurrences
 

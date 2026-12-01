@@ -10,22 +10,61 @@ import argparse
 import csv
 import json
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from make_tree_assets import (DATA, REPO, formatted, latin_slug,
+from make_tree_assets import (DATA, REPO, TREE_SYNONYMS_CSV, formatted, latin_slug,
                               load_master_keys, load_synonyms, norm_key)
 
 SPECIES_JSON = DATA / "intermediates" / "species.json"
 TREE_SPECIES_ALL_CSV = REPO / "misc" / "data" / "10_trees" / "tree_species_all.csv"
 REPORT = DATA / "coverage.md"
-# Image links are relative to the Makefile's copy at docs/seedthree_coverage.md; they are dead in misc.
+# Image links are relative to report copy at docs/seedthree_coverage.md; they are dead in misc.
 IMG_PREFIX = "../src/main/resources/textures/trees/"
 IMG_W = 128
+BAR_LEN = 40             # progress bar length, as in data/15_trees_output/tree_species_invalid.md
 
 
 def img(texture):
     return f'<img src="{IMG_PREFIX}{texture}" width="{IMG_W}" alt="{texture}">' if texture else ""
+
+
+def bar(percentage, length=BAR_LEN):
+    """Unicode progress bar of a percentage; any nonzero share fills at least one cell."""
+    filled = max(1, round(percentage * length / 100)) if percentage > 0 else 0
+    return "█" * filled + "░" * (length - filled)
+
+
+def load_accepted_species():
+    """normalized species key -> normalized accepted species, from the accepted_name column."""
+    accepted = {}
+    with open(TREE_SYNONYMS_CSV, encoding="utf-8-sig") as f:
+        for row in csv.DictReader(f):
+            species = (row["species"] or "").strip()
+            name = (row["accepted_name"] or "").strip()
+            if species and name:
+                accepted[norm_key(species)] = norm_key(name)
+    return accepted
+
+
+def group_by_synonyms(rows, accepted):
+    """Merge the OSM names that tree_synonyms.csv says are one and the same species.
+
+    [(species name, total occurrences, [(OSM name, count), ...])], heaviest species first.
+    Both the OSM name and the accepted_name of the table are taken the way the plugin takes
+    them, normalized to genus + species: the accepted_name column also carries ranks and
+    authorities we do not care about (Quercus robur subsp. robur). So the synonyms and the
+    spelling variants of one species form one row with their occurrences added up.
+    """
+    totals, spellings = defaultdict(int), defaultdict(list)
+    for raw, count in rows:
+        key = norm_key(raw)
+        group = accepted.get(key, key)
+        totals[group] += count
+        spellings[group].append((raw, count))
+    return sorted(((formatted(group), total, spellings[group])
+                   for group, total in totals.items()), key=lambda x: -x[1])
 
 
 def main():
@@ -63,28 +102,63 @@ def main():
                 return preset_key[alt], f"synonym -> {formatted(alt)}"
         return None, ""
 
-    top = rows[:args.top]
+    def best_match(names):
+        """(preset, how) for a species: the first of its synonyms and spellings that has one."""
+        for raw, _count in names:
+            preset, how = match(raw)
+            if preset:
+                return preset, how
+        return None, ""
+
+    groups = group_by_synonyms(rows, load_accepted_species())
+    top = []
+    for name, total, names in groups[:args.top]:
+        p, how = best_match(names)
+        top.append((name, total, names, p, how))
     total_all = sum(c for _, c in rows)
-    total_top = sum(c for _, c in top)
-    covered_top = sum(c for n, c in top if match(n)[0])
+    total_top = sum(total for _, total, _, _, _ in top)
+    covered_top = sum(total for _, total, _, p, _ in top if p)
+    n_top_cov = sum(1 for _, _, _, p, _ in top if p)
+    covered_all = sum(total for _name, total, names in groups if best_match(names)[0])
+    covered_pct = covered_all * 100.0 / total_all
+
+    # A preset gives a tree a species-specific texture only if its Latin binomial is in the
+    # species database, which is also the set of the valid species of OSM tree data. The header
+    # line of that file is loaded along with the species, so it is excluded here.
+    valid_species = known - {"species"}
+    textured = sum(1 for key, p in preset_key.items() if texture_of(p) and key in valid_species)
 
     def build_lines():
-        out = ["# OSM species vs [SeedThree](https://github.com/SkyeShark/SeedThree) coverage", ""]
-        out.append(f"Top {len(top)} OSM species cover {total_top * 100 // total_all}% of all "
-                   f"{len(rows)} species names in OSM tree data.")
-        n_top_cov = sum(1 for n, _ in top if match(n)[0])
-        out.append(f"Of them {n_top_cov} already have a SeedThree texture "
-                   f"(weighted by occurrences: {covered_top * 100 // total_top}% of the top-{len(top)} "
-                   f"tag occurrences).")
+        out = ["# OSM species vs SeedThree coverage", ""]
+        
+        out.append("To generate tree textures, the plugin uses the [SeedThree](https://github.com/SkyeShark/SeedThree) library. This report shows how well (or poorly) the SeedThree presets cover the tree species found in OSM.")
+        out.append(f"")
+        
+        out.append("|  | OSM/UrbanEye | SeedThree")
+        out.append("|---|---:|---:|")
+        out.append(f"**Known species** | {len(valid_species):,} | {textured}|")
+        out.append(f"**Trees covered** | {100}% | **{covered_pct:1.1f}%**|")
+        out.append(f"")
+        out.append(f"Trees getting species-specific model from a SeedThree preset: <br />")
+        out.append(bar(covered_pct))
+        out.append(f"**{covered_pct:1.1f}%**")
+
+        out.append("")
+       
         out.append("")
         out.append(f"## Top {len(top)} OSM species")
+        out.append(f"The {len(top)} most popular species covers "
+                   f"{total_top * 100 / total_all:.0f}% of all the trees carrying a `species` tag."
+                   f" <br /> **{n_top_cov}** of these species have a preset, so within them "
+                   f"**{covered_top * 100 / total_top:.0f}%** of the trees get a species-specific "
+                   "model.")
         out.append("")
         out.append("| # | species (OSM) | occurrences | SeedThree coverage | texture |")
         out.append("|---:|---|---:|---|---|")
-        for i, (name, count) in enumerate(top, 1):
-            p, how = match(name)
+        for i, (name, count, _names, p, how) in enumerate(top, 1):
             cov = f"yes, {how} (`{p['key']}`)" if p else "no"
-            out.append(f"| {i} | {name} | {count} | {cov} | {img(texture_of(p)) if p else ''} |")
+            out.append(f"| {i} | {name} | {count} | {cov} | "
+                       f"{img(texture_of(p)) if p else ''} |")
         out.append("")
         out.append("## All SeedThree presets, by OSM occurrences")
         out.append("")
