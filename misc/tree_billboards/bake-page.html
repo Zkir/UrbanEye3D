@@ -30,6 +30,14 @@ import {
 import { createTree, setWind, listSpecies } from '/src/api/seedthree.js';
 import { bakeGroupToTextures } from '/src/core/impostor.js';
 
+// BAKE_LIGHT_PRESET comes from our SeedThree patch, so the checkout may lack it; a
+// static import of a missing export kills the page with a bare SyntaxError, hence the
+// dynamic probe and the explicit error below.
+let BAKE_LIGHT_PRESET = null;
+await import('/src/core/impostor.js')
+  .then((m) => { BAKE_LIGHT_PRESET = m.BAKE_LIGHT_PRESET || null; })
+  .catch(() => { BAKE_LIGHT_PRESET = null; });
+
 // Cached textures shared across bakes of the same species (bake.mjs bakes many seeds
 // per page session). Material.dispose() does not touch them; we never dispose these.
 const loader = new TextureLoader();
@@ -61,7 +69,8 @@ const disposeTree = (root) => {
 };
 
 /**
- * job: { species, seed, size, views: [azimuthDeg], margin, dilate, controls, lod }
+ * job: { species, seed, size, views: [azimuthDeg], margin, dilate, controls, lod, lightRig }
+ * lightRig: null = SeedThree's flat albedo bake; an object = bake lit under its rig.
  * Framing follows the validated POC recipe: ortho camera centred on the trunk axis
  * (x=0,z=0), isotropic square frustum -> square RT keeps square pixels; the tight
  * crop box is computed here and applied by bake.mjs with sharp.
@@ -70,8 +79,11 @@ window.__bake = async (job) => {
   try {
     const {
       species, seed = 1, size = 512, margin = 1.03, dilate = 4,
-      views = [0], controls = {}, lod = {},
+      views = [0], controls = {}, lod = {}, lightRig = null,
     } = job;
+    if (lightRig && !BAKE_LIGHT_PRESET) {
+      return { ok: false, error: 'SeedThree has no bake light rig (BAKE_LIGHT_PRESET) at /src/core/impostor.js — apply misc/tree_billboards/seedthree-bake-light-rig.patch' };
+    }
     if (!renderer) {
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = 32;
@@ -101,7 +113,7 @@ window.__bake = async (job) => {
     });
 
     const t0 = performance.now();
-    const baked = await bakeGroupToTextures(renderer, root, cams, { size, dilate, rawPixels: true });
+    const baked = await bakeGroupToTextures(renderer, root, cams, { size, dilate, rawPixels: true, lightRig });
     const ms = Math.round(performance.now() - t0);
 
     window.__pix = {};

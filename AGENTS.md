@@ -183,6 +183,7 @@ The `misc` folder contains a specialized subproject for large-scale processing o
     * Generate geographic tree statistics (`src/main/resources/data/spatial_stats_5x5.json`) based on OSM data to provide realistic rendering defaults when explicit tags are missing.
 	* Correct typo errors in `species` tag in the OSM database itself, creating osm-files with changes, so that they can be uploaded via JOSM.
 	* Create smart defaults for various building attributes, depending on building type (`building=*` value). This is not yet used currently by the plugin.
+    * Bake species-specific tree textures from the external [SeedThree](https://github.com/SkyeShark/SeedThree) generator. They must be baked *lit* (the plugin applies no lighting to tree billboards), which needs a local patch in the SeedThree checkout: see [misc/AGENTS.md](misc/AGENTS.md).
 *   See [misc/AGENTS.md](misc/AGENTS.md) for details.
 
 ---

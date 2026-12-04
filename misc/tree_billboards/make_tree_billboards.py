@@ -30,6 +30,30 @@ OUT = DATA / "intermediates"  # jobs.json, species.json, Chrome profile (misc/da
 MANIFEST = DATA / "manifest.json"
 REPORT = DATA / "tree_billboards.md"
 
+# How the bake is lit. SeedThree's own bake is a flat white albedo map, which is what the
+# user would see: the plugin draws billboards with no lighting stage. So we bake under its
+# light rig (patch seedthree-bake-light-rig.patch, see misc/AGENTS.md). Numbers from the
+# visual A/B review; unlisted keys fall back to SeedThree's BAKE_LIGHT_PRESET.
+LIGHT_RIG = {
+    "hemi": 1.2, "sunInt": 1.7, "fillInt": 0.24,
+    "sunAz": 25, "sunEl": 55, "shadowMap": 2048, "exposure": 1.22,
+}
+
+
+def light_label(rig):
+    """Short, readable spelling of how one texture in the report was lit."""
+    if not isinstance(rig, dict):
+        return "flat (albedo)"
+    return (f"sun {rig.get('sunEl', 55):.0f}&deg;/az {rig.get('sunAz', 25):.0f}&deg;, "
+            f"hemi {rig.get('hemi', 1.2)}, shadow {rig.get('shadowMap', 2048)}")
+
+
+def light_arg(spec):
+    """The bake.mjs --light spelling of a rig spec (flat = SeedThree's own albedo bake)."""
+    if spec is None:
+        return "flat"
+    return " ".join(f"{k}={v}" for k, v in spec.items())
+
 
 def latin_slug(name):
     """Malus domestica -> Malus_domestica (texture name stem)."""
@@ -87,13 +111,14 @@ def bake(args, species, bans, default_seeds):
             })
     if not jobs:
         sys.exit("nothing to bake: --only/--ban filtered out every species")
+    rig = None if args.light in ("flat", "off", "none") else LIGHT_RIG
     OUT.mkdir(parents=True, exist_ok=True)
     jobs_file = OUT / "jobs.json"
     with open(jobs_file, "w", encoding="utf-8") as f:
-        json.dump({"dilate": 4, "jobs": jobs}, f, indent=2)
+        json.dump({"dilate": 4, "lightRig": rig, "jobs": jobs}, f, indent=2)
         f.write("\n")
     run(["node", str(BAKE_MJS), "--jobs", str(jobs_file),
-         "--out", str(DATA), "--manifest", str(MANIFEST)])
+         "--out", str(DATA), "--manifest", str(MANIFEST), "--light", light_arg(rig)])
     if not MANIFEST.exists():
         sys.exit(f"bake produced no manifest at {MANIFEST}")
     with open(MANIFEST, encoding="utf-8") as f:
@@ -152,8 +177,8 @@ def write_report(species, manifest, default_seeds, bans):
             lines.append(f"\nBanned seeds: {', '.join(str(s) for s in sorted(bans[sp['key']]))}")
         lines.append("")
         lines.append("| variant | texture | seed | real height | real width | W:H | "
-                     "alpha 0/mid/opaque | bake ms |")
-        lines.append("|---|---|---|---|---|---|---|---|")
+                     "alpha 0/mid/opaque | light | bake ms |")
+        lines.append("|---|---|---|---|---|---|---|---|---|")
         for mentry in mentries:
             index = int(mentry["id"].rsplit("_", 1)[1])
             if "error" in mentry:
@@ -168,7 +193,8 @@ def write_report(species, manifest, default_seeds, bans):
                 f"| {mentry['realHeightMeters']:.1f} m | {mentry['realWidthMeters']:.1f} m "
                 f"| {wh:.1f} "
                 f"| {alpha.get('transparent', 0)}/{alpha.get('mid', 0) + alpha.get('high', 0)}"
-                f"/{alpha.get('opaque', 0)} | {mentry.get('ms', '?')} |"
+                f"/{alpha.get('opaque', 0)} | {light_label(mentry.get('lightRig'))} "
+                f"| {mentry.get('ms', '?')} |"
             )
         lines.append("")
     lines += [
@@ -188,6 +214,9 @@ def main():
     parser.add_argument("--ban", action="append", metavar="KEY:SEED[,SEED]",
                         help="exclude a defective seed from a species (repeatable)")
     parser.add_argument("--size", type=int, default=512, help="texture height in px")
+    parser.add_argument("--light", metavar="flat",
+                        help="'flat' bakes SeedThree's own flat white light (a bare albedo map); "
+                             "by default the bake runs under the light rig in LIGHT_RIG")
     args = parser.parse_args()
 
     species = seedthree_species()

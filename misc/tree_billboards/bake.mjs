@@ -1,6 +1,7 @@
 // UrbanEye3D billboard bake driver (production successor of poc/run-poc.mjs).
 //
 //   node bake.mjs --jobs jobs.json --out OUT [--manifest FILE] [--flatten "#8a8a8a"]
+//                 [--light flat|key=value...] [--quiet]
 //   node bake.mjs --list-species FILE     # SeedThree's own species registry (key/name/latin/biome)
 //
 // jobs.json: { "dilate": 4, "jobs": [ { "id", "species", "seed", "size", "views",
@@ -35,9 +36,32 @@ const jobsFile = argOf('jobs');
 const listFile = argOf('list-species'); // dump SeedThree's own species registry and exit
 const OUT = (argOf('out') || '').replace(/\\/g, '/'); // no default: the pipeline passes the stage dir
 const MANIFEST = argOf('manifest', `${OUT}/bake-manifest.json`).replace(/\\/g, '/');
+// --light: "flat" (or nothing) = SeedThree's flat white albedo bake; "preset" or
+// "sunEl=70 sunInt=2.2" = bake lit under SeedThree's light rig with those overrides.
+// --quiet: manifest with measurements, no PNG — how two lightings are A/B-compared.
 const FLAT_BG = argOf('flatten', null); // hex color => also write flattened previews
+const QUIET = process.argv.includes('--quiet');
+const LIGHT_GIVEN = process.argv.includes('--light');
+const LIGHT = (argOf('light', '') || '').trim();
+const lightRig = (() => {
+  if (!LIGHT || LIGHT === 'flat' || LIGHT === 'off') return null;
+  const rig = {};
+  const body = LIGHT.startsWith('preset') ? LIGHT.slice(6) : LIGHT;
+  for (const tok of body.split(/[,\s]+/)) {
+    if (!tok) continue;
+    const at = tok.indexOf('=');
+    if (at < 1) throw new Error('--light wants key=value pairs, got: ' + tok);
+    const value = Number(tok.slice(at + 1));
+    if (!Number.isFinite(value)) throw new Error('--light ' + tok + ': value must be a number');
+    rig[tok.slice(0, at)] = value;
+  }
+  return rig;
+})();
+// --light on the command line wins over the lightRig in jobs.json, so an A/B run
+// measures what it asks for and not what the pipeline wrote.
+const rigOf = (job) => (LIGHT_GIVEN ? lightRig : job.lightRig ?? spec.lightRig ?? lightRig);
 if (!jobsFile && !listFile) {
-  console.error('usage: node bake.mjs --jobs jobs.json --out DIR [--manifest FILE] [--flatten "#8a8a8a"]');
+  console.error('usage: node bake.mjs --jobs jobs.json --out DIR [--manifest FILE] [--flatten "#8a8a8a"] [--light "preset sunEl=70"] [--quiet]');
   console.error('   or: node bake.mjs --list-species FILE  (writes SeedThree\'s species registry JSON, no baking)');
   process.exit(2);
 }
@@ -46,6 +70,12 @@ if (jobsFile && !OUT) {
   process.exit(2);
 }
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
+
+// Read the jobs file before anything expensive starts: a file written by PowerShell
+// carries a BOM, which JSON.parse rejects, and failing after Chrome was launched
+// wastes a browser start-up.
+const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+const spec = jobsFile ? readJson(jobsFile) : null;
 
 const require = createRequire(`${SEEDTHREE}/package.json`);
 const sharp = require('sharp');
@@ -66,6 +96,44 @@ const seedthreeRev = (() => {
     return /^[0-9a-f]{40}$/.test(head) ? head : 'unknown';
   } catch { return 'unknown'; }
 })();
+
+// How the finished billboard reads, over the opaque texels of the crop; the manifest
+// keeps these per job, which is the only objective way to compare two lightings.
+//   spread — p90-p10 of luminance (how many tones the crown shows); vgrad — bottom third
+//   minus top third (lit from above reads negative); share3 — share of the three
+//   commonest colours, the simplest "one flat green" detector.
+function measureOf(raw, bakeSize, crop) {
+  const lum = [];
+  const hist = new Map();
+  let rSum = 0, gSum = 0, bSum = 0, n = 0;
+  const third = Math.max(1, Math.floor(crop.height / 3));
+  let topSum = 0, topN = 0, botSum = 0, botN = 0;
+  for (let y = 0; y < crop.height; y++) {
+    for (let x = 0; x < crop.width; x++) {
+      const i = ((crop.top + y) * bakeSize + crop.left + x) * 4;
+      if (raw[i + 3] < 16) continue; // fully transparent / edge-blend texels
+      const r = raw[i], g = raw[i + 1], b = raw[i + 2];
+      const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      lum.push(l);
+      rSum += r; gSum += g; bSum += b; n += 1;
+      const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+      hist.set(key, (hist.get(key) || 0) + 1);
+      if (y < third) { topSum += l; topN += 1; } else if (y >= crop.height - third) { botSum += l; botN += 1; }
+    }
+  }
+  if (!n) return null;
+  lum.sort((a, b) => a - b);
+  const pct = (p) => Math.round(lum[Math.min(lum.length - 1, Math.floor(p * lum.length))] * 10) / 10;
+  const top3 = [...hist.values()].sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0);
+  const r1 = (v) => Math.round(v * 10) / 10;
+  return {
+    n, mean: [r1(rSum / n), r1(gSum / n), r1(bSum / n)],
+    lumMean: r1(lum.reduce((a, b) => a + b, 0) / n),
+    p10: pct(0.1), p90: pct(0.9), spread: r1(pct(0.9) - pct(0.1)),
+    vgrad: r1(botSum / botN - topSum / topN),
+    share3: Math.round(top3 / n * 1000) / 10, // percent
+  };
+}
 
 const findChrome = () => {
   const candidates = [
@@ -99,12 +167,19 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(PORT, '127.0.0.1', r));
 
 // ---- headless Chrome over raw CDP (same transport the POC validated) --------
-const profile = `${OUT}/intermediates/chrome-profile`;
+const profile = path.resolve(`${OUT}/intermediates/chrome-profile`);
 fs.rmSync(profile, { recursive: true, force: true });
-const chrome = spawn(findChrome(), [
+const chromeExe = findChrome();
+const chromeHint = 'browser: ' + chromeExe + ', profile: ' + profile + ', debug port: ' + (PORT + 1);
+const chrome = spawn(chromeExe, [
   '--headless=new', `--remote-debugging-port=${PORT + 1}`, `--user-data-dir=${profile}`,
   '--enable-unsafe-webgpu', '--hide-scrollbars', '--disable-extensions', '--no-first-run',
 ], { stdio: 'ignore' });
+// Chrome dies with a bare exit code when the profile path or the flags are refused
+// (a relative --user-data-dir does exactly that), which otherwise looks like a hang.
+chrome.on('error', (err) => { console.error('chrome could not start (' + chromeHint + '): ' + err.message); cleanup(2); });
+let chromeExit = null;
+chrome.on('exit', (code) => { chromeExit = code; });
 
 const cleanup = (code) => {
   try { chrome.kill(); } catch { /* already gone */ }
@@ -115,10 +190,14 @@ const cleanup = (code) => {
 const cdpPort = PORT + 1;
 let pages = null;
 for (let i = 0; i < 40 && !pages; i++) {
+  if (chromeExit !== null) {
+    console.error('chrome exited early, code=' + chromeExit + ' (' + chromeHint + ')');
+    cleanup(2);
+  }
   await new Promise((r) => setTimeout(r, 500));
   try { pages = await (await fetch(`http://127.0.0.1:${cdpPort}/json/list`)).json(); } catch { /* not up yet */ }
 }
-if (!pages) { console.error('chrome debug port never came up'); cleanup(2); }
+if (!pages) { console.error('chrome debug port never came up (' + chromeHint + ')'); cleanup(2); }
 
 const target = pages.find((e) => e.type === 'page') || pages.find((e) => e.type === 'browser');
 const socket = new WebSocket(target.webSocketDebuggerUrl);
@@ -171,8 +250,7 @@ if (listFile) {
   cleanup(0);
 }
 
-// ---- run the jobs ------------------------------------------------------------
-const spec = JSON.parse(fs.readFileSync(jobsFile, 'utf8'));
+// ---- run the jobs (the jobs file was read before Chrome was started) ---------
 const jobs = spec.jobs || [];
 let manifest = { format: 'urbaney3d-tree-billboards-manifest/1', entries: {} };
 if (fs.existsSync(MANIFEST)) {
@@ -192,6 +270,7 @@ for (const job of jobs) {
   const entry = {
     id: job.id, species: job.species, seed: job.seed,
     controls: job.controls ?? {}, lod: job.lod ?? {}, size, views,
+    lightRig: rigOf(job) ?? 'flat',
     rev: seedthreeRev, bakedAt: new Date().toISOString(),
   };
   // Attempt 0: standard framing. If the silhouette comes out smaller than the final
@@ -205,6 +284,7 @@ for (const job of jobs) {
       species: job.species, seed: job.seed, size: bakeSize, views,
       controls: entry.controls, lod: entry.lod,
       dilate: job.dilate ?? spec.dilate ?? 4, margin: jobMargin,
+      lightRig: entry.lightRig === 'flat' ? null : entry.lightRig,
     };
     try {
       res = await evaluate(`window.__bake(${JSON.stringify(bakeJob)})`);
@@ -332,10 +412,12 @@ for (const job of jobs) {
           else alpha.opaque += 1;
         }
       }
+      entry.meas = measureOf(raw, bakeSize, crop);
       entry.png = `${name}.png`;
       const shopped = () => sharp(raw, { raw: { width: bakeSize, height: bakeSize, channels: 4 } })
         .extract(crop)
         .resize({ width: pxW, height: pxH });
+      if (QUIET) continue; // A/B run: the manifest carries the numbers, no PNG on disk
       await shopped().png().toFile(`${OUT}/${name}.png`);
       if (FLAT_BG) {
         entry.flatPng = `${name}-flat.png`;
@@ -347,9 +429,15 @@ for (const job of jobs) {
     entry.size = size; // final spec (res.meta.size carries the bake raster size)
     entry.alpha = alpha;
     okCount += 1;
+    const m = entry.meas;
+    const measText = m
+      ? 'lum=' + m.lumMean + ' p10..p90=' + m.p10 + '..' + m.p90 + ' spread=' + m.spread
+        + ' vgrad=' + m.vgrad + ' share3=' + m.share3 + '%'
+      : 'lum=n/a';
     console.log(`OK ${job.id} ${entry.realWidthMeters}x${entry.realHeightMeters}m `
       + `${entry.pxW}x${entry.pxH}px (bake ${bakeSize}, crop ${entry.cropW}x${entry.cropH}) `
-      + `${res.ms}ms alpha=${JSON.stringify(alpha)}`);
+      + `${res.ms}ms light=${JSON.stringify(entry.lightRig)} ${measText} `
+      + `alpha=${JSON.stringify(alpha)}`);
     manifest.entries[job.id] = entry;
     break;
   }

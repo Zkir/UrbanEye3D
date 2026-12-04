@@ -96,8 +96,8 @@ data/15_trees_output/leaf_type_family_violations.csv: data/15_trees_output/tree_
 	python verify_leaf_types.py
 
 # Stage 17: SeedThree tree billboard textures (see misc/AGENTS.md, stage 17 section).
-# Needs an external SeedThree dependency (default D:\src\SeedThree, `npm install` done)
-# and Chrome/Edge with working WebGPU
+# Needs an external SeedThree dependency (default D:\src\SeedThree, `npm install` done,
+# seedthree-bake-light-rig.patch applied) and Chrome/Edge with working WebGPU
 data/17_seedthree_textures/bake.milestone: data/15_trees_output/tree_species.csv | data/17_seedthree_textures
 	python tree_billboards\make_tree_billboards.py --size 512
 	touch data\17_seedthree_textures\bake.milestone

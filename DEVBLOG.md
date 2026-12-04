@@ -1,5 +1,11 @@
 # Development History
 
+## Dec 4, 2026
+
+* Tree textures from SeedThree are baked now with realistig light: a low sun with shadows, so
+  leaves shade each other: a crown is lit from above, in shade at the base and varied
+  across its surface. 
+
 ## Dec 3, 2026
 
 * The pipeline that builds the plugin's tree species database works again. Plants of the World Online, which
