@@ -26,7 +26,7 @@ TREE_SYNONYMS_CSV = REPO / "misc" / "data" / "15_trees_output" / "tree_synonyms.
 ASSETS_TREES = DATA / "assets_trees.mapcss"
 PROVENANCE = DATA / "provenance.csv"
 # No commas: AssetListTest reads this CSV with a plain split(",").
-PROV_HEADER = ["file", "source", "attribution", "license", "preset", "seed",
+PROV_HEADER = ["file", "source", "attribution", "license", "preset", "seed", "leaves",
                "seedthree_rev", "baked_at"]
 SOURCE_URL = "https://github.com/SkyeShark/SeedThree"
 ATTRIBUTION = "SeedThree (SkyeShark) procedural render of its preset"
@@ -159,6 +159,7 @@ def main():
             continue
         rows.append([f"{tex_id}.png", SOURCE_URL, ATTRIBUTION, LICENSE,
                      str(mentry.get("species", "")), str(mentry.get("seed", "")),
+                     "yes" if mentry.get("leaves", True) else "no",
                      str(mentry.get("rev", ""))[:8], str(mentry.get("bakedAt", ""))])
     with open(PROVENANCE, "w", encoding="utf-8", newline="\n") as f:
         writer = csv.writer(f)

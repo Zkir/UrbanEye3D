@@ -35,12 +35,7 @@
         The patch adds `opts.lightRig` (sky/ground gradient + shadow-casting sun) to
         `bakeGroupToTextures()`. Upstream PR text:
         [docs/dev/SEEDTHREE_BAKE_LIGHT_RIG_PR.md](../docs/dev/SEEDTHREE_BAKE_LIGHT_RIG_PR.md).
-    *   The rig parameters live in `LIGHT_RIG` in `make_tree_billboards.py` (tuned by
-        visual review; `--light flat` reverts to SeedThree's flat albedo bake). Each baked
-        entry of `intermediates/manifest.json` records the rig it used and its measurements
-        (`lumMean`, `p10`/`p90`, `spread`, `vgrad`, `share3`), printed per job by `bake.mjs`;
-        that is how a re-tune is compared against the shipped textures. An explicit
-        `--light` on the command line wins over the rig written into `jobs.json`.
+
    
 *   **Buildings** are processed in order to create a file with "smart defaults" values. This part is highly experimental and not yet used by the plugin itself.
 

@@ -6,6 +6,12 @@
   selects just the clicked object; **Shift+click adds** it to the selection instead of replacing the
   selection, and **Ctrl+click switches** the clicked object in or out while everything else stays
   selected. Several building parts can be selected together now.
+* Each species-specific tree now comes in four baked textures instead of four unrelated individuals:
+  two trees (seed 1 and seed 2), each of them both in leaf and **leafless**, so the bare winter
+  silhouette of the very same tree is available. The 3D view still draws the first one; the other
+  three, both leafless ones included, are baked, documented and shipped with their provenance, so
+  the seasonal look and per-tree variety are one step away. All 38 species were re-baked with the
+  current SeedThree generator.
 
 ## Dec 4, 2026
 

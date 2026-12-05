@@ -4,8 +4,9 @@
 //                 [--light flat|key=value...] [--quiet]
 //   node bake.mjs --list-species FILE     # SeedThree's own species registry (key/name/latin/biome)
 //
-// jobs.json: { "dilate": 4, "jobs": [ { "id", "species", "seed", "size", "views",
-//              "controls", "lod", "dilate" } ] }   (views = azimuth degrees; 0 = front)
+// jobs.json: { "dilate": 4, "jobs": [ { "id", "species", "seed", "leaves", "size", "views",
+//              "controls", "lod", "dilate" } ] }   (views = azimuth degrees; 0 = front;
+//              leaves=false → controls.showLeaves=false, the bare skeleton)
 //
 // For every job: bakes the albedo channel at the requested size in one long-lived
 // headless Chrome page, crops the isotropic-frustum square RT to the tight
@@ -269,6 +270,10 @@ for (const job of jobs) {
   const baseMargin = job.margin ?? spec.margin ?? 1.03;
   const entry = {
     id: job.id, species: job.species, seed: job.seed,
+    // The canopy state: SeedThree's showLeaves=false grows the bare branch skeleton.
+    // Recorded explicitly so the manifest/report/provenance do not have to re-read
+    // the controls; job.leaves is what the pipeline writes.
+    leaves: job.leaves ?? (job.controls?.showLeaves !== false),
     controls: job.controls ?? {}, lod: job.lod ?? {}, size, views,
     lightRig: rigOf(job) ?? 'flat',
     rev: seedthreeRev, bakedAt: new Date().toISOString(),
@@ -362,7 +367,7 @@ for (const job of jobs) {
     if (shots.some((s) => s.edge) && !expanded) {
       expanded = true;
       jobMargin = +(jobMargin * 1.3).toFixed(3);
-      console.log(`EXPAND ${job.id}: silhouette touches frame edge, margin -> ${jobMargin}`);
+      //console.log(`EXPAND ${job.id}: silhouette touches frame edge, margin -> ${jobMargin}`);
       continue;
     }
     // Zoom in for short silhouettes (derived from the MEASURED silhouette; the offset
@@ -375,7 +380,7 @@ for (const job of jobs) {
         if (target < jobMargin) {
           didZoom = true;
           jobMargin = target;
-          console.log(`ZOOM ${job.id}: silhouette ${minLong}px < ${size}, margin -> ${jobMargin}`);
+          //console.log(`ZOOM ${job.id}: silhouette ${minLong}px < ${size}, margin -> ${jobMargin}`);
           continue;
         }
       }
@@ -434,10 +439,11 @@ for (const job of jobs) {
       ? 'lum=' + m.lumMean + ' p10..p90=' + m.p10 + '..' + m.p90 + ' spread=' + m.spread
         + ' vgrad=' + m.vgrad + ' share3=' + m.share3 + '%'
       : 'lum=n/a';
-    console.log(`OK ${job.id} ${entry.realWidthMeters}x${entry.realHeightMeters}m `
-      + `${entry.pxW}x${entry.pxH}px (bake ${bakeSize}, crop ${entry.cropW}x${entry.cropH}) `
-      + `${res.ms}ms light=${JSON.stringify(entry.lightRig)} ${measText} `
-      + `alpha=${JSON.stringify(alpha)}`);
+    //console.log(`OK ${job.id} ${entry.realWidthMeters}x${entry.realHeightMeters}m `
+    //  + `${entry.pxW}x${entry.pxH}px (bake ${bakeSize}, crop ${entry.cropW}x${entry.cropH}) `
+    //  + `${res.ms}ms leaves=${entry.leaves} light=${JSON.stringify(entry.lightRig)} ${measText} `
+    //  + `alpha=${JSON.stringify(alpha)}`);
+	console.log(`OK ${job.id}`);
     manifest.entries[job.id] = entry;
     break;
   }

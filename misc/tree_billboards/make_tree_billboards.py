@@ -5,15 +5,21 @@ The species list is NOT kept here: it is asked from SeedThree itself
 (`bake.mjs --list-species`, which evaluates SeedThree's own `listSpecies()`), so the
 keys, English names and Latin binomials always match the checkout being baked.
 
-Bakes N seed variants (default seeds 1-4) of every known species straight to
+Bakes every known species in 2 seeds x 2 foliage states = 4 variants, straight to
 final-quality transparent PNGs (default 512 px tall), named after the Latin
 binomial, e.g. `Quercus_alba_01.png`, into misc/data/17_seedthree_textures/ -
-together with manifest.json (provenance: SeedThree rev, seed, real metres, alpha
-histogram) and the preliminary report tree_billboards.md in the same folder.
+together with manifest.json (provenance: SeedThree rev, seed, leaves on/off, real
+metres, alpha histogram) and the preliminary report tree_billboards.md there.
 
-A defective individual is excluded with `--ban specieskey:seed` (remaining
-variants are renumbered). Mapping textures to OSM species/synonyms is deliberately
-NOT done here - that happens elsewhere and produces MapCSS rules elsewhere.
+The variant order is fixed, so a downstream rule always knows what it points at:
+_01 main texture, seed 1, WITH leaves; _02 seed 1, WITHOUT leaves; _03 seed 2 with
+leaves; _04 seed 2 without leaves. The bare variants are the winter/leafless look,
+grown with SeedThree's `showLeaves: false` (a leafless skeleton, no canopy).
+
+A defective seed is excluded with `--ban specieskey:seed`; it drops both foliage
+states of that seed and the remaining variants are renumbered. Mapping textures to
+OSM species/synonyms is deliberately NOT done here - that happens elsewhere and
+produces MapCSS rules elsewhere.
 """
 import argparse
 import json
@@ -39,6 +45,11 @@ LIGHT_RIG = {
     "sunAz": 25, "sunEl": 55, "shadowMap": 2048, "exposure": 1.22,
 }
 
+# SeedThree's own "Show leaves" dial: false drops the canopy entirely and grows the
+# bare branch skeleton (tree.js checks species.foliage !== false). This is the leafless
+# variant of a species, not a different tree: same seed, same branches, no leaf cards.
+SHOW_LEAVES_OFF = {"showLeaves": False}
+
 
 def light_label(rig):
     """Short, readable spelling of how one texture in the report was lit."""
@@ -53,6 +64,13 @@ def light_arg(spec):
     if spec is None:
         return "flat"
     return " ".join(f"{k}={v}" for k, v in spec.items())
+
+
+def leaves_label(mentry):
+    """How one manifest entry was grown: full canopy or the bare skeleton."""
+    if "leaves" in mentry:
+        return "yes" if mentry["leaves"] else "no (bare)"
+    return "no (bare)" if mentry.get("controls", {}).get("showLeaves") is False else "yes"
 
 
 def latin_slug(name):
@@ -99,16 +117,23 @@ def bake(args, species, bans, default_seeds):
             continue
         slug = latin_slug(sp.get("latin") or sp["name"])
         kept = [s for s in default_seeds if s not in bans.get(sp["key"], set())]
-        for index, seed in enumerate(kept, start=1):
-            jobs.append({
-                "id": f"{slug}_{index:02d}",
-                "species": sp["key"],
-                "seed": seed,
-                "size": args.size,
-                "views": [0],
-                "controls": {},
-                "lod": {},
-            })
+        # Fixed variant order: each seed contributes its with-leaves texture first, then
+        # the very same tree without leaves. _01 is the one the MapCSS rule ships, the
+        # rest are additional variants kept for later use.
+        index = 0
+        for seed in kept:
+            for leaves in (True, False):
+                index += 1
+                jobs.append({
+                    "id": f"{slug}_{index:02d}",
+                    "species": sp["key"],
+                    "seed": seed,
+                    "leaves": leaves,
+                    "size": args.size,
+                    "views": [0],
+                    "controls": {} if leaves else dict(SHOW_LEAVES_OFF),
+                    "lod": {},
+                })
     if not jobs:
         sys.exit("nothing to bake: --only/--ban filtered out every species")
     rig = None if args.light in ("flat", "off", "none") else LIGHT_RIG
@@ -159,8 +184,9 @@ def write_report(species, manifest, default_seeds, bans):
         "",
         "Final-quality transparent PNGs baked from SeedThree presets (species list asked from",
         f"SeedThree itself): front view, {size} px tall, seeds "
-        f"{', '.join(str(s) for s in default_seeds)} per species.",
-        "Ban a defective individual with `--ban specieskey:seed`; remaining variants renumber.",
+        f"{', '.join(str(s) for s in default_seeds)} per species, each seed baked twice —",
+        "with leaves and without them (`showLeaves: false`, the bare skeleton).",
+        "Ban a defective seed with `--ban specieskey:seed`; remaining variants renumber.",
         "Mapping these textures to OSM species/synonyms happens elsewhere, not in this pipeline.",
         f"SeedThree rev `{manifest.get('rev', '?')}`, run {manifest.get('runAt', '?')}.",
         "Note the bake light is flat white, so bark reads paler than in the plugin \u2014 judge",
@@ -176,14 +202,13 @@ def write_report(species, manifest, default_seeds, bans):
         if sp["key"] in bans:
             lines.append(f"\nBanned seeds: {', '.join(str(s) for s in sorted(bans[sp['key']]))}")
         lines.append("")
-        lines.append("| variant | texture | seed | real height | real width | W:H | "
-                     "alpha 0/mid/opaque | light | bake ms |")
-        lines.append("|---|---|---|---|---|---|---|---|---|")
+        lines.append("| variant | texture | seed | real height | real width | bake ms |")
+        lines.append("|---|---|---|---|---|---|")
         for mentry in mentries:
             index = int(mentry["id"].rsplit("_", 1)[1])
             if "error" in mentry:
                 lines.append(f"| _{index:02d} | BAKE FAILED: `{mentry['error'].splitlines()[0]}` "
-                             f"| {mentry['seed']} | | | | | |")
+                             f"| {mentry['seed']} | {leaves_label(mentry)} | | | | | |")
                 continue
             wh = 10.0 * mentry["realWidthMeters"] / mentry["realHeightMeters"]
             alpha = mentry.get("alpha", {})
@@ -191,9 +216,6 @@ def write_report(species, manifest, default_seeds, bans):
                 f"| _{index:02d} | ![{mentry['id']}]({mentry['id']}.png) `{mentry['id']}.png` "
                 f"| {mentry['seed']} "
                 f"| {mentry['realHeightMeters']:.1f} m | {mentry['realWidthMeters']:.1f} m "
-                f"| {wh:.1f} "
-                f"| {alpha.get('transparent', 0)}/{alpha.get('mid', 0) + alpha.get('high', 0)}"
-                f"/{alpha.get('opaque', 0)} | {light_label(mentry.get('lightRig'))} "
                 f"| {mentry.get('ms', '?')} |"
             )
         lines.append("")
@@ -209,7 +231,8 @@ def write_report(species, manifest, default_seeds, bans):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--seeds", help="comma-separated seed list per species (default 1,2,3,4)")
+    parser.add_argument("--seeds", help="comma-separated seed list per species "
+                                       "(default 1,2; every seed is baked with and without leaves)")
     parser.add_argument("--only", help="comma-separated SeedThree keys to restrict")
     parser.add_argument("--ban", action="append", metavar="KEY:SEED[,SEED]",
                         help="exclude a defective seed from a species (repeatable)")
@@ -220,7 +243,7 @@ def main():
     args = parser.parse_args()
 
     species = seedthree_species()
-    default_seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else [1, 2, 3, 4]
+    default_seeds = [int(s) for s in args.seeds.split(",")] if args.seeds else [1, 2]
     bake(args, species, parse_bans(args.ban), default_seeds)
 
 
