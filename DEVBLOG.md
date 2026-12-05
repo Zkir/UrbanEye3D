@@ -1,8 +1,15 @@
 # Development History
 
+## Dec 5, 2026
+
+* Selecting objects in the 3D window now works the way it does in the JOSM map. A plain click still
+  selects just the clicked object; **Shift+click adds** it to the selection instead of replacing the
+  selection, and **Ctrl+click switches** the clicked object in or out while everything else stays
+  selected. Several building parts can be selected together now.
+
 ## Dec 4, 2026
 
-* Tree textures from SeedThree are baked now with realistig light: a low sun with shadows, so
+* Tree textures from SeedThree are baked now with realistic light: a low sun with shadows, so
   leaves shade each other: a crown is lit from above, in shade at the base and varied
   across its surface. 
 

@@ -90,9 +90,17 @@ public class DialogWindow3D extends ToggleDialog
                     RenderableElement picked = renderer3D.getPickedElement(e.getX(), e.getY());
                     if (picked != null && picked.primitiveId != null) {
                         if (listenedLayer != null) {
-                            OsmPrimitive primitive = listenedLayer.getDataSet().getPrimitiveById(picked.primitiveId);
+                            DataSet dataSet = listenedLayer.getDataSet();
+                            OsmPrimitive primitive = dataSet.getPrimitiveById(picked.primitiveId);
                             if (primitive != null) {
-                                listenedLayer.getDataSet().setSelected(primitive);
+                                // Same modifiers as the JOSM select tool: Ctrl toggles, Shift adds, plain click replaces.
+                                if (e.isControlDown()) {
+                                    dataSet.toggleSelected(primitive);
+                                } else if (e.isShiftDown()) {
+                                    dataSet.addSelected(primitive);
+                                } else {
+                                    dataSet.setSelected(primitive);
+                                }
                             }
                         }
                     }
