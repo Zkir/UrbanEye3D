@@ -92,9 +92,16 @@ def report_invalid_species(invalid_species, valid_species, valid_genus):
                     suggested_changes += [{"species":species, "species_new":accepted_name, "status":status, "count":count }] 
             
                 
+    # 'Accepted' and 'Synonym' names are correct in OSM: the plugin cannot use them only
+    # because OSM does not carry enough leaf_type / leaf_cycle data to build an entry for
+    # the species database. There is nothing to fix in OSM for them, so they are kept out
+    # of the changes list (they are still reported in tree_species_invalid.md).
+    not_fixable = ('Accepted', 'Synonym')
     with open(OUTPUT_CHANGES_FILE, mode='w', encoding='utf-8') as f:
         f.write("species,accepted_name,status,count\n")
         for s in suggested_changes:
+            if s['status'] in not_fixable:
+                continue
             f.write(f"{s['species']},{s['species_new']},{s['status']},{s['count']}\n")
                 
     return suggested_changes            
@@ -151,7 +158,9 @@ def report_invalid_species2(suggested_changes, all_species, invalid_species):
         md.write("'Valid' means that  either *binomial part* of the species tag value is reported by [POWO](https://powo.science.kew.org/) as 'accepted' or as 'synonym' or is present in the [osm-wiki species list](https://wiki.openstreetmap.org/wiki/Tag:natural%3Dtree/List_of_Species), or species tag value can be interpreted as cultivar name.\n\n")
         
         md.write(f"## Invalid Species\n\n")
-        md.write("The following species are frequent in OpenStreetMap, but missing from the [curated list](https://wiki.openstreetmap.org/wiki/Tag:natural%3Dtree/List_of_Species):\n\n")
+        md.write("Two kinds of names are listed here:\n\n")
+        md.write("* not a valid species name (`Typo`, `Formatting`) — can and should be corrected in OSM;\n")
+        md.write("* valid name (`Accepted`, `Synonym`) for which OSM does not have `leaf_type` and `leaf_cycle` data. Either add these tags to (some) trees of the species in OSM, or add the species to [the curated list on the OSM wiki](https://wiki.openstreetmap.org/wiki/Tag:natural%3Dtree/List_of_Species).\n\n")
         
         
         md.write(f"|Species|Status|Count|\n")

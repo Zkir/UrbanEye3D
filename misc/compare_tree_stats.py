@@ -233,7 +233,14 @@ def main():
     print(f"Complete Wiki table saved to: {OUTPUT_WIKI_FILE}")
     
     # 6. Output Markdown suggestions
-    
+
+    # merge_tree_data.py also adds the accepted name of a synonym when that name is not
+    # known from the curated list or from the species found in OSM. Those records are not
+    # 'found' here, but they do end up in the species database, so count them too.
+    known = set(existing_species_norm)
+    known.update(normalize_and_binomial(s['species']) for s in final_suggestions if s['eff_status'] == 'Accepted')
+    n_added_by_merge = len({normalize_and_binomial(s['powo_accepted']) for s in synonyms if s['powo_accepted']} - known)
+
     with open(OUTPUT_MD_FILE, mode='w', encoding='utf-8') as md:
         md.write(f"# Found Species Report \n")
         md.write(f"* Threshold: {THRESHOLD}\n\n")
@@ -241,9 +248,10 @@ def main():
         md.write(f"|Source | Species| \n")
         md.write(f"| :--- | :--- |\n")
         md.write(f"|Curated list | {n_curated}|\n")
-        md.write(f"|Found in OSM data (confimed by POWO) |{n_accepted}|\n")
-        md.write(f"|Synonyms (confimed by POWO) | {len(synonyms)}|\n")
-        md.write(f"|**TOTAL RECORS** |**{n_curated+n_accepted+len(synonyms)}**|")
+        md.write(f"|Found in OSM data (confirmed by POWO) |{n_accepted}|\n")
+        md.write(f"|Synonyms (confirmed by POWO) | {len(synonyms)}|\n")
+        md.write(f"|Missing accepted names of the synonyms above | {n_added_by_merge}|\n")
+        md.write(f"|**Final species database** |**{n_curated+n_accepted+len(synonyms)+n_added_by_merge}**|")
         
         
         print(f"Markdown report saved to: {OUTPUT_MD_FILE}")
