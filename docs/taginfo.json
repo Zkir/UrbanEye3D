@@ -1,6 +1,6 @@
 {
   "data_format" : 1,
-  "data_updated" : "20261213T132139Z",
+  "data_updated" : "20261213T174036Z",
   "project" : {
     "name" : "Urban Eye 3D",
     "description" : "JOSM plugin for 3D visualization of buildings",
@@ -301,6 +301,10 @@
     "key" : "building",
     "value" : "no",
     "description" : "Used for 2D ground plane rendering"
+  }, {
+    "key" : "building",
+    "value" : "roof",
+    "description" : "Supposed to be a canopy. If no building parts are present, it is rendered as a roof plus columns at the corners of the outline."
   }, {
     "key" : "circumference",
     "description" : "Used to estimate height of trees (natural=tree)"
@@ -1449,11 +1453,11 @@
   }, {
     "key" : "wall",
     "value" : "no",
-    "description" : "Alternative for building:part=roof. In case of building:part=yes + wall=no walls are not generated and roof floats"
+    "description" : "Alternative for building=roof or building:part=roof. In case of building:part=yes + wall=no walls are not generated and roof floats"
   }, {
     "key" : "wall",
     "value" : "yes",
-    "description" : "Used to override building:part=roof. For building:part=roof + wall=yes walls are still created"
+    "description" : "Used to override building=roof or building:part=roof. For building:part=roof + wall=yes walls are still created"
   }, {
     "key" : "waterway",
     "value" : "canal",

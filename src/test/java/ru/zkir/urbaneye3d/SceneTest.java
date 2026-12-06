@@ -22,6 +22,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
+import ru.zkir.urbaneye3d.utils.FlatEarth;
 import ru.zkir.urbaneye3d.utils.ObjImporter;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -282,16 +283,17 @@ class SceneTest {
         //  Exact number of  buildings/objects is not so important.
         //  We just need to understand how the picture changes.
         long NumberOfObjects = scene.renderableElements.stream().filter(e -> e.getMesh().textureName == null).count();
-        final int MIN_OBJECTS = 6888;
-        final int MAX_OBJECTS = 6890; //with polygonal memorials
+        final int MIN_OBJECTS = 6910;
+        final int MAX_OBJECTS = 6914; //with polygonal memorials and building=roof generated parts: roofs and columns
 
         // number of objects should match
         assertTrue(NumberOfObjects >= MIN_OBJECTS && NumberOfObjects <= MAX_OBJECTS, "Number of objects " + NumberOfObjects + " is NOT in the reasonable range " + MIN_OBJECTS + ".." + MAX_OBJECTS);
 
         long NumberOfBuildingPassagesCut =    scene.renderableElements.stream().filter(e -> e.building_passages > 0).count();
         long NumberOfBuildingPassagesFailed = scene.renderableElements.stream().filter(e -> e.building_passages < 0).count();
-        assertEquals(109, NumberOfBuildingPassagesCut);
-        assertEquals(0, NumberOfBuildingPassagesFailed);
+        //two of them belong to building=roof canopies, which have no walls to cut through
+        assertEquals(107, NumberOfBuildingPassagesCut, "Number of cut building passages differs.");
+        assertEquals(0, NumberOfBuildingPassagesFailed, "Some building passages failed.");
 
         //Some kind of hack: topology test for parts with building passage only.
         for (var re : scene.renderableElements) {
@@ -865,6 +867,183 @@ class SceneTest {
         RoofGeneratorTopologyTest.assertNoDegeneratedFaces(re.getMesh(), "HippedWithHole");
         RoofGeneratorTopologyTest.AssertMeshTopology(re.getMesh(), re.getMesh().getMinBounds().z, re.getMesh().getMaxBounds().z, "HippedWithHole");
 
+    }
+
+    /**
+     * A building tagged building=roof and having no building parts is a canopy, not a solid volume:
+     * the plugin generates its parts automatically, one building:part=roof plus four corner columns.
+     */
+    @Test
+    void testRoofBuildingGetsParts() {
+        // Arrange: a 10x6 building=roof, rotated by 30 degrees so that columns must follow the outline, not the BBox
+        DataSet dataSet = new DataSet();
+        LatLon center = new LatLon(55.75, 37.61);
+        double cos = Math.cos(Math.toRadians(30));
+        double sin = Math.sin(Math.toRadians(30));
+        Way canopy = new Way();
+        for (double[] corner : new double[][]{{-5, -3}, {5, -3}, {5, 3}, {-5, 3}}) {
+            Node cornerNode = new Node(FlatEarth.fromLocalCoords(corner[0] * cos - corner[1] * sin,
+                    corner[0] * sin + corner[1] * cos, center));
+            dataSet.addPrimitive(cornerNode);
+            canopy.addNode(cornerNode);
+        }
+        canopy.addNode(canopy.firstNode());
+        canopy.put("building", "roof");
+        canopy.put("min_height", "4");
+        canopy.put("height", "6");
+        canopy.put("roof:shape", "gabled");
+        canopy.put("roof:height", "2");
+        canopy.put("roof:colour", "#00ff00");
+        dataSet.addPrimitive(canopy);
+
+        Scene scene = new Scene();
+
+        // Act
+        Scene.SceneUpdate update = scene.calculateUpdate(dataSet);
+        scene.applyUpdate(update);
+
+        // Assert: one roof and four columns
+        assertEquals(5, scene.renderableElements.size(), "Expected a roof part plus four columns.");
+        int roofs = 0;
+        int columns = 0;
+        for (var re : scene.renderableElements) {
+            RoofGeneratorTopologyTest.AssertMeshTopology(re.getMesh(), re.getMesh().getMinBounds().z,
+                    re.getMesh().getMaxBounds().z, "building=roof canopy");
+            double top = re.getMesh().getMaxBounds().z;
+            double bottom = re.getMesh().getMinBounds().z;
+            if (top > 5.9 && top < 6.1) {
+                //the roof: from the top down to the underside of the slab
+                assertEquals(3.75, bottom, 0.01, "Roof slab is not extruded downwards");
+                roofs++;
+            } else {
+                //a column: from the ground up to the underside of the roof.
+                //The underside of a gabled roof slab is offset from the sloped surface, so above
+                //a corner it is a bit lower than the nominal eaves height of 4 m.
+                assertEquals(0.0, bottom, 0.01, "Column should stand on the ground");
+                assertEquals(3.888, top, 0.02, "Column should reach the underside of the roof");
+                //column must stand at a corner of the outline, inside the outline
+                double cx = (re.getMesh().getMinBounds().x + re.getMesh().getMaxBounds().x) / 2;
+                double cy = (re.getMesh().getMinBounds().y + re.getMesh().getMaxBounds().y) / 2;
+                double along = cx * cos + cy * sin;     //in the coordinate system of the rotated outline
+                double across = -cx * sin + cy * cos;
+                assertTrue(Math.abs(along) < 5 && Math.abs(across) < 3,
+                        "Column at (" + along + "," + across + ") is outside of the outline");
+                assertTrue(Math.abs(along) > 4.4 && Math.abs(across) > 2.4,
+                        "Column at (" + along + "," + across + ") does not stand at a corner of the outline");
+                columns++;
+            }
+            if (SAVE_TEST_RESULTS_TO_FILE) {
+                saveMeshToObj(re.getMesh(), TEST_OUTPUT_DIR + "/RoofCanopy/element_" + roofs + "_" + columns + ".obj");
+            }
+        }
+        assertEquals(1, roofs, "Expected exactly one generated roof part");
+        assertEquals(4, columns, "Expected exactly four generated columns");
+    }
+
+    /**
+     * Columns of a canopy stand at the corners of the drawn outline, not at the corners of its bounding box:
+     * an L-shaped outline has six corners, so it must get six columns, all of them inside the outline.
+     */
+    @Test
+    void testRoofCanopyColumnsFollowOutlineCorners() {
+        DataSet dataSet = new DataSet();
+        LatLon center = new LatLon(55.75, 37.61);
+        double[] xs = {0, 10, 10, 4, 4, 0};
+        double[] ys = {0, 0, 4, 4, 10, 10};
+        Way canopy = new Way();
+        for (int i = 0; i < xs.length; i++) {
+            Node node = new Node(FlatEarth.fromLocalCoords(xs[i] - 5, ys[i] - 5, center));
+            dataSet.addPrimitive(node);
+            canopy.addNode(node);
+        }
+        canopy.addNode(canopy.firstNode());
+        canopy.put("building", "roof");
+        canopy.put("min_height", "3");
+        canopy.put("height", "4");
+        dataSet.addPrimitive(canopy);
+
+        Scene scene = new Scene();
+        scene.applyUpdate(scene.calculateUpdate(dataSet));
+
+        int columns = 0;
+        for (var re : scene.renderableElements) {
+            if (re.getMesh().getMinBounds().z > 1) {
+                continue; //the roof, which floats
+            }
+            columns++;
+            double cx = (re.getMesh().getMinBounds().x + re.getMesh().getMaxBounds().x) / 2;
+            double cy = (re.getMesh().getMinBounds().y + re.getMesh().getMaxBounds().y) / 2;
+            boolean inside = (cx > -5 && cx < 5 && cy > -5 && cy < -1) || (cx > -5 && cx < -1 && cy > -5 && cy < 5);
+            assertTrue(inside, "Column at (" + cx + "," + cy + ") grows outside of the L-shaped outline");
+        }
+        assertEquals(6, columns, "An L-shaped outline has six corners, so six columns are expected");
+    }
+
+    /**
+     * A column ends where the underside of the roof above it is, not at the nominal eaves height:
+     * a skillion canopy is higher on one side than on the other, so its columns must differ in height
+     * and each of them must touch the roof exactly.
+     */
+    @Test
+    void testRoofCanopyColumnsReachTheRoofUnderside() {
+        //a T-shaped outline, skillion roof sloping towards north
+        DataSet dataSet = new DataSet();
+        LatLon center = new LatLon(55.75, 37.61);
+        double[] xs = {0, 12, 12, 8, 8, 4, 4, 0};
+        double[] ys = {0, 0, 4, 4, 8, 8, 4, 4};
+        Way canopy = new Way();
+        for (int i = 0; i < xs.length; i++) {
+            Node node = new Node(FlatEarth.fromLocalCoords(xs[i] - 6, ys[i] - 4, center));
+            dataSet.addPrimitive(node);
+            canopy.addNode(node);
+        }
+        canopy.addNode(canopy.firstNode());
+        canopy.put("building", "roof");
+        canopy.put("min_height", "4");
+        canopy.put("height", "8");
+        canopy.put("roof:shape", "skillion");
+        canopy.put("roof:height", "3");
+        canopy.put("roof:direction", "0"); //the roof rises towards north
+        dataSet.addPrimitive(canopy);
+
+        Scene scene = new Scene();
+        scene.applyUpdate(scene.calculateUpdate(dataSet));
+
+        Mesh roof = null;
+        for (var re : scene.renderableElements) {
+            if (re.getMesh().getMinBounds().z > 1) {
+                roof = re.getMesh();
+            }
+        }
+        assertNotNull(roof, "The floating roof of the canopy is not rendered");
+
+        int columns = 0;
+        boolean followsRoofShape = false;
+        double lowest = Double.MAX_VALUE;
+        double highest = -Double.MAX_VALUE;
+        for (var re : scene.renderableElements) {
+            Mesh column = re.getMesh();
+            if (column == roof || column.getMinBounds().z > 1) {
+                continue;
+            }
+            columns++;
+            double cx = (column.getMinBounds().x + column.getMaxBounds().x) / 2;
+            double cy = (column.getMinBounds().y + column.getMaxBounds().y) / 2;
+            double underside = roof.getBottommostVerticalRayIntersection(cx, cy);
+            assertEquals(underside, column.getMaxBounds().z, 0.02,
+                    "Column at (" + cx + "," + cy + ") does not reach the underside of the roof");
+            //8 - 3 = 5 is the nominal eaves height of this roof
+            if (Math.abs(column.getMaxBounds().z - 5.0) > 0.05) {
+                followsRoofShape = true;
+            }
+            lowest = Math.min(lowest, column.getMaxBounds().z);
+            highest = Math.max(highest, column.getMaxBounds().z);
+        }
+        assertEquals(8, columns, "A T-shaped outline has eight corners, so eight columns are expected");
+        assertTrue(followsRoofShape, "Columns must follow the actual roof shape, not the nominal eaves height");
+        //the skillion rises towards north by roof:height=3 over 8 meters of the outline
+        assertTrue(highest - lowest > 2.0 && highest - lowest < 3.2,
+                "Columns of a skillion canopy must differ in height, but they span only " + (highest - lowest) + " m");
     }
 
     @Test

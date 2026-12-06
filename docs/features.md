@@ -90,6 +90,15 @@ This tag is intended for parts of a building that consist only of a roof structu
 -   The object is positioned at its correct height level, appearing as a floating roof.
 -   This behavior can be overridden by explicitly adding the `wall=yes` tag, which will force the walls to be rendered.
 
+#### `building=roof` without parts
+
+An outline tagged `building=roof` that has no own parts, the plugin renders a canopy, and its parts are generated automatically: 
+a roof and columns at the corners of the outline. 
+
+![building=roof](images/building_roof.png)
+
+-   As in case of `building:part=roof`,  this behavior can be overridden with the `wall=yes` tag, which will force the walls to be rendered.
+
 #### `building:part=steps`
 
 This value is used to model flights of stairs. It does not have an effect on its own, but works in combination with other tags:

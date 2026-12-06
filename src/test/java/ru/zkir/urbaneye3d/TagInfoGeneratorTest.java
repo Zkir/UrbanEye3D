@@ -191,9 +191,10 @@ public class TagInfoGeneratorTest {
         TAG_DESCRIPTIONS.put("shape=frustum", "Building or man-made object has frustum shape. Useful for cooling towers and chimneys. Homebrew SM3DB extension");
         TAG_DESCRIPTIONS.put("shape=prism",   "Homebrew SM3DB extension: defines overall shape of the building. Default value. ");
 
-        TAG_DESCRIPTIONS.put("wall=yes", "Used to override building:part=roof. For building:part=roof + wall=yes walls are still created");
-        TAG_DESCRIPTIONS.put("wall=no", "Alternative for building:part=roof. In case of building:part=yes + wall=no walls are not generated and roof floats");
+        TAG_DESCRIPTIONS.put("wall=yes", "Used to override building=roof or building:part=roof. For building:part=roof + wall=yes walls are still created");
+        TAG_DESCRIPTIONS.put("wall=no", "Alternative for building=roof or building:part=roof. In case of building:part=yes + wall=no walls are not generated and roof floats");
 
+        TAG_DESCRIPTIONS.put("building=roof", "Supposed to be a canopy. If no building parts are present, it is rendered as a roof plus columns at the corners of the outline." );
         TAG_DESCRIPTIONS.put("building:part=roof", "Produces a floating roof without walls. Could be used to model canopies, awnings, or visors." );
         TAG_DESCRIPTIONS.put("building:part=steps", "Produces steps-shaped structure or a flight of stairs. Should be used together with roof:shape=skillion" );
 

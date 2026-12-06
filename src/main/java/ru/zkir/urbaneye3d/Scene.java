@@ -221,6 +221,17 @@ public class Scene {
                 parentTags=parent.getInterestingTags();
             }
 
+            //A building which is a canopy (building=roof, or building=yes + wall=no) and has no building parts
+            //is not a solid volume: its parts (a roof plus corner columns) are generated automatically.
+            //wall=yes forces walls, so such a building stays a solid volume.
+            if (isRoofCanopy(primitive)) {
+                for (RenderableElement element : createRoofCanopyParts(primitive, primitiveOrigin, mainContour, passages)) {
+                    newElements.add(element);
+                    buildingSpatialIndex.add(element);
+                }
+                continue;
+            }
+
             if (primitive instanceof Relation && mainContour.outerRings.size() > 1 && mainContour.innerRings.isEmpty()) {
                 // Split multipolygon with multiple outer rings and no inner rings
                 for (List<Point2D> outerRing : mainContour.outerRings) {
@@ -759,6 +770,145 @@ public class Scene {
             }
         }
         return containedParts;
+    }
+
+    /** Cross-section of an automatically generated column of a canopy, meters */
+    private static final double ROOF_CANOPY_COLUMN_SIZE = 0.4;
+
+    /**
+     * A building is a canopy (a roof on columns, not a solid volume) if it is tagged building=roof,
+     * or building=yes together with wall=no. An explicit wall=yes always wins and keeps the building solid.
+     */
+    private static boolean isRoofCanopy(OsmPrimitive primitive) {
+        if (primitive.hasTag("wall", "yes")) {
+            return false; //an explicit wall=yes keeps the building a solid volume
+        }
+        return primitive.hasTag("building", "roof") ||
+                (primitive.hasTag("building", "yes") && primitive.hasTag("wall", "no"));
+    }
+
+    /**
+     * Generates the building parts of a canopy: its outline is replaced by one
+     * building:part=roof with the tags of the building, plus rectangular columns at the corners of its outline.
+     * Columns rise up to the underside of the roof, so the roof shape of the building is respected.
+     */
+    private List<RenderableElement> createRoofCanopyParts(OsmPrimitive primitive, LatLon origin, Contour contour, List<Way> passages) {
+        Map<String, String> tags = primitive.getInterestingTags();
+
+        Map<String, String> roofTags = new HashMap<>(tags);
+        roofTags.remove("building");
+        roofTags.put("building:part", "roof");
+
+        //the recipe of the roof gives us the height its underside rests at
+        BuildingRecipe roof = RenderableElement.createBuildingOrPartRecipe(primitive, origin, contour, roofTags, null);
+        if (roof == null) {
+            return Collections.emptyList();
+        }
+
+        List<RenderableElement> result = new ArrayList<>();
+        RenderableElement roofElement = RenderableElement.createBuildingOrPart(primitive, origin, contour, roofTags, null, passages);
+        if (roofElement != null) {
+            result.add(roofElement);
+        }
+
+        Map<String, String> columnTags = new HashMap<>(tags);
+        columnTags.remove("building");
+        columnTags.remove("wall"); //columns are solid, wall=no belongs to the roof, not to them
+        columnTags.remove("min_height");
+        columnTags.remove("building:min_level");
+        columnTags.remove("roof:shape");
+        columnTags.remove("roof:height");
+        columnTags.remove("roof:levels");
+        columnTags.put("building:part", "column");
+
+        Mesh roofMesh = roofElement != null ? roofElement.getMesh() : null;
+
+        for (Contour columnContour : cornerColumnContours(contour.outerRings, ROOF_CANOPY_COLUMN_SIZE)) {
+            //the column must reach the actual underside of the roof above it, which is not
+            //the same as wallHeight for a roof of a complex shape (like in location=roof handling)
+            double height = roof.wallHeight;
+            if (roofMesh != null) {
+                double cx = 0;
+                double cy = 0;
+                for (Point2D p : columnContour.outerRings.get(0)) {
+                    cx += p.x;
+                    cy += p.y;
+                }
+                int n = columnContour.outerRings.get(0).size();
+                double underside = roofMesh.getBottommostVerticalRayIntersection(cx / n, cy / n);
+                if (!Double.isNaN(underside) && underside > 0) {
+                    height = underside;
+                }
+            }
+            columnTags.put("height", String.valueOf(height));
+            RenderableElement column = RenderableElement.createBuildingOrPart(primitive, origin, columnContour, columnTags, null);
+            if (column != null) {
+                result.add(column);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Contours of columns standing at the corners of the outline: a small square is put at every
+     * corner vertex of each outer ring, directed along the bisector of the corner and growing INSIDE
+     * the outline, so the column really supports the roof above that corner.
+     * Nearly straight vertices (a node in the middle of a wall) get no column.
+     */
+    private static List<Contour> cornerColumnContours(List<List<Point2D>> outerRings, double size) {
+        List<Contour> result = new ArrayList<>();
+        GeometryFactory factory = new GeometryFactory();
+        for (List<Point2D> ring : outerRings) {
+            Geometry outline = new Contour(ring, "XY").toJTSGeometry();
+            int n = ring.size();
+            if (n > 1 && ring.get(0).distance(ring.get(n - 1)) < 1e-6) {
+                n--; //a closed way repeats its first node at the end
+            }
+            for (int i = 0; i < n; i++) {
+                Point2D prev = ring.get((i - 1 + n) % n);
+                Point2D corner = ring.get(i);
+                Point2D next = ring.get((i + 1) % n);
+                Point2D in = corner.subtract(prev);
+                Point2D out = next.subtract(corner);
+                if (in.length() < 1e-6 || out.length() < 1e-6) {
+                    continue;
+                }
+                in = in.normalized();
+                out = out.normalized();
+                double turn = Math.atan2(in.cross(out), in.dot(out));
+                if (Math.abs(turn) < Math.toRadians(20)) {
+                    continue; //not a corner, just a node on a straight wall
+                }
+                //bisector of the corner; the inset shifts the column into the outline (a reflex corner grows the other way)
+                Point2D bisector = new Point2D(out.x - in.x, out.y - in.y).normalized();
+                double inset = size / Math.sqrt(2) + 0.01;
+                if (outline != null && !insideOutline(outline, factory, corner.x + inset * bisector.x, corner.y + inset * bisector.y)) {
+                    bisector = bisector.mult(-1);
+                    if (!insideOutline(outline, factory, corner.x + inset * bisector.x, corner.y + inset * bisector.y)) {
+                        continue; //nowhere to put a column at this corner without sticking out
+                    }
+                }
+                //axes of the square, at 45 degrees to the bisector: for a right corner they are parallel to the walls
+                double ux = Math.cos(Math.PI / 4) * bisector.x + Math.sin(Math.PI / 4) * bisector.y;
+                double uy = -Math.sin(Math.PI / 4) * bisector.x + Math.cos(Math.PI / 4) * bisector.y;
+                double vx = Math.cos(Math.PI / 4) * bisector.x - Math.sin(Math.PI / 4) * bisector.y;
+                double vy = Math.sin(Math.PI / 4) * bisector.x + Math.cos(Math.PI / 4) * bisector.y;
+                double cx = corner.x + inset * bisector.x;
+                double cy = corner.y + inset * bisector.y;
+                double half = size / 2;
+                List<Point2D> square = new ArrayList<>();
+                for (double[] offset : new double[][]{{-half, -half}, {half, -half}, {half, half}, {-half, half}}) {
+                    square.add(new Point2D(cx + offset[0] * ux + offset[1] * vx, cy + offset[0] * uy + offset[1] * vy));
+                }
+                result.add(new Contour(square, "XY"));
+            }
+        }
+        return result;
+    }
+
+    /** A column fits into the outline only if it is fully covered by it */
+    private static boolean insideOutline(Geometry outline, GeometryFactory factory, double x, double y) {
+        return outline.covers(factory.createPoint(new Coordinate(x, y)));
     }
 
     /**

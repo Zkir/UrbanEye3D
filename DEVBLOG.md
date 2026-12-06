@@ -1,5 +1,12 @@
 # Development History
 
+## Dec 12, 2026
+
+* As is well known, there is no such thing as a flying building. Nevertheless, the `building=roof` tag deserves special handling. 
+Now, if such a building has no parts, a canopy consisting of a roof supported by pillars is created.
+
+![building=roof](docs/images/building_roof.png)
+
 ## Dec 11, 2026
 
 * Two new memorial models arrived. `memorial=statue` is now rendered as a full figure on a pedestal
@@ -9,6 +16,7 @@
 * **Would you like to contribute?** The [equestrian statue](src/main/resources/models/memorial_equestrian_statue.obj) 
   could use some improvement — I don’t think  I quite got the rider’s legs right. 
   If you know Blender, your help would be very welcome.
+
 
 ## Dec 5, 2026
 

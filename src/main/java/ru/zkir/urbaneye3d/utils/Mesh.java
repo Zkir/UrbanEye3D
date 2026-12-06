@@ -478,7 +478,20 @@ public class Mesh {
      * @return z of the topmost intersection, or Double.NaN if the line does not cross the mesh
      */
     public double getTopmostVerticalRayIntersection(double x, double y) {
+        return getVerticalRayIntersection(x, y, true);
+    }
 
+    /**
+     * Finds the bottommost intersection of the vertical line going through (x,y) with the given mesh.
+     * This is the underside of the roof above that point, which differs from its top
+     * for a roof of a complex shape.
+     * @return z of the bottommost intersection, or Double.NaN if the line does not cross the mesh
+     */
+    public double getBottommostVerticalRayIntersection(double x, double y) {
+        return getVerticalRayIntersection(x, y, false);
+    }
+
+    private double getVerticalRayIntersection(double x, double y, boolean top) {
 
         Point3D min = this.getMinBounds();
         Point3D max = this.getMaxBounds();
@@ -487,14 +500,14 @@ public class Mesh {
             return Double.NaN;
         }
 
-        double topmost = Double.NaN;
+        double result = Double.NaN;
         for (int[] face : this.faces) {
             double z = getFaceZ(face, x, y);
-            if (!Double.isNaN(z) && (Double.isNaN(topmost) || z > topmost)) {
-                topmost = z;
+            if (!Double.isNaN(z) && (Double.isNaN(result) || (top ? z > result : z < result))) {
+                result = z;
             }
         }
-        return topmost;
+        return result;
     }
 
     /**
