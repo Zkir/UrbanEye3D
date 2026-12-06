@@ -177,13 +177,7 @@ Before performing a database lookup, species names undergo mandatory normalizati
 
 
 ### OSM Data Processing Pipeline (misc subproject)
-The `misc` folder contains a specialized subproject for large-scale processing of OpenStreetMap data. This pipeline starts with the global `planet-latest.osm.pbf` file and serves to extract, analyze, and enrich botanical and building data for the main plugin.
-*   There are the following main goals for this pipeline:
-    * Create the tree species list (`src/main/resources/data/tree_species.csv`) which is used to infer `leaf_type` tag, in case it is missing, in order to select most appropriate tree texture/model.
-    * Generate geographic tree statistics (`src/main/resources/data/spatial_stats_5x5.json`) based on OSM data to provide realistic rendering defaults when explicit tags are missing.
-	* Correct typo errors in `species` tag in the OSM database itself, creating osm-files with changes, so that they can be uploaded via JOSM.
-	* Create smart defaults for various building attributes, depending on building type (`building=*` value). This is not yet used currently by the plugin.
-    * Bake species-specific tree textures from the external [SeedThree](https://github.com/SkyeShark/SeedThree) generator. 
+The `misc` folder contains a specialized subproject for large-scale processing of OpenStreetMap data. This pipeline starts with the global `planet-latest.osm.pbf` file and serves to extract, analyze, and enrich botanical, building and other statistical data for the main plugin.
 *   See [misc/AGENTS.md](misc/AGENTS.md) for details.
 
 ---

@@ -1,10 +1,33 @@
-# Subproject: OSM dataprocessing pipeline
+# Subproject: OSM data processing pipeline
+
+The purpose of this pipeline is to extract and aggregate botanical, building and other statistical data from OSM and prepare it for the UrbanEye3D plugin.
 
 ## Operation instructions
 
-- **CRITICAL:** Never run `make clean` or delete any files from  `data`. folder. The most files are very expensive to generate.
-- If need to test something, run python scripts directly. 
+- **CRITICAL:** Never run `make clean` or delete any files from the `data` folder. Most files are very expensive to generate.
+- If you need to test something, run python scripts directly. 
 - Always run `pylint -E ` before reporting readiness of python scripts creation/adjustment
+- Resulting artefacts should be promoted to the plugin resources/documentation folders via copy command in the makefile, never created directly.
+
+## Artefacts
+
+The main artefacts created by the pipeline are the following:
+
+| Stage                 | Artefact  |  Description  | 
+| :---                  | :---      | :---          | 
+| 07_tags               | [popular_supported_tags.md](../docs/dev/popular_supported_tags.md) | A report presenting popular tags for point features, as used by the plugin. |
+| 07_tags               | [popular_missing_tags.md](../docs/dev/popular_missing_tags.md) | A report presenting popular tags for point features that the plugin does not currently use, but for which support could potentially be added.|
+| 15_trees_output       | [tree_species.csv](../src/main/resources/data/tree_species.csv) | List of species the plugin considers to be valid and uses to infer `leaf_type`. |
+| 15_trees_output       | [spatial_stats_5x5.json](../src/main/resources/data/spatial_stats_5x5.json )|Geospatial statistics of `leaf_type` aggregated by 5°×5° cells. Also includes most popular species for each grid cell. |
+| 15_trees_output       | [map_leaf_types.png](../docs/map_leaf_types.png)  | Visual representation of the above-mentioned json file|
+| 17_seedthree_textures | [*.png](../src/main/resources/textures/trees/) | Tree textures, produced via SeedThree library  |
+| 17_seedthree_textures | [provenance.csv](../src/main/resources/textures/trees/provenance.csv) | This file contains information about tree textures license and attribution |
+| 17_seedthree_textures | [assets_trees.mapcss](../src/main/resources/assets_trees.mapcss) | MapCSS rules for generated tree textures, to map textures with species names |
+|17_seedthree_textures | [seedthree_coverage.md](../docs/seedthree_coverage.md) |A report showing what proportion of trees in OSM are covered by SeedThree presets.|
+|30_flags |[*.png](../src/main/resources/textures/flags/)| Rasterised textures for flags, obtained from wikidata|
+|30_flags |[flag_rules.json](../src/main/resources/data/flag_rules.json)| Inference rules for flags|
+|40_wind_generators |[turbine_rules.json](../src/main/resources/data/turbine_rules.json)|Inference rules for wind turbines|
+|40_wind_generators |[turbine_models.md](../docs/turbine_models.md) | A report containing data on wind turbine models. |
 
 ## Notes
 
@@ -37,8 +60,7 @@
         [docs/dev/SEEDTHREE_BAKE_LIGHT_RIG_PR.md](../docs/dev/SEEDTHREE_BAKE_LIGHT_RIG_PR.md).
 
    
-*   **Buildings** are processed in order to create a file with "smart defaults" values. This part is highly experimental and not yet used by the plugin itself.
+*   **Buildings** are processed in order to create a file with "smart defaults" values. This part (`20_buildings`) is highly experimental and not yet used by the plugin itself.
 
-*   **Tag Popularity Analysis:**
-    *   `misc/popular_tags.py`: Fetches the most popular tags for nodes from Taginfo API, filters out metadata, and saves them to `misc/data/popular_tags.json`.
-    *   `misc/find_missing_tags.py`: Compares popular tags with `docs/taginfo.json` and generates a report (`docs/dev/popular_missing_tags.md`) of popular tags not yet supported by the plugin.
+---
+The Urban Eye is watching you!
