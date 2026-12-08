@@ -17,6 +17,7 @@ TREE_STATS_FILES := $(patsubst %,data/10_trees/tree_stats_%.csv,$(ANALYSIS_TYPES
 all: data/15_trees_output/tree_species.csv data/15_trees_output/tree_species_invalid.md data/15_trees_output/leaf_type_family_violations.csv data/10_trees/correlations.txt \
          data/15_trees_output/spatial_stats_5x5.json  data/15_trees_output/map_leaf_types.png\
          data/17_seedthree_textures/assets_trees.mapcss data/17_seedthree_textures/coverage.md \
+         data/17_seedthree_textures/top_genera.md \
          data/07_tags/popular_missing_tags.md  \
 		 data\30_flags\flag_rules.json data\30_flags\images-png.milestone \
 		 data/40_wind_generators/turbine_rules.json
@@ -111,6 +112,9 @@ data/17_seedthree_textures/assets_trees.mapcss: data/17_seedthree_textures/bake.
 data/17_seedthree_textures/coverage.md: data/17_seedthree_textures/assets_trees.mapcss data/10_trees/tree_species_all.csv
 	python tree_billboards\make_coverage_report.py
 	cmd /c "copy /b /v /y data\17_seedthree_textures\coverage.md ..\docs\seedthree_coverage.md"
+
+data/17_seedthree_textures/top_genera.md: data/17_seedthree_textures/assets_trees.mapcss data/10_trees/tree_species_all.csv
+	python tree_billboards\top_genera.py
 
 data/20_buildings/buildings.csv: data/05_extracts/buildings.osm | data/20_buildings
 	python osm_to_csv.py --input $< --output $@ --columns $(BUILDING_COLUMNS)
