@@ -1,5 +1,15 @@
 # Development History
 
+## Dec 11, 2026
+
+* Two new memorial models arrived. `memorial=statue` is now rendered as a full figure on a pedestal
+  instead of reusing the bust, and a statue tagged `statue=equestrian` gets a dedicated model of a
+  rider on a horse. Like the other memorials, both follow the `direction` tag and grow or shrink
+  with the mapped `height`. Statues tagged `historic=monument` are rendered with these models too. <br /> ![equestrian_statue.png](docs/images/equestrian_statue.png)
+* **Would you like to contribute?** The [equestrian statue](src/main/resources/models/memorial_equestrian_statue.obj) 
+  could use some improvement — I don’t think  I quite got the rider’s legs right. 
+  If you know Blender, your help would be very welcome.
+
 ## Dec 5, 2026
 
 * Selecting objects in the 3D window now works the way it does in the JOSM map. A plain click still

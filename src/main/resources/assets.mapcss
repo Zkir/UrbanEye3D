@@ -268,9 +268,22 @@ node[traffic_calming=table] {
 
 /* Memorial */
 node[historic=memorial][!memorial],
-node[historic=memorial][memorial=bust],
-node[historic=memorial][memorial=statue] {
+node[historic=memorial][memorial=bust] {
     model: "/models/memorial_bust.obj";
+    rotatable: true;
+    scalable: true;
+}
+
+node[historic=monument][memorial=statue],
+node[historic=memorial][memorial=statue] {
+    model: "/models/memorial_statue.obj";
+    rotatable: true;
+    scalable: true;
+}
+
+node[historic=monument][memorial=statue][statue=equestrian],
+node[historic=memorial][memorial=statue][statue=equestrian] {
+    model: "/models/memorial_equestrian_statue.obj";
     rotatable: true;
     scalable: true;
 }

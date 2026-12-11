@@ -244,8 +244,12 @@ The plugin visualizes various types of memorials and artworks.
 ### Memorials
 
 - `historic=memorial`: Rendered as a 3D model.
+- `historic=monument`: Recognized as well, but only together with a `memorial=*` subtype; such objects use the same models as memorials.
 - The `memorial=*` tag defines the subtype: `statue`, `sculpture`, `bust`, `stone`, `stele`, `obelisk` or `war_memorial`.
+- A `memorial=statue` gets a human figure on a pedestal; adding `statue=equestrian` selects a rider on a horse instead. 
 - The `direction` tag can be used to rotate the memorial.
+
+![equestrian statue](images/equestrian_statue.png)
 
 ### Wayside Crosses
 

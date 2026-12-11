@@ -1,6 +1,6 @@
 {
   "data_format" : 1,
-  "data_updated" : "20261127T193647Z",
+  "data_updated" : "20261211T161211Z",
   "project" : {
     "name" : "Urban Eye 3D",
     "description" : "JOSM plugin for 3D visualization of buildings",
@@ -514,6 +514,10 @@
     "key" : "historic",
     "value" : "memorial",
     "description" : "A memorial or monument, rendered as a 3D model."
+  }, {
+    "key" : "historic",
+    "value" : "monument",
+    "description" : "A monument. Rendered as a 3D model together with a memorial=* subtype; statue subtypes share the models of memorials."
   }, {
     "key" : "historic",
     "value" : "wayside_cross",
@@ -1347,6 +1351,10 @@
     "key" : "sport",
     "value" : "volleyball",
     "description" : "Indicates that the pitch is used for volleyball. Triggers rendering of volleyball court markings."
+  }, {
+    "key" : "statue",
+    "value" : "equestrian",
+    "description" : "A rider on a horse. Used with memorial=statue to select the equestrian statue model."
   }, {
     "key" : "step:height",
     "description" : "Defines the height of each individual step for building:part=steps. 0.16 is used as default "

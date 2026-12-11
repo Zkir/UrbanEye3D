@@ -122,6 +122,8 @@ public class TagInfoGeneratorTest {
         TAG_DESCRIPTIONS.put("denomination=orthodox", "Used with wayside crosses to select the Orthodox cross model.");
         TAG_DESCRIPTIONS.put("historic=memorial", "A memorial or monument, rendered as a 3D model.");
         TAG_DESCRIPTIONS.put("memorial=statue", "A memorial statue (personage/animal), rendered as 3D model.");
+        TAG_DESCRIPTIONS.put("statue=equestrian", "A rider on a horse. Used with memorial=statue to select the equestrian statue model.");
+        TAG_DESCRIPTIONS.put("historic=monument", "A monument. Rendered as a 3D model together with a memorial=* subtype; statue subtypes share the models of memorials.");
         TAG_DESCRIPTIONS.put("memorial=sculpture", "A memorial non figurative sculpture, rendered as 3D model.");
         TAG_DESCRIPTIONS.put("memorial=bust", "A memorial bust, rendered as a 3D model on a pedestal.");
         TAG_DESCRIPTIONS.put("memorial=obelisk", "A memorial obelisk, rendered as a 3D model.");

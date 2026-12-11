@@ -2386,9 +2386,10 @@
   <node id='650526795' timestamp='2019-11-26T15:23:42Z' uid='830106' user='literan' visible='true' version='4' changeset='77584561' lat='55.7564143' lon='37.6274596' />
   <node id='650526849' timestamp='2019-11-26T15:23:42Z' uid='830106' user='literan' visible='true' version='4' changeset='77584561' lat='55.7557412' lon='37.6277857' />
   <node id='650527866' timestamp='2019-11-26T15:23:42Z' uid='830106' user='literan' visible='true' version='4' changeset='77584561' lat='55.7564504' lon='37.6277344' />
-  <node id='660203683' timestamp='2026-08-10T21:41:26Z' uid='100812' user='Zkir' visible='true' version='56' changeset='187255425' lat='55.7558005' lon='37.6168756'>
+  <node id='660203683' timestamp='2026-12-11T01:18:01Z' uid='100812' user='Zkir' visible='true' version='57' changeset='193131305' lat='55.7558005' lon='37.6168756'>
     <tag k='artist_name' v='В. М. Клыков' />
     <tag k='direction' v='315' />
+    <tag k='height' v='6' />
     <tag k='historic' v='memorial' />
     <tag k='material' v='bronze' />
     <tag k='memorial' v='statue' />
@@ -2401,6 +2402,7 @@
     <tag k='name:zh' v='朱可夫元帥雕像' />
     <tag k='start_date' v='1995' />
     <tag k='statue' v='equestrian' />
+    <tag k='support' v='pedestal' />
     <tag k='toilets:wheelchair' v='no' />
     <tag k='wheelchair' v='yes' />
     <tag k='wikidata' v='Q4343526' />
@@ -13847,7 +13849,7 @@
   <node id='1958635848' timestamp='2012-10-11T15:22:14Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7504484' lon='37.6208015' />
   <node id='1958635859' timestamp='2012-10-11T15:22:14Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.750449' lon='37.6128854' />
   <node id='1958635863' timestamp='2012-10-11T15:22:14Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.750452' lon='37.6205147' />
-  <node id='1958635869' timestamp='2012-10-11T15:22:14Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7504546' lon='37.6123461' />
+  <node id='1958635869' timestamp='2026-12-11T00:48:44Z' uid='100812' user='Zkir' visible='true' version='2' changeset='193130883' lat='55.75044176888' lon='37.6123165957' />
   <node id='1958635879' timestamp='2012-10-11T15:22:15Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7504572' lon='37.6118345' />
   <node id='1958635886' timestamp='2012-10-11T15:22:15Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7504573' lon='37.6130142' />
   <node id='1958635890' timestamp='2012-10-11T15:22:15Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.750459' lon='37.6125911' />
@@ -13862,7 +13864,7 @@
   <node id='1958635960' timestamp='2017-04-24T10:28:07Z' uid='148021' user='djonline' visible='true' version='2' changeset='48086399' lat='55.7504826' lon='37.6126071' />
   <node id='1958635978' timestamp='2012-10-11T15:22:18Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7504779' lon='37.611959' />
   <node id='1958635983' timestamp='2012-10-11T15:22:18Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7504805' lon='37.6130881' />
-  <node id='1958635991' timestamp='2012-10-11T15:22:19Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7504818' lon='37.6123484' />
+  <node id='1958635991' timestamp='2026-12-11T00:48:44Z' uid='100812' user='Zkir' visible='true' version='2' changeset='193130883' lat='55.75046217595' lon='37.61226592207' />
   <node id='1958636000' timestamp='2012-10-11T15:22:19Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.750485' lon='37.6202442' />
   <node id='1958636002' timestamp='2012-10-11T15:22:19Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7504857' lon='37.6126606' />
   <node id='1958636012' timestamp='2012-10-11T15:22:19Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7504857' lon='37.6127225' />
@@ -13874,7 +13876,7 @@
   <node id='1958636066' timestamp='2012-10-11T15:22:21Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7505039' lon='37.6120465' />
   <node id='1958636067' timestamp='2012-10-11T15:22:21Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7505052' lon='37.6130743' />
   <node id='1958636089' timestamp='2012-10-11T15:22:22Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7505071' lon='37.6208634' />
-  <node id='1958636090' timestamp='2012-10-11T15:22:22Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7505077' lon='37.61233' />
+  <node id='1958636090' timestamp='2026-12-11T00:48:44Z' uid='100812' user='Zkir' visible='true' version='2' changeset='193130883' lat='55.75049147243' lon='37.61226562698' />
   <node id='1958636098' timestamp='2012-10-11T15:22:22Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.750509' lon='37.6118138' />
   <node id='1958636109' timestamp='2012-10-11T15:22:23Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7505097' lon='37.6129363' />
   <node id='1958636112' timestamp='2012-10-11T15:22:23Z' uid='260756' user='Felis Pimeja' visible='true' version='1' changeset='13454472' lat='55.7505119' lon='37.6123678' />
@@ -35859,15 +35861,19 @@
   <node id='3170506773' timestamp='2016-02-11T20:31:25Z' uid='571410' user='Антін Сартенченко' visible='true' version='2' changeset='37154972' lat='55.7501992' lon='37.6083852' />
   <node id='3170506774' timestamp='2016-02-11T20:31:25Z' uid='571410' user='Антін Сартенченко' visible='true' version='2' changeset='37154972' lat='55.7502035' lon='37.6083649' />
   <node id='3178376163' timestamp='2014-11-10T07:32:01Z' uid='371263' user='augxcgrwxo' visible='true' version='1' changeset='26681805' lat='55.7578736' lon='37.633356' />
-  <node id='3198384989' timestamp='2026-03-18T00:26:44Z' uid='100812' user='Zkir' visible='true' version='33' changeset='180032895' lat='55.750441' lon='37.6127702'>
+  <node id='3198384989' timestamp='2026-12-11T00:48:44Z' uid='100812' user='Zkir' visible='true' version='34' changeset='193130883' lat='55.750441' lon='37.6127702'>
+    <tag k='direction' v='292' />
+    <tag k='height' v='8' />
     <tag k='historic' v='memorial' />
     <tag k='image' v='https://upload.wikimedia.org/wikipedia/ru/4/49/1069_-_Moskau_2015_-_Kreml_(26336060391).JPG' />
+    <tag k='material' v='bronze' />
     <tag k='memorial' v='statue' />
     <tag k='memorial:subject' v='Александр I' />
     <tag k='name' v='Александру I' />
     <tag k='name:de' v='Denkmal für Alexander I.' />
     <tag k='name:es' v='Monumento a Alejandro I' />
     <tag k='name:ru' v='Александру I' />
+    <tag k='note' v='Высота на глаз' />
     <tag k='support' v='pedestal' />
     <tag k='wikipedia' v='ru:Памятник Александру I (Москва)' />
   </node>
@@ -51588,8 +51594,11 @@
   <node id='4807433927' timestamp='2019-10-17T20:39:59Z' uid='830106' user='literan' visible='true' version='3' changeset='75861938' lat='55.7589267' lon='37.6084707' />
   <node id='4807433928' timestamp='2019-10-16T21:04:28Z' uid='830106' user='literan' visible='true' version='2' changeset='75802095' lat='55.7590968' lon='37.6083804' />
   <node id='4807433929' timestamp='2019-10-16T21:04:28Z' uid='830106' user='literan' visible='true' version='2' changeset='75802095' lat='55.7591378' lon='37.6084877' />
-  <node id='4813291699' timestamp='2023-09-17T00:03:31Z' uid='461130' user='Fizzie-DWG' visible='true' version='26' changeset='141362331' lat='55.7505343' lon='37.6124649'>
+  <node id='4813291699' timestamp='2026-12-11T00:48:44Z' uid='100812' user='Zkir' visible='true' version='27' changeset='193130883' lat='55.75051995937' lon='37.6123160374'>
+    <tag k='direction' v='107' />
+    <tag k='height' v='3' />
     <tag k='historic' v='memorial' />
+    <tag k='memorial' v='stele' />
     <tag k='name' v='Стена с барельефами' />
     <tag k='wheelchair' v='yes' />
   </node>
