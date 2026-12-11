@@ -295,6 +295,17 @@ public class Renderer3D extends GLJPanel implements GLEventListener {
         this.forcedCameraPosition = latLon;
     }
 
+    /**
+     * Sets the camera orbit: distance to the look-at point in meters, the vertical angle
+     * and the horizontal (azimuth) angle in degrees.
+     * Should be used for tests only, in normal situation the orbit is controlled by the mouse.
+     */
+    public void setCameraOrbit(double distance, double verticalAngleDeg, double horizontalAngleDeg) {
+        this.cam_dist = distance;
+        this.camX_angle = verticalAngleDeg;
+        this.camY_angle = horizontalAngleDeg;
+    }
+
     @Override
     public void display(GLAutoDrawable glAutoDrawable) {
         int objectCount=0;
