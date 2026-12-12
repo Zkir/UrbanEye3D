@@ -297,8 +297,14 @@ public class Scene {
         /*
          * Trees, street furniture, and other objects (using AssetConfig).
          */
-        for (Node node : dataSet.getNodes()) {
+        for (OsmPrimitive node : dataSet.allPrimitives()) {
             if (node.isDeleted() || alreadyRenderedPrimitiveIds.contains(node.getPrimitiveId())) {
+                continue;
+            }
+
+            if (partParents.containsValue(node)){
+                //object is suppressed building outline.
+                // it is modeled by it's part, we should not create anything else for it.
                 continue;
             }
 
@@ -317,7 +323,7 @@ public class Scene {
             // so that all height calculations (height - min_height) remain consistent.
             // An explicit min_height tag always wins.
             if (node.hasTag("location", "roof") && !node.hasKey("min_height")) {
-                Double locationRoofHeight = buildingSpatialIndex.getRoofHeight(node.getCoor());
+                Double locationRoofHeight = buildingSpatialIndex.getRoofHeight(node.getBBox().getCenter());
                 if (locationRoofHeight != null) {
                     tagsEnriched.put("min_height", String.valueOf(locationRoofHeight));
                     tagsWereAdjusted = true;
@@ -326,13 +332,20 @@ public class Scene {
 
             // For trees, we want to enrich tags BEFORE querying the config so that specific leaf_type rules can match
             if (node.hasTag("natural", "tree")) {
-                tagsEnriched = TreeSpeciesDatabase.getInstance().enrichTags(tagsEnriched, node.getCoor(), new Random(node.getId()));
+                tagsEnriched = TreeSpeciesDatabase.getInstance().enrichTags(tagsEnriched, node.getBBox().getCenter(), new Random(node.getId()));
                 tagsWereAdjusted = true;
             }
 
-            Node nodeEnriched = node;
+            OsmPrimitive nodeEnriched = node;
             if (tagsWereAdjusted) {
-                nodeEnriched = new Node(node);
+                if(node instanceof Node) {
+                    nodeEnriched = new Node((Node) node);
+                } else if (node instanceof Way){
+                    nodeEnriched = new Way((Way) node);
+                } else {
+                    nodeEnriched = new Relation((Relation) node);
+                }
+
                 //Here we are treading on very slippery path.
                 //  we need a clone of a node, with "additional" tags, to build/select the proper model,
                 //  but we should not  upload inferred tags back to main osm database,
@@ -427,53 +440,54 @@ public class Scene {
                 //       (e.g. for node barriers parent could be both a linear barrier and a road.)
                 //   and what is orientation: along/across
 
-                if (direction == null && node.hasTag("barrier", "block")) {
-                    direction = calculateOrientationByParent(node, way -> way.hasKey("highway") && !NON_ROAD_FOR_ORIENTATION.contains(way.get("highway")), false);
-                    if (direction == null) {
-                        direction = calculateOrientationByParent(node, way -> way.hasKey("highway"), false);
-                    }
-                }
-
-                // Special case for power towers/poles orientation
-                if (direction == null && node.hasKey("power") && (node.hasTag("power", "tower") || node.hasTag("power", "pole"))) {
-                    Double lineAngle = powerNodeAngles.computeIfAbsent(node, n -> {
-                        Double a = calculateOrientationByParent(n, way -> way.hasKey("power") && ("line".equals(way.get("power")) || "minor_line".equals(way.get("power"))), true);
-                        return a != null ? a : 0.0;
-                    });
-                    direction = -lineAngle;
-                }
-                //Special case for railway buffer stop
-                if (direction == null && node.hasTag("railway", "buffer_stop")) {
-                    Double a = calculateOrientationByParent(node, way -> way.hasKey("railway"), true);
-                    direction = -(a != null ? a : 0.0);
-                }
-
-                // Special case for node barriers: gate and lift gate
-                if (direction == null && "align_with_parent".equals(rule.properties.get("orientation"))) {
-                    // First, try to align along the parent barrier (fence, wall, etc.)
-                    direction = calculateOrientationByParent(node, way -> way.hasKey("barrier") && !"yes".equals(way.get("area")), false);
-                    if (direction != null) {
-                        // Model is perpendicular to its local Y axis, so we add 90 to align along the barrier
-                        direction = (direction + 90.0) % 360.0;
-                    } else {
-                        // If no barrier found, fall back to road-based orientation (perpendicular to the road)
-                        direction = calculateOrientationByParent(node, way -> way.hasKey("highway") && !NON_ROAD_FOR_ORIENTATION.contains(way.get("highway")), false);
+                if (node instanceof Node) {
+                    if (direction == null && node.hasTag("barrier", "block")) {
+                        direction = calculateOrientationByParent((Node) node, way -> way.hasKey("highway") && !NON_ROAD_FOR_ORIENTATION.contains(way.get("highway")), false);
                         if (direction == null) {
-                            direction = calculateOrientationByParent(node, way -> way.hasKey("highway"), false);
+                            direction = calculateOrientationByParent((Node) node, way -> way.hasKey("highway"), false);
+                        }
+                    }
+
+                    // Special case for power towers/poles orientation
+                    if (direction == null && node.hasKey("power") && (node.hasTag("power", "tower") || node.hasTag("power", "pole"))) {
+                        Double lineAngle = powerNodeAngles.computeIfAbsent((Node)node, n -> {
+                            Double a = calculateOrientationByParent(n, way -> way.hasKey("power") && ("line".equals(way.get("power")) || "minor_line".equals(way.get("power"))), true);
+                            return a != null ? a : 0.0;
+                        });
+                        direction = -lineAngle;
+                    }
+                    //Special case for railway buffer stop
+                    if (direction == null && node.hasTag("railway", "buffer_stop")) {
+                        Double a = calculateOrientationByParent((Node)node, way -> way.hasKey("railway"), true);
+                        direction = -(a != null ? a : 0.0);
+                    }
+
+                    // Special case for node barriers: gate and lift gate
+                    if (direction == null && "align_with_parent".equals(rule.properties.get("orientation"))) {
+                        // First, try to align along the parent barrier (fence, wall, etc.)
+                        direction = calculateOrientationByParent((Node)node, way -> way.hasKey("barrier") && !"yes".equals(way.get("area")), false);
+                        if (direction != null) {
+                            // Model is perpendicular to its local Y axis, so we add 90 to align along the barrier
+                            direction = (direction + 90.0) % 360.0;
+                        } else {
+                            // If no barrier found, fall back to road-based orientation (perpendicular to the road)
+                            direction = calculateOrientationByParent((Node)node, way -> way.hasKey("highway") && !NON_ROAD_FOR_ORIENTATION.contains(way.get("highway")), false);
+                            if (direction == null) {
+                                direction = calculateOrientationByParent((Node)node, way -> way.hasKey("highway"), false);
+                            }
+                        }
+                    }
+
+                    // Automatic orientation if direction is missing and snap_to_roads is enabled
+                    if (direction == null && isSnapToRoads) {
+                        direction = calculateDirectionToNearestRoad((Node)node, roads);
+                        if (direction != null) {
+                            if (node.hasTag("man_made", "street_cabinet")) {
+                                direction += 90; //See strange definition of direction for street cabinet on the OSM-WIKI.
+                            }
                         }
                     }
                 }
-
-                // Automatic orientation if direction is missing and snap_to_roads is enabled
-                if (direction == null && isSnapToRoads) {
-                    direction = calculateDirectionToNearestRoad(node, roads);
-                    if (direction != null) {
-                        if (node.hasTag("man_made", "street_cabinet")) {
-                            direction += 90; //See strange definition of direction for street cabinet on the OSM-WIKI.
-                        }
-                    }
-                }
-
 
                 if (direction != null && direction != 0.0) {
                     instanceMesh = mesh.clone();
@@ -499,7 +513,7 @@ public class Scene {
                 }
 
                 RenderableElement element = null;
-                element = RenderableElement.createFromModel(node, node.getCoor(), instanceMesh, direction, translationZ);
+                element = RenderableElement.createFromModel(node, node.getBBox().getCenter(), instanceMesh, direction, translationZ);
 
 
                 if (element != null) {

@@ -302,12 +302,12 @@
     <tag k='historic' v='memorial' />
     <tag k='memorial' v='statue' />
   </node>
-  <node id='-7130918' action='modify' visible='true' lat='55.05074192381' lon='37.04327698444'>
+  <node id='-7130918' action='modify' visible='true' lat='55.0507414104' lon='37.04332478354'>
     <tag k='direction' v='180' />
     <tag k='historic' v='memorial' />
     <tag k='memorial' v='stele' />
   </node>
-  <node id='-7130919' action='modify' visible='true' lat='55.05074158153' lon='37.04332149735'>
+  <node id='-7130919' action='modify' visible='true' lat='55.0507419238' lon='37.04335704793'>
     <tag k='direction' v='180' />
     <tag k='historic' v='memorial' />
     <tag k='memorial' v='stone' />
@@ -317,7 +317,7 @@
     <tag k='historic' v='memorial' />
     <tag k='memorial' v='obelisk' />
   </node>
-  <node id='-7130921' action='modify' visible='true' lat='55.05074243739' lon='37.04335704763'>
+  <node id='-7130921' action='modify' visible='true' lat='55.05074209512' lon='37.04338961077'>
     <tag k='direction' v='180' />
     <tag k='historic' v='memorial' />
     <tag k='memorial' v='bust' />
@@ -611,6 +611,29 @@
   <node id='-9369623' action='modify' visible='true' lat='55.05047135955' lon='37.05265157808' />
   <node id='-9396750' action='modify' visible='true' lat='55.05047939899' lon='37.05195943886' />
   <node id='-9423913' action='modify' visible='true' lat='55.05064317546' lon='37.04889626206' />
+  <node id='-9437606' action='modify' visible='true' lat='55.05074329307' lon='37.04328206279'>
+    <tag k='direction' v='180' />
+    <tag k='historic' v='memorial' />
+    <tag k='memorial' v='statue' />
+    <tag k='statue' v='equestrian' />
+  </node>
+  <node id='-9980096' action='modify' visible='true' lat='55.0506443762' lon='37.04324501879' />
+  <node id='-10007217' action='modify' visible='true' lat='55.05065019484' lon='37.0432578648' />
+  <node id='-10034344' action='modify' visible='true' lat='55.05064112461' lon='37.04326921708' />
+  <node id='-10061465' action='modify' visible='true' lat='55.0506363328' lon='37.04325637108' />
+  <node id='-10264961' action='modify' visible='true' lat='55.05064668655' lon='37.04328908358' />
+  <node id='-10264962' action='modify' visible='true' lat='55.05065250518' lon='37.04330192959' />
+  <node id='-10264963' action='modify' visible='true' lat='55.05064343495' lon='37.04331328188' />
+  <node id='-10264964' action='modify' visible='true' lat='55.05063864314' lon='37.04330043587' />
+  <node id='-10278633' action='modify' visible='true' lat='55.05098091304' lon='37.04914915432' />
+  <node id='-10305754' action='modify' visible='true' lat='55.05097042379' lon='37.04929564017' />
+  <node id='-10332869' action='modify' visible='true' lat='55.05081337951' lon='37.04926137189' />
+  <node id='-10359990' action='modify' visible='true' lat='55.05082386881' lon='37.04911488604' />
+  <node id='-10522946' action='modify' visible='true' lat='55.05125173708' lon='37.04925784211'>
+    <tag k='historic' v='memorial' />
+    <tag k='location' v='roof' />
+    <tag k='memorial' v='statue' />
+  </node>
   <way id='-15212' action='modify' visible='true'>
     <nd ref='-7130748' />
     <nd ref='-7130749' />
@@ -1071,6 +1094,32 @@
     <tag k='highway' v='service' />
     <tag k='tunnel' v='building_passage' />
   </way>
+  <way id='-15927' action='modify' visible='true'>
+    <nd ref='-9980096' />
+    <nd ref='-10007217' />
+    <nd ref='-10034344' />
+    <nd ref='-10061465' />
+    <tag k='direction' v='180' />
+    <tag k='historic' v='memorial' />
+    <tag k='memorial' v='statue' />
+  </way>
+  <way id='-15987' action='modify' visible='true'>
+    <nd ref='-10264961' />
+    <nd ref='-10264962' />
+    <nd ref='-10264963' />
+    <nd ref='-10264964' />
+    <nd ref='-10264961' />
+  </way>
+  <way id='-16028' action='modify' visible='true'>
+    <nd ref='-10278633' />
+    <nd ref='-10305754' />
+    <nd ref='-10332869' />
+    <nd ref='-10359990' />
+    <nd ref='-10278633' />
+    <tag k='historic' v='memorial' />
+    <tag k='location' v='roof' />
+    <tag k='memorial' v='statue' />
+  </way>
   <relation id='-3701' action='modify' visible='true'>
     <member type='way' ref='-15212' role='outer' />
     <member type='way' ref='-15213' role='inner' />
@@ -1147,5 +1196,11 @@
     <tag k='roof:height' v='4' />
     <tag k='roof:shape' v='mansard' />
     <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-4292' action='modify' visible='true'>
+    <member type='way' ref='-15987' role='outer' />
+    <tag k='direction' v='180' />
+    <tag k='historic' v='memorial' />
+    <tag k='memorial' v='statue' />
   </relation>
 </osm>

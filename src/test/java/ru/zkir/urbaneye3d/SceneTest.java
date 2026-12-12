@@ -283,7 +283,7 @@ class SceneTest {
         //  We just need to understand how the picture changes.
         long NumberOfObjects = scene.renderableElements.stream().filter(e -> e.getMesh().textureName == null).count();
         final int MIN_OBJECTS = 6888;
-        final int MAX_OBJECTS = 6888;
+        final int MAX_OBJECTS = 6890; //with polygonal memorials
 
         // number of objects should match
         assertTrue(NumberOfObjects >= MIN_OBJECTS && NumberOfObjects <= MAX_OBJECTS, "Number of objects " + NumberOfObjects + " is NOT in the reasonable range " + MIN_OBJECTS + ".." + MAX_OBJECTS);
