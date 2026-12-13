@@ -84,7 +84,6 @@ area|z12-[landuse=garages] {
     fill-opacity: 0.2;
 }
 
-
 area|z10-13[landuse=field],
 area|z10-13[natural=field] {
     fill-color: #666600;
@@ -187,7 +186,7 @@ area|z12-[power=generator] {
     width: 0.4;
 }
 
-area|z13-[power=sub_station] {
+area|z13-[power=substation] {
     fill-color: #bbbbbb;
     color: #555555;
     width: 0.4;
@@ -323,8 +322,7 @@ area|z8-[natural=glacier] {
 }
 
 /* seems to be a glitch: waterway are NOT area objects. */
-area|z9-[waterway=dock],
-area|z9-[waterway=mill_pond]{
+area|z9-[waterway=dock] {
     fill-color: #4050C0;
     z-index: -990;
 }
@@ -335,11 +333,9 @@ area|z7-[landuse=basin] {
     z-index: -990;
 }
 
-area|z6-[natural=lake],
 area|z6-[natural=water],
 area|z6-[landuse=reservoir],
 area|z6-[waterway=riverbank],
-area|z6-[landuse=water],
 area|z6-[natural=bay] {
     fill-color: #4050C0;
     z-index: -990;
@@ -360,7 +356,6 @@ area|z10-[natural=land] {
  * Style 'water-areas-overlay'
  */
 
-area|z13-[natural=marsh],
 area|z13-[natural=wetland] {
     fill-image: "mapcss-styles/symbols/marsh.png";
     z-index: -998;
@@ -853,8 +848,6 @@ way|z14-[railway=rail][!tunnel?] {
     z-index: 0;
 }
 
-way|z11-12[railway=spur],
-way|z11-12[railway=siding],
 way|z11-12[railway=rail][service=spur],
 way|z11-12[railway=rail][service=siding],
 way|z11-12[railway=rail][service=yard] {

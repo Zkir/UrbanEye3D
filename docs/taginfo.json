@@ -1,6 +1,6 @@
 {
   "data_format" : 1,
-  "data_updated" : "20261211T161211Z",
+  "data_updated" : "20261213T132139Z",
   "project" : {
     "name" : "Urban Eye 3D",
     "description" : "JOSM plugin for 3D visualization of buildings",
@@ -649,10 +649,6 @@
     "value" : "vineyard",
     "description" : "Used for 2D ground plane rendering"
   }, {
-    "key" : "landuse",
-    "value" : "water",
-    "description" : "Used for 2D ground plane rendering"
-  }, {
     "key" : "lane_markings",
     "value" : "no",
     "description" : "Used for 2D ground plane rendering"
@@ -919,15 +915,7 @@
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "natural",
-    "value" : "lake",
-    "description" : "Used for 2D ground plane rendering"
-  }, {
-    "key" : "natural",
     "value" : "land",
-    "description" : "Used for 2D ground plane rendering"
-  }, {
-    "key" : "natural",
-    "value" : "marsh",
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "natural",
@@ -975,10 +963,6 @@
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "oneway",
-    "value" : "1",
-    "description" : "Used for 2D ground plane rendering"
-  }, {
-    "key" : "oneway",
     "value" : "no",
     "description" : "Used for 2D ground plane rendering"
   }, {
@@ -1017,7 +1001,7 @@
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "power",
-    "value" : "sub_station",
+    "value" : "substation",
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "power",
@@ -1493,10 +1477,6 @@
   }, {
     "key" : "waterway",
     "value" : "drain",
-    "description" : "Used for 2D ground plane rendering"
-  }, {
-    "key" : "waterway",
-    "value" : "mill_pond",
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "waterway",

@@ -45,7 +45,6 @@ way[highway=residential],  way[highway=living_street] {
 
 /* oneway */
 way[oneway=yes],
-way[oneway=1],
 way[oneway=-1]
 way[highway=motorway_link][oneway!=no], 
 way[highway=trunk_link][oneway!=no], 
