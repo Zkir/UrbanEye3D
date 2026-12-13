@@ -78,12 +78,13 @@
   },
   "+00+100": {
     "leaf_type_prob": {
-      "broadleaved": 0.974,
+      "broadleaved": 0.976,
       "leafless": 0.0,
       "needleleaved": 0.007,
-      "palm": 0.019
+      "palm": 0.017
     },
     "top_species": [
+      "Durio zibethinus",
       "Samanea saman",
       "Phoenix roebelenii",
       "Dyera costulata",
@@ -92,8 +93,7 @@
       "Ceiba pentandra",
       "Couroupita guianensis",
       "Libidibia ferrea",
-      "Peltophorum pterocarpum",
-      "Ficus religiosa"
+      "Peltophorum pterocarpum"
     ],
     "total_trees": 5206
   },
@@ -2344,10 +2344,10 @@
   },
   "+30+030": {
     "leaf_type_prob": {
-      "broadleaved": 0.795,
+      "broadleaved": 0.796,
       "leafless": 0.001,
       "needleleaved": 0.078,
-      "palm": 0.126
+      "palm": 0.125
     },
     "top_species": [
       "Delonix regia",
@@ -6298,21 +6298,21 @@
   },
   "-10+105": {
     "leaf_type_prob": {
-      "broadleaved": 0.883,
-      "needleleaved": 0.048,
-      "palm": 0.069
+      "broadleaved": 0.885,
+      "needleleaved": 0.047,
+      "palm": 0.068
     },
     "top_species": [
       "Tabebuia aurea",
       "Monoon longifolium",
       "Terminalia mantaly",
+      "Durio zibethinus",
       "Wodyetia bifurcata",
       "Syzygium myrtifolium",
       "Ficus benjamina",
       "Terminalia catappa",
       "Prunus cerasus",
-      "Jacaranda mimosifolia",
-      "Artocarpus altilis"
+      "Jacaranda mimosifolia"
     ],
     "total_trees": 5044
   },

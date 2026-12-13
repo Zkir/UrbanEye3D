@@ -8,19 +8,19 @@ Abies canadensis,Abies,Pinaceae,Q50847339,evergreen,needleleaved
 Abies cephalonica,Abies,Pinaceae,Q854892,evergreen,needleleaved
 Abies cilicica,Abies,Pinaceae,Q974954,evergreen,needleleaved
 Abies concolor,Abies,Pinaceae,Q145939,evergreen,needleleaved
-Abies firma,Abies,Pinaceae,,evergreen,needleleaved
+Abies firma,Abies,Pinaceae,Q1718147,evergreen,needleleaved
 Abies fraseri,Abies,Pinaceae,Q1451343,evergreen,needleleaved
 Abies grandis,Abies,Pinaceae,Q147434,evergreen,needleleaved
-Abies holophylla,Abies,Pinaceae,,evergreen,needleleaved
-Abies homolepis,Abies,Pinaceae,,evergreen,needleleaved
+Abies holophylla,Abies,Pinaceae,Q1204865,evergreen,needleleaved
+Abies homolepis,Abies,Pinaceae,Q1166864,evergreen,needleleaved
 Abies intermedia,Abies,Pinaceae,Q428023,evergreen,needleleaved
 Abies kawakamii,Abies,Pinaceae,Q716580,evergreen,needleleaved
 Abies koreana,Abies,Pinaceae,Q390100,evergreen,needleleaved
 Abies lasiocarpa,Abies,Pinaceae,Q978755,evergreen,needleleaved
-Abies nebrodensis,Abies,Pinaceae,,evergreen,needleleaved
+Abies nebrodensis,Abies,Pinaceae,Q657812,evergreen,needleleaved
 Abies nephrolepis,Abies,Pinaceae,,evergreen,needleleaved
 Abies nordmanniana,Abies,Pinaceae,Q148920,evergreen,needleleaved
-Abies numidica,Abies,Pinaceae,,evergreen,needleleaved
+Abies numidica,Abies,Pinaceae,Q2004978,evergreen,needleleaved
 Abies occidentalis,Abies,Pinaceae,Q147434,evergreen,needleleaved
 Abies pindrow,Abies,Pinaceae,Q1036491,evergreen,needleleaved
 Abies pinsapo,Abies,Pinaceae,Q849381,evergreen,needleleaved
@@ -68,10 +68,11 @@ Acer buergerianum,Acer,Sapindaceae,Q941891,deciduous,broadleaved
 Acer campestre,Acer,Sapindaceae,Q158785,deciduous,broadleaved
 Acer capillipes,Acer,Sapindaceae,Q1089472,deciduous,broadleaved
 Acer cappadocicum,Acer,Sapindaceae,Q766133,deciduous,broadleaved
-Acer carpinifolium,Acer,Sapindaceae,,deciduous,broadleaved
+Acer carpinifolium,Acer,Sapindaceae,Q284462,deciduous,broadleaved
 Acer caudatifolium,Acer,Sapindaceae,,deciduous,broadleaved
 Acer circinatum,Acer,Sapindaceae,Q568923,deciduous,broadleaved
-Acer cissifolium,Acer,Sapindaceae,,deciduous,broadleaved
+Acer cissifolium,Acer,Sapindaceae,Q481767,deciduous,broadleaved
+Acer coriaceifolium,Acer,Sapindaceae,Q6666037,evergreen,broadleaved
 Acer davidii,Acer,Sapindaceae,Q657935,deciduous,broadleaved
 Acer diabolicum,Acer,Sapindaceae,Q722781,deciduous,broadleaved
 Acer fabri,Acer,Sapindaceae,Q7213185,evergreen,broadleaved
@@ -81,9 +82,9 @@ Acer ginnala,Acer,Sapindaceae,Q162728,deciduous,broadleaved
 Acer glabrum,Acer,Sapindaceae,Q540650,deciduous,broadleaved
 Acer grandidentatum,Acer,Sapindaceae,Q2702054,deciduous,broadleaved
 Acer griseum,Acer,Sapindaceae,Q203985,deciduous,broadleaved
-Acer heldreichii,Acer,Sapindaceae,,deciduous,broadleaved
+Acer heldreichii,Acer,Sapindaceae,Q601203,deciduous,broadleaved
 Acer henryi,Acer,Sapindaceae,Q608412,deciduous,broadleaved
-Acer hyrcanum,Acer,Sapindaceae,,deciduous,broadleaved
+Acer hyrcanum,Acer,Sapindaceae,Q805008,deciduous,broadleaved
 Acer japonicum,Acer,Sapindaceae,Q149269,deciduous,broadleaved
 Acer leucoderme,Acer,Sapindaceae,Q4224593,deciduous,broadleaved
 Acer lobelii,Acer,Sapindaceae,Q15287726,deciduous,broadleaved
@@ -95,6 +96,9 @@ Acer monspessulanum,Acer,Sapindaceae,Q161388,deciduous,broadleaved
 Acer neglectum,Acer,Sapindaceae,Q4673185,deciduous,broadleaved
 Acer negundo,Acer,Sapindaceae,Q161166,deciduous,broadleaved
 Acer nigrum,Acer,Sapindaceae,Q9578380,deciduous,broadleaved
+Acer oblongum,Acer,Sapindaceae,Q4673169,evergreen,broadleaved
+Acer obtusifolium,Acer,Sapindaceae,Q2777832,deciduous,broadleaved
+Acer oliverianum,Acer,Sapindaceae,Q3205552,deciduous,broadleaved
 Acer opalus,Acer,Sapindaceae,Q163822,deciduous,broadleaved
 Acer palmatum,Acer,Sapindaceae,Q269224,deciduous,broadleaved
 Acer pensylvanicum,Acer,Sapindaceae,Q1190312,deciduous,broadleaved
@@ -104,10 +108,10 @@ Acer pseudoplatanus,Acer,Sapindaceae,Q156944,deciduous,broadleaved
 Acer pseudosieboldianum,Acer,Sapindaceae,Q1043238,deciduous,broadleaved
 Acer pycnanthum,Acer,Sapindaceae,,deciduous,broadleaved
 Acer rubrum,Acer,Sapindaceae,Q161364,deciduous,broadleaved
-Acer rufinerve,Acer,Sapindaceae,,deciduous,broadleaved
+Acer rufinerve,Acer,Sapindaceae,Q285744,deciduous,broadleaved
 Acer saccharinum,Acer,Sapindaceae,Q158301,deciduous,broadleaved
 Acer saccharum,Acer,Sapindaceae,Q214733,deciduous,broadleaved
-Acer sempervirens,Acer,Sapindaceae,,deciduous,broadleaved
+Acer sempervirens,Acer,Sapindaceae,Q6666037,deciduous,broadleaved
 Acer sieboldianum,Acer,Sapindaceae,,deciduous,broadleaved
 Acer spicatum,Acer,Sapindaceae,Q762435,deciduous,broadleaved
 Acer tataricum,Acer,Sapindaceae,Q162728,deciduous,broadleaved
@@ -143,7 +147,7 @@ Aesculus parviflora,Aesculus,Sapindaceae,Q162440,deciduous,broadleaved
 Aesculus pavia,Aesculus,Sapindaceae,Q159049,deciduous,broadleaved
 Aesculus rubicunda,Aesculus,Sapindaceae,Q163779,deciduous,broadleaved
 Aesculus sylvatica,Aesculus,Sapindaceae,Q150691,deciduous,broadleaved
-Aesculus turbinata,Aesculus,Sapindaceae,,deciduous,broadleaved
+Aesculus turbinata,Aesculus,Sapindaceae,Q1132580,deciduous,broadleaved
 Aesculus × carnea,Aesculus,Sapindaceae,Q163779,deciduous,broadleaved
 Aesculus × hybrida,Aesculus,Sapindaceae,,deciduous,broadleaved
 Aesculus × mutabilis,Aesculus,Sapindaceae,Q15545165,deciduous,broadleaved
@@ -199,7 +203,7 @@ Amelanchier laevis,Amelanchier,Rosaceae,Q163825,deciduous,broadleaved
 Amelanchier lamarckii,Amelanchier,Rosaceae,Q161702,deciduous,broadleaved
 Amelanchier ovalis,Amelanchier,Rosaceae,Q159560,deciduous,broadleaved
 Amelanchier spicata,Amelanchier,Rosaceae,Q159030,deciduous,broadleaved
-Amelanchier × grandiflora,Amelanchier,Rosaceae,Q161702,deciduous,broadleaved
+Amelanchier × grandiflora,Amelanchier,Rosaceae,Q4742178,deciduous,broadleaved
 Amelanchier × lamarckii,Amelanchier,Rosaceae,Q161702,deciduous,broadleaved
 Amomyrtus luma,Amomyrtus,Myrtaceae,,evergreen,broadleaved
 Amomyrtus meli,Amomyrtus,Myrtaceae,,evergreen,broadleaved
@@ -218,7 +222,7 @@ Annona squamosa,Annona,Annonaceae,,evergreen,broadleaved
 Aphananthe aspera,Aphananthe,Cannabaceae,,deciduous,broadleaved
 Aralia elata,Aralia,Araliaceae,,deciduous,broadleaved
 Aralia spinosa,Aralia,Araliaceae,,deciduous,broadleaved
-Araucaria angustifolia,Araucaria,Araucariaceae,,evergreen,needleleaved
+Araucaria angustifolia,Araucaria,Araucariaceae,Q899179,evergreen,needleleaved
 Araucaria araucana,Araucaria,Araucariaceae,Q158780,evergreen,needleleaved
 Araucaria bidwillii,Araucaria,Araucariaceae,,evergreen,needleleaved
 Araucaria columnaris,Araucaria,Araucariaceae,Q134045,evergreen,needleleaved
@@ -235,7 +239,7 @@ Areca catechu,Areca,Arecaceae,,evergreen,palm
 Areca triandra,Areca,Arecaceae,,deciduous,palm
 Aria devoniensis,Aria,Rosaceae,,deciduous,broadleaved
 Aria edulis,Aria,Rosaceae,Q41068995,deciduous,broadleaved
-Aria latifolia,Aria,Rosaceae,,deciduous,broadleaved
+Aria latifolia,Aria,Rosaceae,Q140811437,deciduous,broadleaved
 Aria torminalis,Aria,Rosaceae,Q139936561,deciduous,broadleaved
 Aristotelia chilensis,Aristotelia,Elaeocarpaceae,,evergreen,broadleaved
 Aronia arbutifolia,Aronia,Rosaceae,,deciduous,broadleaved
@@ -279,25 +283,30 @@ Bertholletia excelsa,Bertholletia,Lecythidaceae,,deciduous,broadleaved
 Betula alba,Betula,Betulaceae,Q157624,deciduous,broadleaved
 Betula albosinensis,Betula,Betulaceae,Q930814,deciduous,broadleaved
 Betula alleghaniensis,Betula,Betulaceae,Q1499241,deciduous,broadleaved
+Betula chinensis,Betula,Betulaceae,Q290605,deciduous,broadleaved
 Betula costata,Betula,Betulaceae,,deciduous,broadleaved
-Betula davurica,Betula,Betulaceae,,deciduous,broadleaved
+Betula davurica,Betula,Betulaceae,Q850480,deciduous,broadleaved
 Betula delavayi,Betula,Betulaceae,Q4085296,deciduous,broadleaved
 Betula ermanii,Betula,Betulaceae,Q163544,deciduous,broadleaved
 Betula glandulosa,Betula,Betulaceae,,deciduous,broadleaved
 Betula jacquemontii,Betula,Betulaceae,Q930814,deciduous,broadleaved
 Betula lenta,Betula,Betulaceae,Q227763,deciduous,broadleaved
-Betula maximowicziana,Betula,Betulaceae,,deciduous,broadleaved
-Betula medwediewii,Betula,Betulaceae,,deciduous,broadleaved
+Betula luminifera,Betula,Betulaceae,Q4085303,deciduous,broadleaved
+Betula maximowicziana,Betula,Betulaceae,Q1623892,deciduous,broadleaved
+Betula medwediewii,Betula,Betulaceae,Q1333171,deciduous,broadleaved
 Betula nana,Betula,Betulaceae,Q157628,deciduous,broadleaved
 Betula neoalaskana,Betula,Betulaceae,Q156895,deciduous,broadleaved
 Betula nigra,Betula,Betulaceae,Q1510231,deciduous,broadleaved
+Betula occidentalis,Betula,Betulaceae,Q3926712,deciduous,broadleaved
 Betula papyrifera,Betula,Betulaceae,Q76971,deciduous,broadleaved
 Betula pendula,Betula,Betulaceae,Q156895,deciduous,broadleaved
 Betula platyphylla,Betula,Betulaceae,Q156895,deciduous,broadleaved
 Betula populifolia,Betula,Betulaceae,Q1543680,deciduous,broadleaved
 Betula pubescens,Betula,Betulaceae,Q157624,deciduous,broadleaved
+Betula tianschanica,Betula,Betulaceae,Q4085318,deciduous,broadleaved
 Betula utilis,Betula,Betulaceae,Q930814,deciduous,broadleaved
 Betula verrucosa,Betula,Betulaceae,Q156895,deciduous,broadleaved
+Betula × caerulea,Betula,Betulaceae,Q882289,deciduous,broadleaved
 Bischofia javanica,Bischofia,Phyllanthaceae,,evergreen,broadleaved
 Bismarckia nobilis,Bismarckia,Arecaceae,,evergreen,palm
 Bixa orellana,Bixa,Bixaceae,,evergreen,broadleaved
@@ -374,6 +383,7 @@ Carpinus orientalis,Carpinus,Betulaceae,Q1088271,deciduous,broadleaved
 Carpinus tschonoskii,Carpinus,Betulaceae,,deciduous,broadleaved
 Carpinus turczaninovii,Carpinus,Betulaceae,Q936355,deciduous,broadleaved
 Carya alba,Carya,Juglandaceae,,deciduous,broadleaved
+Carya aquatica,Carya,Juglandaceae,Q5047664,deciduous,broadleaved
 Carya cordiformis,Carya,Juglandaceae,Q879016,deciduous,broadleaved
 Carya glabra,Carya,Juglandaceae,,deciduous,broadleaved
 Carya illinoinensis,Carya,Juglandaceae,Q333877,deciduous,broadleaved
@@ -395,6 +405,7 @@ Castanea mollissima,Castanea,Fagaceae,Q699584,deciduous,broadleaved
 Castanea ozarkensis,Castanea,Fagaceae,Q5756707,deciduous,broadleaved
 Castanea pumila,Castanea,Fagaceae,Q3662068,deciduous,broadleaved
 Castanea sativa,Castanea,Fagaceae,Q22699,deciduous,broadleaved
+Castanopsis fargesii,Castanopsis,Fagaceae,Q11110842,evergreen,broadleaved
 Castanopsis sieboldii,Castanopsis,Fagaceae,,evergreen,broadleaved
 Castanospermum australe,Castanospermum,Fabaceae,,evergreen,broadleaved
 Castilla elastica,Castilla,Moraceae,,evergreen,broadleaved
@@ -404,7 +415,7 @@ Casuarina glauca,Casuarina,Casuarinaceae,,deciduous,broadleaved
 Casuarina littoralis,Casuarina,Casuarinaceae,,deciduous,broadleaved
 Casuarina verticillata,Casuarina,Casuarinaceae,Q4732995,deciduous,broadleaved
 Catalpa bignonioides,Catalpa,Bignoniaceae,Q163831,deciduous,broadleaved
-Catalpa bungei,Catalpa,Bignoniaceae,,deciduous,broadleaved
+Catalpa bungei,Catalpa,Bignoniaceae,Q11120066,deciduous,broadleaved
 Catalpa longissima,Catalpa,Bignoniaceae,,deciduous,broadleaved
 Catalpa ovata,Catalpa,Bignoniaceae,Q1144805,deciduous,broadleaved
 Catalpa speciosa,Catalpa,Bignoniaceae,Q159204,deciduous,broadleaved
@@ -416,26 +427,29 @@ Cecropia peltata,Cecropia,Urticaceae,,evergreen,broadleaved
 Cecropia telealba,Cecropia,Urticaceae,,deciduous,broadleaved
 Cedrela montana,Cedrela,Meliaceae,,evergreen,broadleaved
 Cedrela odorata,Cedrela,Meliaceae,,evergreen,broadleaved
-Cedrela sinensis,Cedrela,Meliaceae,,deciduous,broadleaved
+Cedrela sinensis,Cedrela,Meliaceae,Q855853,deciduous,broadleaved
 Cedrus atlantica,Cedrus,Pinaceae,Q623489,evergreen,needleleaved
 Cedrus brevifolia,Cedrus,Pinaceae,,deciduous,needleleaved
 Cedrus deodara,Cedrus,Pinaceae,Q146935,evergreen,needleleaved
 Cedrus libani,Cedrus,Pinaceae,Q61105,evergreen,needleleaved
 Ceiba chodatii,Ceiba,Malvaceae,,evergreen,broadleaved
-Ceiba pentandra,Ceiba,Malvaceae,,deciduous,broadleaved
+Ceiba pentandra,Ceiba,Malvaceae,Q138617,deciduous,broadleaved
 Ceiba speciosa,Ceiba,Malvaceae,Q1031120,deciduous,broadleaved
 Celtis australis,Celtis,Cannabaceae,Q255375,deciduous,broadleaved
-Celtis biondii,Celtis,Cannabaceae,,deciduous,broadleaved
-Celtis jessoensis,Celtis,Cannabaceae,,deciduous,broadleaved
+Celtis biondii,Celtis,Cannabaceae,Q6146290,deciduous,broadleaved
+Celtis bungeana,Celtis,Cannabaceae,Q1009478,deciduous,broadleaved
+Celtis jessoensis,Celtis,Cannabaceae,Q847488,deciduous,broadleaved
 Celtis julianae,Celtis,Cannabaceae,,deciduous,broadleaved
+Celtis koraiensis,Celtis,Cannabaceae,Q1784359,deciduous,broadleaved
 Celtis laevigata,Celtis,Cannabaceae,,deciduous,broadleaved
 Celtis occidentalis,Celtis,Cannabaceae,Q470006,deciduous,broadleaved
 Celtis rugosa,Celtis,Cannabaceae,,deciduous,broadleaved
-Celtis sinensis,Celtis,Cannabaceae,,deciduous,broadleaved
+Celtis sinensis,Celtis,Cannabaceae,Q706339,deciduous,broadleaved
 Celtis tala,Celtis,Cannabaceae,,evergreen,broadleaved
+Celtis tenuifolia,Celtis,Cannabaceae,Q5058587,deciduous,broadleaved
 Cenostigma pluviosum,Cenostigma,Fabaceae,,deciduous,broadleaved
-Cephalotaxus fortunei,Cephalotaxus,Cephalotaxaceae,,evergreen,needleleaved
-Cephalotaxus harringtonia,Cephalotaxus,Cephalotaxaceae,,evergreen,needleleaved
+Cephalotaxus fortunei,Cephalotaxus,Cephalotaxaceae,Q1439142,evergreen,needleleaved
+Cephalotaxus harringtonia,Cephalotaxus,Cephalotaxaceae,Q653466,evergreen,needleleaved
 Cerasus avium,Cerasus,Rosaceae,Q165137,deciduous,broadleaved
 Cerasus itosakura,Cerasus,Rosaceae,,deciduous,broadleaved
 Cerasus jamasakura,Cerasus,Rosaceae,,deciduous,broadleaved
@@ -448,7 +462,7 @@ Cerasus × yedoensis,Cerasus,Rosaceae,Q163078,deciduous,broadleaved
 Ceratonia siliqua,Ceratonia,Fabaceae,Q68763,evergreen,broadleaved
 Cercidiphyllum japonicum,Cercidiphyllum,Cercidiphyllaceae,Q526549,deciduous,broadleaved
 Cercis canadensis,Cercis,Fabaceae,Q2452407,deciduous,broadleaved
-Cercis chinensis,Cercis,Fabaceae,,deciduous,broadleaved
+Cercis chinensis,Cercis,Fabaceae,Q12955905,deciduous,broadleaved
 Cercis occidentalis,Cercis,Fabaceae,,deciduous,broadleaved
 Cercis siliquastrum,Cercis,Fabaceae,Q29488,deciduous,broadleaved
 Cereus jamacaru,Cereus,Cactaceae,,evergreen,broadleaved
@@ -478,23 +492,24 @@ Cinnamomum camphora,Cinnamomum,Lauraceae,Q158722,evergreen,broadleaved
 Cinnamomum glanduliferum,Cinnamomum,Lauraceae,,evergreen,broadleaved
 Cinnamomum verum,Cinnamomum,Lauraceae,,evergreen,broadleaved
 Citrus aurantium,Citrus,Rutaceae,Q147096,evergreen,broadleaved
+Citrus cavaleriei,Citrus,Rutaceae,Q15395690,evergreen,broadleaved
 Citrus limon,Citrus,Rutaceae,Q500,evergreen,broadleaved
 Citrus maxima,Citrus,Rutaceae,,evergreen,broadleaved
 Citrus nobilis,Citrus,Rutaceae,Q147096,evergreen,broadleaved
 Citrus reticulata,Citrus,Rutaceae,,evergreen,broadleaved
 Citrus sinensis,Citrus,Rutaceae,Q147096,evergreen,broadleaved
 Citrus tachibana,Citrus,Rutaceae,,evergreen,broadleaved
-Citrus trifoliata,Citrus,Rutaceae,,deciduous,broadleaved
+Citrus trifoliata,Citrus,Rutaceae,Q15390761,evergreen,broadleaved
 Citrus unshiu,Citrus,Rutaceae,Q147096,evergreen,broadleaved
 Citrus × aurantium,Citrus,Rutaceae,Q147096,evergreen,broadleaved
 Citrus × depressa,Citrus,Rutaceae,,evergreen,broadleaved
 Citrus × limon,Citrus,Rutaceae,Q500,evergreen,broadleaved
 Citrus × paradisi,Citrus,Rutaceae,Q147096,evergreen,broadleaved
 Citrus × sinensis,Citrus,Rutaceae,Q147096,evergreen,broadleaved
-Cladrastis delavayi,Cladrastis,Fabaceae,,deciduous,broadleaved
+Cladrastis delavayi,Cladrastis,Fabaceae,Q15528900,deciduous,broadleaved
 Cladrastis kentukea,Cladrastis,Fabaceae,Q470025,deciduous,broadleaved
 Cladrastis lutea,Cladrastis,Fabaceae,Q470025,deciduous,broadleaved
-Cladrastis sinensis,Cladrastis,Fabaceae,,deciduous,broadleaved
+Cladrastis sinensis,Cladrastis,Fabaceae,Q15528900,deciduous,broadleaved
 Clerodendrum trichotomum,Clerodendrum,Lamiaceae,,deciduous,broadleaved
 Clethra alnifolia,Clethra,Clethraceae,,deciduous,broadleaved
 Clitoria fairchildiana,Clitoria,Fabaceae,,deciduous,broadleaved
@@ -518,7 +533,7 @@ Cornus alternifolia,Cornus,Cornaceae,Q639615,deciduous,broadleaved
 Cornus amomum,Cornus,Cornaceae,Q2266551,deciduous,broadleaved
 Cornus asperifolia,Cornus,Cornaceae,Q5788662,deciduous,broadleaved
 Cornus capitata,Cornus,Cornaceae,,evergreen,broadleaved
-Cornus controversa,Cornus,Cornaceae,,deciduous,broadleaved
+Cornus controversa,Cornus,Cornaceae,Q926249,deciduous,broadleaved
 Cornus drummondii,Cornus,Cornaceae,Q187040,deciduous,broadleaved
 Cornus florida,Cornus,Cornaceae,Q887221,deciduous,broadleaved
 Cornus foemina,Cornus,Cornaceae,Q5171926,deciduous,broadleaved
@@ -536,12 +551,14 @@ Cornus sessilis,Cornus,Cornaceae,Q289855,deciduous,broadleaved
 Cornus walteri,Cornus,Cornaceae,,deciduous,broadleaved
 Cornus × rutgersensis,Cornus,Cornaceae,,deciduous,broadleaved
 Cortaderia selloana,Cortaderia,Poaceae,,evergreen,broadleaved
-Corylus americana,Corylus,Betulaceae,,deciduous,broadleaved
+Corylus americana,Corylus,Betulaceae,Q468659,deciduous,broadleaved
 Corylus avellana,Corylus,Betulaceae,Q124969,deciduous,broadleaved
-Corylus chinensis,Corylus,Betulaceae,,deciduous,broadleaved
+Corylus chinensis,Corylus,Betulaceae,Q1073905,deciduous,broadleaved
 Corylus colurna,Corylus,Betulaceae,Q148939,deciduous,broadleaved
 Corylus cornuta,Corylus,Betulaceae,Q972950,deciduous,broadleaved
-Corylus maxima,Corylus,Betulaceae,,deciduous,broadleaved
+Corylus fargesii,Corylus,Betulaceae,Q11076697,deciduous,broadleaved
+Corylus maxima,Corylus,Betulaceae,Q1801446,deciduous,broadleaved
+Corylus × colurnoides,Corylus,Betulaceae,Q15378154,deciduous,broadleaved
 Corymbia aparrerinja,Corymbia,Myrtaceae,,evergreen,broadleaved
 Corymbia calophylla,Corymbia,Myrtaceae,,evergreen,broadleaved
 Corymbia citriodora,Corymbia,Myrtaceae,,evergreen,broadleaved
@@ -559,6 +576,7 @@ Cotoneaster salicifolius,Cotoneaster,Rosaceae,,evergreen,broadleaved
 Cotoneaster × watereri,Cotoneaster,Rosaceae,,evergreen,broadleaved
 Couroupita guianensis,Couroupita,Lecythidaceae,,deciduous,broadleaved
 Crataegus aestivalis,Crataegus,Rosaceae,Q631650,deciduous,broadleaved
+Crataegus ambigua,Crataegus,Rosaceae,Q2080746,deciduous,broadleaved
 Crataegus aprica,Crataegus,Rosaceae,Q5182543,deciduous,broadleaved
 Crataegus azarolus,Crataegus,Rosaceae,Q793606,deciduous,broadleaved
 Crataegus berberifolia,Crataegus,Rosaceae,Q5182550,deciduous,broadleaved
@@ -601,7 +619,7 @@ Crataegus pentagyna,Crataegus,Rosaceae,Q2081123,deciduous,broadleaved
 Crataegus persimilis,Crataegus,Rosaceae,Q17270668,deciduous,broadleaved
 Crataegus phaenopyrum,Crataegus,Rosaceae,Q3002191,deciduous,broadleaved
 Crataegus phippsii,Crataegus,Rosaceae,Q5182576,deciduous,broadleaved
-Crataegus pinnatifida,Crataegus,Rosaceae,,deciduous,broadleaved
+Crataegus pinnatifida,Crataegus,Rosaceae,Q1141735,deciduous,broadleaved
 Crataegus pruinosa,Crataegus,Rosaceae,Q5182579,deciduous,broadleaved
 Crataegus prunifolia,Crataegus,Rosaceae,Q17270668,deciduous,broadleaved
 Crataegus pulcherrima,Crataegus,Rosaceae,Q5182580,deciduous,broadleaved
@@ -614,17 +632,19 @@ Crataegus sanguinea,Crataegus,Rosaceae,,deciduous,broadleaved
 Crataegus schuettei,Crataegus,Rosaceae,Q17250369,deciduous,broadleaved
 Crataegus sheila-phippsiae,Crataegus,Rosaceae,Q17245540,deciduous,broadleaved
 Crataegus spathulata,Crataegus,Rosaceae,Q5182587,deciduous,broadleaved
-Crataegus submollis,Crataegus,Rosaceae,,deciduous,broadleaved
+Crataegus submollis,Crataegus,Rosaceae,Q2081113,deciduous,broadleaved
 Crataegus succulenta,Crataegus,Rosaceae,Q4095584,deciduous,broadleaved
 Crataegus suksdorfii,Crataegus,Rosaceae,Q15537660,deciduous,broadleaved
 Crataegus tracyi,Crataegus,Rosaceae,Q5182589,deciduous,broadleaved
 Crataegus triflora,Crataegus,Rosaceae,Q5182590,deciduous,broadleaved
 Crataegus turnerorum,Crataegus,Rosaceae,Q17270662,deciduous,broadleaved
 Crataegus uniflora,Crataegus,Rosaceae,Q4095578,deciduous,broadleaved
+Crataegus venusta,Crataegus,Rosaceae,Q17247182,deciduous,broadleaved
 Crataegus viridis,Crataegus,Rosaceae,Q2084514,deciduous,broadleaved
 Crataegus wootoniana,Crataegus,Rosaceae,Q17249438,deciduous,broadleaved
 Crataegus × grignonensis,Crataegus,Rosaceae,Q5182597,deciduous,broadleaved
 Crataegus × lavalleei,Crataegus,Rosaceae,Q1693676,deciduous,broadleaved
+Crataegus × lobata,Crataegus,Rosaceae,Q21369854,deciduous,broadleaved
 Crataegus × media,Crataegus,Rosaceae,Q1940705,deciduous,broadleaved
 Crataegus × mordenensis,Crataegus,Rosaceae,,deciduous,broadleaved
 Crescentia cujete,Crescentia,Bignoniaceae,,evergreen,broadleaved
@@ -634,12 +654,14 @@ Croton hibiscifolius,Croton,Euphorbiaceae,,evergreen,broadleaved
 Cryosophila kalbreyeri,Cryosophila,Arecaceae,,deciduous,palm
 Cryptocarya alba,Cryptocarya,Lauraceae,,evergreen,broadleaved
 Cryptomeria japonica,Cryptomeria,Cupressaceae,Q147388,evergreen,needleleaved
+Cunninghamia konishii,Cunninghamia,Cupressaceae,Q2782566,evergreen,needleleaved
 Cunninghamia lanceolata,Cunninghamia,Cupressaceae,Q149115,evergreen,needleleaved
 Cupania americana,Cupania,Sapindaceae,,evergreen,broadleaved
 Cupaniopsis anacardioides,Cupaniopsis,Sapindaceae,,evergreen,broadleaved
 Cupressocyparis × leylandii,Cupressocyparis,Cupressaceae,Q42688380,evergreen,needleleaved
 Cupressus arizonica,Cupressus,Cupressaceae,Q50843037,evergreen,needleleaved
 Cupressus cashmeriana,Cupressus,Cupressaceae,Q917216,evergreen,needleleaved
+Cupressus chengiana,Cupressus,Cupressaceae,Q138044,evergreen,needleleaved
 Cupressus funebris,Cupressus,Cupressaceae,,evergreen,needleleaved
 Cupressus glabra,Cupressus,Cupressaceae,,evergreen,needleleaved
 Cupressus glauca,Cupressus,Cupressaceae,Q50843037,evergreen,needleleaved
@@ -665,6 +687,7 @@ Dilodendron costaricense,Dilodendron,Sapindaceae,,evergreen,broadleaved
 Diospyros johnstoniana,Diospyros,Ebenaceae,,deciduous,broadleaved
 Diospyros kaki,Diospyros,Ebenaceae,Q158482,deciduous,broadleaved
 Diospyros lotus,Diospyros,Ebenaceae,Q771101,deciduous,broadleaved
+Diospyros rhombifolia,Diospyros,Ebenaceae,Q15246108,deciduous,broadleaved
 Diospyros virginiana,Diospyros,Ebenaceae,,deciduous,broadleaved
 Diospyros xolocotzii,Diospyros,Ebenaceae,,deciduous,broadleaved
 Dipterocarpus alatus,Dipterocarpus,Dipterocarpaceae,,evergreen,broadleaved
@@ -674,10 +697,11 @@ Distylium racemosum,Distylium,Hamamelidaceae,,evergreen,broadleaved
 Dodonaea viscosa,Dodonaea,Sapindaceae,,evergreen,broadleaved
 Dolichandrone alba,Dolichandrone,Bignoniaceae,,deciduous,broadleaved
 Donella viridifolia,Donella,Sapotaceae,,evergreen,broadleaved
-Dracaena draco,Dracaena,Asparagaceae,,evergreen,broadleaved
+Dracaena draco,Dracaena,Asparagaceae,Q157952,evergreen,broadleaved
 Dracontomelon duperreanum,Dracontomelon,Anacardiaceae,,deciduous,broadleaved
 Drimys winteri,Drimys,Winteraceae,,evergreen,broadleaved
 Duranta erecta,Duranta,Verbenaceae,,deciduous,broadleaved
+Durio zibethinus,Durio,Malvaceae,Q1135236,evergreen,broadleaved
 Dyera costulata,Dyera,Apocynaceae,,deciduous,broadleaved
 Dypsis lutescens,Dypsis,Arecaceae,,evergreen,palm
 Dypsis madagascariensis,Dypsis,Arecaceae,,deciduous,palm
@@ -748,6 +772,7 @@ Eucalyptus niphophila,Eucalyptus,Myrtaceae,,evergreen,broadleaved
 Eucalyptus obliqua,Eucalyptus,Myrtaceae,,evergreen,broadleaved
 Eucalyptus occidentalis,Eucalyptus,Myrtaceae,,deciduous,broadleaved
 Eucalyptus ovata,Eucalyptus,Myrtaceae,Q955858,evergreen,broadleaved
+Eucalyptus parvula,Eucalyptus,Myrtaceae,Q5405662,evergreen,broadleaved
 Eucalyptus pauciflora,Eucalyptus,Myrtaceae,,evergreen,broadleaved
 Eucalyptus platypus,Eucalyptus,Myrtaceae,,deciduous,broadleaved
 Eucalyptus polyanthemos,Eucalyptus,Myrtaceae,,evergreen,broadleaved
@@ -769,7 +794,7 @@ Eucalyptus viminalis,Eucalyptus,Myrtaceae,,evergreen,broadleaved
 Eucalyptus viridis,Eucalyptus,Myrtaceae,,deciduous,broadleaved
 Eucalyptus willisii,Eucalyptus,Myrtaceae,,deciduous,broadleaved
 Euclea crispa,Euclea,Ebenaceae,,evergreen,broadleaved
-Eucommia ulmoides,Eucommia,Eucommiaceae,,deciduous,broadleaved
+Eucommia ulmoides,Eucommia,Eucommiaceae,Q131528,deciduous,broadleaved
 Eucryphia cordifolia,Eucryphia,Cunoniaceae,,evergreen,broadleaved
 Eugenia myrtifolia,Eugenia,Myrtaceae,,evergreen,broadleaved
 Eugenia uniflora,Eugenia,Myrtaceae,,evergreen,broadleaved
@@ -781,10 +806,16 @@ Euonymus japonicus,Euonymus,Celastraceae,Q161383,evergreen,broadleaved
 Euonymus latifolius,Euonymus,Celastraceae,Q164379,deciduous,broadleaved
 Euryops pectinatus,Euryops,Asteraceae,,evergreen,broadleaved
 Euterpe oleracea,Euterpe,Arecaceae,,deciduous,palm
-Fagus crenata,Fagus,Fagaceae,,deciduous,broadleaved
+Fagus crenata,Fagus,Fagaceae,Q1078985,deciduous,broadleaved
+Fagus engleriana,Fagus,Fagaceae,Q1342471,deciduous,broadleaved
 Fagus grandifolia,Fagus,Fagaceae,Q149219,deciduous,broadleaved
+Fagus hayatae,Fagus,Fagaceae,Q4811357,deciduous,broadleaved
+Fagus japonica,Fagus,Fagaceae,Q1683271,deciduous,broadleaved
+Fagus lucida,Fagus,Fagaceae,Q1532567,deciduous,broadleaved
 Fagus orientalis,Fagus,Fagaceae,Q1543749,deciduous,broadleaved
+Fagus sinensis,Fagus,Fagaceae,Q116037245,deciduous,broadleaved
 Fagus sylvatica,Fagus,Fagaceae,Q146149,deciduous,broadleaved
+Fagus × taurica,Fagus,Fagaceae,Q5429471,deciduous,broadleaved
 Feijoa sellowiana,Feijoa,Myrtaceae,,evergreen,broadleaved
 Ficus altissima,Ficus,Moraceae,,deciduous,broadleaved
 Ficus auriculata,Ficus,Moraceae,,evergreen,broadleaved
@@ -807,7 +838,7 @@ Ficus superba,Ficus,Moraceae,,evergreen,broadleaved
 Ficus sycomorus,Ficus,Moraceae,,evergreen,broadleaved
 Ficus virens,Ficus,Moraceae,,evergreen,broadleaved
 Filicium decipiens,Filicium,Sapindaceae,,evergreen,broadleaved
-Firmiana simplex,Firmiana,Malvaceae,,deciduous,broadleaved
+Firmiana simplex,Firmiana,Malvaceae,Q776705,deciduous,broadleaved
 Fitzroya cupressoides,Fitzroya,Cupressaceae,,evergreen,needleleaved
 Flacourtia indica,Flacourtia,Salicaceae,,evergreen,broadleaved
 Flueggea suffruticosa,Flueggea,Phyllanthaceae,,deciduous,broadleaved
@@ -818,23 +849,25 @@ Forsythia × intermedia,Forsythia,Oleaceae,,deciduous,broadleaved
 Frangula alnus,Frangula,Rhamnaceae,Q146136,deciduous,broadleaved
 Fraxinus americana,Fraxinus,Oleaceae,Q1193369,deciduous,broadleaved
 Fraxinus angustifolia,Fraxinus,Oleaceae,Q518949,deciduous,broadleaved
-Fraxinus chinensis,Fraxinus,Oleaceae,,deciduous,broadleaved
+Fraxinus bungeana,Fraxinus,Oleaceae,Q923901,deciduous,broadleaved
+Fraxinus chinensis,Fraxinus,Oleaceae,Q2883428,deciduous,broadleaved
 Fraxinus excelsior,Fraxinus,Oleaceae,Q156907,deciduous,broadleaved
 Fraxinus griffithii,Fraxinus,Oleaceae,,evergreen,broadleaved
-Fraxinus latifolia,Fraxinus,Oleaceae,,deciduous,broadleaved
-Fraxinus mandshurica,Fraxinus,Oleaceae,,deciduous,broadleaved
+Fraxinus lanuginosa,Fraxinus,Oleaceae,Q1147634,deciduous,broadleaved
+Fraxinus latifolia,Fraxinus,Oleaceae,Q1581524,deciduous,broadleaved
+Fraxinus mandshurica,Fraxinus,Oleaceae,Q1357301,deciduous,broadleaved
 Fraxinus mariesii,Fraxinus,Oleaceae,,deciduous,broadleaved
 Fraxinus nigra,Fraxinus,Oleaceae,,deciduous,broadleaved
 Fraxinus ornus,Fraxinus,Oleaceae,Q161421,deciduous,broadleaved
 Fraxinus oxycarpa,Fraxinus,Oleaceae,Q518949,deciduous,broadleaved
 Fraxinus pennsylvanica,Fraxinus,Oleaceae,Q161164,deciduous,broadleaved
 Fraxinus profunda,Fraxinus,Oleaceae,,deciduous,broadleaved
-Fraxinus quadrangulata,Fraxinus,Oleaceae,,deciduous,broadleaved
+Fraxinus quadrangulata,Fraxinus,Oleaceae,Q882296,deciduous,broadleaved
 Fraxinus sieboldiana,Fraxinus,Oleaceae,,deciduous,broadleaved
 Fraxinus tomentosa,Fraxinus,Oleaceae,,deciduous,broadleaved
 Fraxinus uhdei,Fraxinus,Oleaceae,,deciduous,broadleaved
-Fraxinus velutina,Fraxinus,Oleaceae,,deciduous,broadleaved
-Fraxinus xanthoxyloides,Fraxinus,Oleaceae,,deciduous,broadleaved
+Fraxinus velutina,Fraxinus,Oleaceae,Q258068,deciduous,broadleaved
+Fraxinus xanthoxyloides,Fraxinus,Oleaceae,Q383086,deciduous,broadleaved
 Fuchsia magellanica,Fuchsia,Onagraceae,,evergreen,broadleaved
 Garcinia madruno,Garcinia,Clusiaceae,,evergreen,broadleaved
 Garrya elliptica,Garrya,Garryaceae,Q5524257,evergreen,broadleaved
@@ -859,6 +892,7 @@ Guaiacum officinale,Guaiacum,Zygophyllaceae,,evergreen,broadleaved
 Guarea guidonia,Guarea,Meliaceae,,deciduous,broadleaved
 Guazuma ulmifolia,Guazuma,Malvaceae,,evergreen,broadleaved
 Gustavia superba,Gustavia,Lecythidaceae,,evergreen,broadleaved
+Gymnocladus chinensis,Gymnocladus,Fabaceae,Q15238052,deciduous,broadleaved
 Gymnocladus dioicus,Gymnocladus,Fabaceae,Q549418,deciduous,broadleaved
 Hakea bucculenta,Hakea,Proteaceae,,deciduous,broadleaved
 Hakea drupacea,Hakea,Proteaceae,,deciduous,broadleaved
@@ -888,7 +922,7 @@ Hedlundia hybrida,Hedlundia,Rosaceae,,deciduous,broadleaved
 Hedlundia intermedia,Hedlundia,Rosaceae,Q139936592,deciduous,broadleaved
 Hedlundia mougeotii,Hedlundia,Rosaceae,,deciduous,broadleaved
 Hedlundia thuringiaca,Hedlundia,Rosaceae,Q134483448,deciduous,broadleaved
-Hemiptelea davidii,Hemiptelea,Ulmaceae,,deciduous,broadleaved
+Hemiptelea davidii,Hemiptelea,Ulmaceae,Q4135152,deciduous,broadleaved
 Heptacodium miconioides,Heptacodium,Caprifoliaceae,,deciduous,broadleaved
 Heptapleurum actinophyllum,Heptapleurum,Araliaceae,,evergreen,broadleaved
 Hesperocyparis abramsiana,Hesperocyparis,Cupressaceae,Q32856048,evergreen,needleleaved
@@ -915,7 +949,7 @@ Hymenaea courbaril,Hymenaea,Fabaceae,,deciduous,broadleaved
 Hymenosporum flavum,Hymenosporum,Pittosporaceae,,deciduous,broadleaved
 Hyophorbe lagenicaulis,Hyophorbe,Arecaceae,,evergreen,palm
 Hyophorbe verschaffeltii,Hyophorbe,Arecaceae,,deciduous,palm
-Idesia polycarpa,Idesia,Salicaceae,,deciduous,broadleaved
+Idesia polycarpa,Idesia,Salicaceae,Q3147858,deciduous,broadleaved
 Ilex ambigua,Ilex,Aquifoliaceae,Q5997640,deciduous,broadleaved
 Ilex amelanchier,Ilex,Aquifoliaceae,Q5997638,deciduous,broadleaved
 Ilex aquifolium,Ilex,Aquifoliaceae,Q192190,evergreen,broadleaved
@@ -953,33 +987,38 @@ Jubaea chilensis,Jubaea,Arecaceae,Q290967,evergreen,palm
 Juglans ailantifolia,Juglans,Juglandaceae,Q1655870,deciduous,broadleaved
 Juglans californica,Juglans,Juglandaceae,Q890824,deciduous,broadleaved
 Juglans cinerea,Juglans,Juglandaceae,Q630288,deciduous,broadleaved
+Juglans major,Juglans,Juglandaceae,Q1711441,deciduous,broadleaved
 Juglans mandshurica,Juglans,Juglandaceae,Q311361,deciduous,broadleaved
-Juglans microcarpa,Juglans,Juglandaceae,,deciduous,broadleaved
+Juglans microcarpa,Juglans,Juglandaceae,Q291675,deciduous,broadleaved
 Juglans neotropica,Juglans,Juglandaceae,,evergreen,broadleaved
 Juglans nigra,Juglans,Juglandaceae,Q852572,deciduous,broadleaved
 Juglans regia,Juglans,Juglandaceae,Q46871,deciduous,broadleaved
 Juglans sigillata,Juglans,Juglandaceae,Q958336,deciduous,broadleaved
-Juniperus chinensis,Juniperus,Cupressaceae,,evergreen,needleleaved
+Juglans × bixbyi,Juglans,Juglandaceae,Q21370127,deciduous,broadleaved
+Juniperus chinensis,Juniperus,Cupressaceae,Q157697,evergreen,needleleaved
 Juniperus communis,Juniperus,Cupressaceae,Q26325,evergreen,needleleaved
+Juniperus davurica,Juniperus,Cupressaceae,Q4299557,evergreen,needleleaved
 Juniperus deppeana,Juniperus,Cupressaceae,,evergreen,needleleaved
 Juniperus drupacea,Juniperus,Cupressaceae,,deciduous,needleleaved
 Juniperus horizontalis,Juniperus,Cupressaceae,,evergreen,needleleaved
 Juniperus monosperma,Juniperus,Cupressaceae,,evergreen,needleleaved
 Juniperus oxycedrus,Juniperus,Cupressaceae,,evergreen,needleleaved
 Juniperus phoenicea,Juniperus,Cupressaceae,,evergreen,needleleaved
-Juniperus sabina,Juniperus,Cupressaceae,,evergreen,needleleaved
+Juniperus sabina,Juniperus,Cupressaceae,Q148630,evergreen,needleleaved
 Juniperus scopulorum,Juniperus,Cupressaceae,Q533674,evergreen,needleleaved
 Juniperus squamata,Juniperus,Cupressaceae,,evergreen,needleleaved
-Juniperus thurifera,Juniperus,Cupressaceae,,evergreen,needleleaved
+Juniperus thurifera,Juniperus,Cupressaceae,Q1510186,evergreen,needleleaved
 Juniperus virginiana,Juniperus,Cupressaceae,Q157522,evergreen,needleleaved
-Juniperus × pfitzeriana,Juniperus,Cupressaceae,,evergreen,needleleaved
-Kalopanax septemlobus,Kalopanax,Araliaceae,,deciduous,broadleaved
+Juniperus × pfitzeriana,Juniperus,Cupressaceae,Q17165418,evergreen,needleleaved
+Kalopanax septemlobus,Kalopanax,Araliaceae,Q15548174,deciduous,broadleaved
 Karpatiosorbus devoniensis,Karpatiosorbus,Rosaceae,,deciduous,broadleaved
-Karpatiosorbus latifolia,Karpatiosorbus,Rosaceae,,deciduous,broadleaved
+Karpatiosorbus latifolia,Karpatiosorbus,Rosaceae,Q140811437,deciduous,broadleaved
+Keteleeria fortunei,Keteleeria,Pinaceae,Q311957,evergreen,needleleaved
 Khaya senegalensis,Khaya,Meliaceae,,evergreen,broadleaved
 Kigelia africana,Kigelia,Bignoniaceae,,deciduous,broadleaved
 Kigelia pinnata,Kigelia,Bignoniaceae,,deciduous,broadleaved
-Koelreuteria bipinnata,Koelreuteria,Sapindaceae,,deciduous,broadleaved
+Koelreuteria bipinnata,Koelreuteria,Sapindaceae,Q2902122,deciduous,broadleaved
+Koelreuteria elegans,Koelreuteria,Sapindaceae,Q4116428,deciduous,broadleaved
 Koelreuteria paniculata,Koelreuteria,Sapindaceae,Q844835,deciduous,broadleaved
 Kolkwitzia amabilis,Kolkwitzia,Caprifoliaceae,,deciduous,broadleaved
 Laburnum alpinum,Laburnum,Fabaceae,Q3497019,deciduous,broadleaved
@@ -988,18 +1027,19 @@ Laburnum watereri,Laburnum,Fabaceae,Q12317600,deciduous,broadleaved
 Laburnum × watereri,Laburnum,Fabaceae,Q12317600,deciduous,broadleaved
 Lafoensia acuminata,Lafoensia,Lythraceae,,evergreen,broadleaved
 Lagerstroemia indica,Lagerstroemia,Lythraceae,Q1148692,deciduous,broadleaved
+Lagerstroemia limii,Lagerstroemia,Lythraceae,Q15239214,deciduous,broadleaved
 Lagerstroemia speciosa,Lagerstroemia,Lythraceae,,deciduous,broadleaved
-Lagerstroemia subcostata,Lagerstroemia,Lythraceae,,deciduous,broadleaved
+Lagerstroemia subcostata,Lagerstroemia,Lythraceae,Q1028577,deciduous,broadleaved
 Lagunaria patersonia,Lagunaria,Malvaceae,Q1999042,evergreen,broadleaved
 Larix decidua,Larix,Pinaceae,Q146048,deciduous,needleleaved
 Larix gmelinii,Larix,Pinaceae,Q756334,deciduous,needleleaved
 Larix griffithii,Larix,Pinaceae,,deciduous,needleleaved
 Larix kaempferi,Larix,Pinaceae,Q147439,deciduous,needleleaved
 Larix laricina,Larix,Pinaceae,Q734085,deciduous,needleleaved
-Larix marschlinsii,Larix,Pinaceae,,deciduous,needleleaved
+Larix marschlinsii,Larix,Pinaceae,Q21177790,deciduous,needleleaved
 Larix sibirica,Larix,Pinaceae,,deciduous,needleleaved
-Larix × eurolepis,Larix,Pinaceae,,deciduous,needleleaved
-Larix × marschlinsii,Larix,Pinaceae,,deciduous,needleleaved
+Larix × eurolepis,Larix,Pinaceae,Q21177790,deciduous,needleleaved
+Larix × marschlinsii,Larix,Pinaceae,Q21177790,deciduous,needleleaved
 Latania borbonica,Latania,Arecaceae,,deciduous,palm
 Latania lontaroides,Latania,Arecaceae,,deciduous,palm
 Laurelia sempervirens,Laurelia,Atherospermataceae,,evergreen,broadleaved
@@ -1021,13 +1061,14 @@ Ligustrum lucidum,Ligustrum,Oleaceae,Q732933,evergreen,broadleaved
 Ligustrum ovalifolium,Ligustrum,Oleaceae,,evergreen,broadleaved
 Ligustrum sinense,Ligustrum,Oleaceae,,evergreen,broadleaved
 Ligustrum vulgare,Ligustrum,Oleaceae,,evergreen,broadleaved
-Liquidambar acalycina,Liquidambar,Altingiaceae,,deciduous,broadleaved
+Liquidambar acalycina,Liquidambar,Altingiaceae,Q15236930,deciduous,broadleaved
 Liquidambar formosana,Liquidambar,Altingiaceae,Q986006,deciduous,broadleaved
 Liquidambar orientalis,Liquidambar,Altingiaceae,Q2093169,deciduous,broadleaved
 Liquidambar styraciflua,Liquidambar,Altingiaceae,Q469652,deciduous,broadleaved
 Liriodendron chinense,Liriodendron,Magnoliaceae,Q1074257,deciduous,broadleaved
 Liriodendron tulipifera,Liriodendron,Magnoliaceae,Q158783,deciduous,broadleaved
-Lithocarpus edulis,Lithocarpus,Fagaceae,,evergreen,broadleaved
+Liriodendron × sinoamericanum,Liriodendron,Magnoliaceae,Q92393421,deciduous,broadleaved
+Lithocarpus edulis,Lithocarpus,Fagaceae,Q150341,evergreen,broadleaved
 Lithraea caustica,Lithraea,Anacardiaceae,,evergreen,broadleaved
 Livistona australis,Livistona,Arecaceae,,evergreen,palm
 Livistona chinensis,Livistona,Arecaceae,Q709649,evergreen,palm
@@ -1040,6 +1081,7 @@ Lomatia hirsuta,Lomatia,Proteaceae,,evergreen,broadleaved
 Lonicera maackii,Lonicera,Caprifoliaceae,,deciduous,broadleaved
 Lophostemon confertus,Lophostemon,Myrtaceae,Q1002860,evergreen,broadleaved
 Luma apiculata,Luma,Myrtaceae,Q699330,evergreen,broadleaved
+Luma chequen,Luma,Myrtaceae,Q3300057,evergreen,broadleaved
 Lycium ferocissimum,Lycium,Solanaceae,,deciduous,broadleaved
 Lyonothamnus floribundus,Lyonothamnus,Rosaceae,,deciduous,broadleaved
 Lysiloma latisiliquum,Lysiloma,Fabaceae,,deciduous,broadleaved
@@ -1047,6 +1089,7 @@ Maackia amurensis,Maackia,Fabaceae,Q1353893,deciduous,broadleaved
 Macaranga tanarius,Macaranga,Euphorbiaceae,,evergreen,broadleaved
 Machilus thunbergii,Machilus,Lauraceae,,evergreen,broadleaved
 Maclura pomifera,Maclura,Moraceae,Q1066106,deciduous,broadleaved
+Maclura tricuspidata,Maclura,Moraceae,Q602322,deciduous,broadleaved
 Macromeles tschonoskii,Macromeles,Rosaceae,Q17245524,deciduous,broadleaved
 Madhuca longifolia,Madhuca,Sapotaceae,,deciduous,broadleaved
 Magnolia acuminata,Magnolia,Magnoliaceae,Q1249099,deciduous,broadleaved
@@ -1065,7 +1108,7 @@ Magnolia hypoleuca,Magnolia,Magnoliaceae,Q2386378,deciduous,broadleaved
 Magnolia kobus,Magnolia,Magnoliaceae,Q942409,deciduous,broadleaved
 Magnolia liliiflora,Magnolia,Magnoliaceae,Q942031,deciduous,broadleaved
 Magnolia loebneri,Magnolia,Magnoliaceae,Q3206440,deciduous,broadleaved
-Magnolia macrophylla,Magnolia,Magnoliaceae,,deciduous,broadleaved
+Magnolia macrophylla,Magnolia,Magnoliaceae,Q1093540,deciduous,broadleaved
 Magnolia obovata,Magnolia,Magnoliaceae,Q2386378,deciduous,broadleaved
 Magnolia salicifolia,Magnolia,Magnoliaceae,,deciduous,broadleaved
 Magnolia sieboldii,Magnolia,Magnoliaceae,Q1378390,deciduous,broadleaved
@@ -1182,7 +1225,8 @@ Metrosideros excelsa,Metrosideros,Myrtaceae,,evergreen,broadleaved
 Michelia doltsopa,Michelia,Magnoliaceae,,deciduous,broadleaved
 Michelia × alba,Michelia,Magnoliaceae,Q2221893,evergreen,broadleaved
 Micromeles alnifolia,Micromeles,Rosaceae,,deciduous,broadleaved
-Micromeles vestita,Micromeles,Rosaceae,,deciduous,broadleaved
+Micromeles meliosmifolia,Micromeles,Rosaceae,Q136746871,deciduous,broadleaved
+Micromeles vestita,Micromeles,Rosaceae,Q89177881,deciduous,broadleaved
 Millettia pinnata,Millettia,Fabaceae,,evergreen,broadleaved
 Millingtonia hortensis,Millingtonia,Bignoniaceae,,evergreen,broadleaved
 Mimusops elengi,Mimusops,Sapotaceae,,evergreen,broadleaved
@@ -1190,12 +1234,13 @@ Monoon longifolium,Monoon,Annonaceae,,evergreen,broadleaved
 Moquilea tomentosa,Moquilea,Chrysobalanaceae,,evergreen,broadleaved
 Morella rubra,Morella,Myricaceae,,evergreen,broadleaved
 Moringa oleifera,Moringa,Moringaceae,,evergreen,broadleaved
-Morus acidosa,Morus,Moraceae,,deciduous,broadleaved
+Morus acidosa,Morus,Moraceae,Q50844139,deciduous,broadleaved
 Morus alba,Morus,Moraceae,Q157307,deciduous,broadleaved
 Morus australis,Morus,Moraceae,,deciduous,broadleaved
-Morus bombycis,Morus,Moraceae,,deciduous,broadleaved
+Morus bombycis,Morus,Moraceae,Q50844139,deciduous,broadleaved
+Morus cathayana,Morus,Moraceae,Q10905799,deciduous,broadleaved
 Morus indica,Morus,Moraceae,,deciduous,broadleaved
-Morus kagayamae,Morus,Moraceae,,deciduous,broadleaved
+Morus kagayamae,Morus,Moraceae,Q50844139,deciduous,broadleaved
 Morus nigra,Morus,Moraceae,Q161040,deciduous,broadleaved
 Morus papyrifera,Morus,Moraceae,Q21977496,deciduous,broadleaved
 Morus rubra,Morus,Moraceae,Q1520764,deciduous,broadleaved
@@ -1222,13 +1267,15 @@ Neltuma chilensis,Neltuma,Fabaceae,,evergreen,broadleaved
 Neltuma juliflora,Neltuma,Fabaceae,,evergreen,broadleaved
 Nerium oleander,Nerium,Apocynaceae,,evergreen,broadleaved
 Normanbya normanbyi,Normanbya,Arecaceae,,deciduous,palm
-Nothofagus alpina,Nothogafus,Nothofagaceae,Q1317892,deciduous,broadleaved
+Nothofagus alpina,Nothofagus,Nothofagaceae,Q1317892,deciduous,broadleaved
 Nothofagus antarctica,Nothofagus,Nothofagaceae,Q571422,deciduous,broadleaved
 Nothofagus dombeyi,Nothofagus,Nothofagaceae,Q1107183,evergreen,broadleaved
 Nothofagus menziesii,Nothofagus,Nothofagaceae,,evergreen,broadleaved
 Nothofagus obliqua,Nothofagus,Nothofagaceae,Q1486147,deciduous,broadleaved
 Nothofagus pumilio,Nothofagus,Nothofagaceae,Q1817587,deciduous,broadleaved
-Nyssa sinensis,Nyssa,Nyssaceae,,deciduous,broadleaved
+Nyssa aquatica,Nyssa,Nyssaceae,Q7071273,deciduous,broadleaved
+Nyssa biflora,Nyssa,Nyssaceae,Q7071274,deciduous,broadleaved
+Nyssa sinensis,Nyssa,Nyssaceae,Q7071277,deciduous,broadleaved
 Nyssa sylvatica,Nyssa,Nyssaceae,Q3179665,deciduous,broadleaved
 Ochroma pyramidale,Ochroma,Malvaceae,,evergreen,broadleaved
 Olea europaea,Olea,Oleaceae,Q37083,evergreen,broadleaved
@@ -1253,6 +1300,8 @@ Parkia biglobosa,Parkia,Fabaceae,,deciduous,broadleaved
 Parkinsonia aculeata,Parkinsonia,Fabaceae,,evergreen,broadleaved
 Parkinsonia florida,Parkinsonia,Fabaceae,,deciduous,broadleaved
 Parrotia persica,Parrotia,Hamamelidaceae,Q1138533,deciduous,broadleaved
+Parrotia subaequalis,Parrotia,Hamamelidaceae,Q15606277,deciduous,broadleaved
+Parrotiopsis jacquemontiana,Parrotiopsis,Hamamelidaceae,Q1331298,deciduous,broadleaved
 Parthenocissus inserta,Parthenocissus,Vitaceae,,deciduous,broadleaved
 Paubrasilia echinata,Paubrasilia,Fabaceae,,evergreen,broadleaved
 Paulownia fortunei,Paulownia,Paulowniaceae,,deciduous,broadleaved
@@ -1265,7 +1314,7 @@ Persea caerulea,Persea,Lauraceae,,evergreen,broadleaved
 Persea lingue,Persea,Lauraceae,,evergreen,broadleaved
 Peumus boldus,Peumus,Monimiaceae,,evergreen,broadleaved
 Phellodendron amurense,Phellodendron,Rutaceae,Q481711,deciduous,broadleaved
-Phellodendron chinense,Phellodendron,Rutaceae,,deciduous,broadleaved
+Phellodendron chinense,Phellodendron,Rutaceae,Q5232988,deciduous,broadleaved
 Phellodendron japonicum,Phellodendron,Rutaceae,Q481711,deciduous,broadleaved
 Phillyrea angustifolia,Phillyrea,Oleaceae,,evergreen,broadleaved
 Phillyrea latifolia,Phillyrea,Oleaceae,,deciduous,broadleaved
@@ -1286,84 +1335,90 @@ Phytolacca dioica,Phytolacca,Phytolaccaceae,,deciduous,broadleaved
 Picea abies,Picea,Pinaceae,Q145992,evergreen,needleleaved
 Picea asperata,Picea,Pinaceae,Q3239660,evergreen,needleleaved
 Picea brachytyla,Picea,Pinaceae,Q39529,evergreen,needleleaved
-Picea breweriana,Picea,Pinaceae,,evergreen,needleleaved
-Picea engelmannii,Picea,Pinaceae,,evergreen,needleleaved
+Picea breweriana,Picea,Pinaceae,Q476655,evergreen,needleleaved
+Picea engelmannii,Picea,Pinaceae,Q165387,evergreen,needleleaved
 Picea excelsa,Picea,Pinaceae,Q145992,evergreen,needleleaved
 Picea glauca,Picea,Pinaceae,Q128116,evergreen,needleleaved
 Picea glehnii,Picea,Pinaceae,Q1151932,evergreen,needleleaved
 Picea jezoensis,Picea,Pinaceae,,evergreen,needleleaved
+Picea koyamae,Picea,Pinaceae,Q391374,evergreen,needleleaved
 Picea laxa,Picea,Pinaceae,Q50847339,evergreen,needleleaved
-Picea likiangensis,Picea,Pinaceae,,evergreen,needleleaved
+Picea likiangensis,Picea,Pinaceae,Q2427077,evergreen,needleleaved
 Picea mariana,Picea,Pinaceae,,evergreen,needleleaved
 Picea maximowiczii,Picea,Pinaceae,Q2411222,evergreen,needleleaved
 Picea nigra,Picea,Pinaceae,,evergreen,needleleaved
-Picea obovata,Picea,Pinaceae,,evergreen,needleleaved
+Picea obovata,Picea,Pinaceae,Q1137607,evergreen,needleleaved
 Picea omorika,Picea,Pinaceae,Q147824,evergreen,needleleaved
-Picea orientalis,Picea,Pinaceae,,evergreen,needleleaved
+Picea orientalis,Picea,Pinaceae,Q1145286,evergreen,needleleaved
 Picea pungens,Picea,Pinaceae,Q146025,evergreen,needleleaved
+Picea retroflexa,Picea,Pinaceae,Q3322417,evergreen,needleleaved
 Picea rubens,Picea,Pinaceae,,evergreen,needleleaved
+Picea schrenkiana,Picea,Pinaceae,Q2093561,evergreen,needleleaved
 Picea sitchensis,Picea,Pinaceae,Q147426,evergreen,needleleaved
 Picea smithiana,Picea,Pinaceae,Q1548216,evergreen,needleleaved
+Picea wilsonii,Picea,Pinaceae,Q2703200,evergreen,needleleaved
 Picrasma excelsa,Picrasma,Simaroubaceae,,evergreen,broadleaved
 Picrasma quassioides,Picrasma,Simaroubaceae,,deciduous,broadleaved
 Pinus aristata,Pinus,Pinaceae,,deciduous,needleleaved
 Pinus armandi,Pinus,Pinaceae,,evergreen,needleleaved
 Pinus attenuata,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus banksiana,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus brutia,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus banksiana,Pinus,Pinaceae,Q806838,evergreen,needleleaved
+Pinus brutia,Pinus,Pinaceae,Q628329,evergreen,needleleaved
 Pinus bungeana,Pinus,Pinaceae,Q1074872,evergreen,needleleaved
 Pinus canariensis,Pinus,Pinaceae,,evergreen,needleleaved
 Pinus caribaea,Pinus,Pinaceae,,evergreen,needleleaved
 Pinus cembra,Pinus,Pinaceae,Q147278,evergreen,needleleaved
-Pinus contorta,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus coulteri,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus contorta,Pinus,Pinaceae,Q165091,evergreen,needleleaved
+Pinus coulteri,Pinus,Pinaceae,Q1137001,evergreen,needleleaved
+Pinus densata,Pinus,Pinaceae,Q2737857,evergreen,needleleaved
 Pinus densiflora,Pinus,Pinaceae,Q1044186,evergreen,needleleaved
 Pinus echinata,Pinus,Pinaceae,,evergreen,needleleaved
 Pinus edulis,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus eldarica,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus eldarica,Pinus,Pinaceae,Q628329,evergreen,needleleaved
 Pinus elliottii,Pinus,Pinaceae,,evergreen,needleleaved
 Pinus flexilis,Pinus,Pinaceae,Q594993,evergreen,needleleaved
 Pinus glabra,Pinus,Pinaceae,Q539249,evergreen,needleleaved
 Pinus griffithii,Pinus,Pinaceae,,deciduous,needleleaved
-Pinus halepensis,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus halepensis,Pinus,Pinaceae,Q211457,evergreen,needleleaved
 Pinus heldreichii,Pinus,Pinaceae,Q460531,evergreen,needleleaved
 Pinus jeffreyi,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus koraiensis,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus koraiensis,Pinus,Pinaceae,Q301636,evergreen,needleleaved
 Pinus leucodermis,Pinus,Pinaceae,Q460531,evergreen,needleleaved
 Pinus luchuensis,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus maritima,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus maritima,Pinus,Pinaceae,Q211457,evergreen,needleleaved
+Pinus monophylla,Pinus,Pinaceae,Q583885,evergreen,needleleaved
 Pinus montezumae,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus monticola,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus monticola,Pinus,Pinaceae,Q261309,evergreen,needleleaved
 Pinus mugo,Pinus,Pinaceae,Q147475,evergreen,needleleaved
 Pinus nigra,Pinus,Pinaceae,Q145954,evergreen,needleleaved
 Pinus palustris,Pinus,Pinaceae,,evergreen,needleleaved
 Pinus parviflora,Pinus,Pinaceae,Q178116,evergreen,needleleaved
 Pinus patula,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus peuce,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus peuce,Pinus,Pinaceae,Q146021,evergreen,needleleaved
 Pinus pinaster,Pinus,Pinaceae,Q271582,evergreen,needleleaved
 Pinus pinea,Pinus,Pinaceae,Q106094,evergreen,needleleaved
-Pinus ponderosa,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus pumila,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus ponderosa,Pinus,Pinaceae,Q460523,evergreen,needleleaved
+Pinus pumila,Pinus,Pinaceae,Q243964,evergreen,needleleaved
 Pinus radiata,Pinus,Pinaceae,Q748888,evergreen,needleleaved
 Pinus resinosa,Pinus,Pinaceae,Q2045958,evergreen,needleleaved
-Pinus rigida,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus sabiniana,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus rigida,Pinus,Pinaceae,Q837410,evergreen,needleleaved
+Pinus sabiniana,Pinus,Pinaceae,Q2473331,evergreen,needleleaved
 Pinus sibirica,Pinus,Pinaceae,,evergreen,needleleaved
 Pinus spectabilis,Pinus,Pinaceae,,evergreen,needleleaved
 Pinus strobiformis,Pinus,Pinaceae,,evergreen,needleleaved
 Pinus strobus,Pinus,Pinaceae,Q157230,evergreen,needleleaved
 Pinus sylvestris,Pinus,Pinaceae,Q133128,evergreen,needleleaved
-Pinus tabuliformis,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus taeda,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus thunbergii,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus tabuliformis,Pinus,Pinaceae,Q1073968,evergreen,needleleaved
+Pinus taeda,Pinus,Pinaceae,Q368248,evergreen,needleleaved
+Pinus thunbergii,Pinus,Pinaceae,Q854884,evergreen,needleleaved
 Pinus torreyana,Pinus,Pinaceae,,evergreen,needleleaved
-Pinus uncinata,Pinus,Pinaceae,,evergreen,needleleaved
+Pinus uncinata,Pinus,Pinaceae,Q149548,evergreen,needleleaved
 Pinus virginiana,Pinus,Pinaceae,,evergreen,needleleaved
 Pinus wallichiana,Pinus,Pinaceae,Q747652,evergreen,needleleaved
 Piper nigrum,Piper,Piperaceae,,evergreen,broadleaved
 Piscidia piscipula,Piscidia,Fabaceae,,evergreen,broadleaved
 Pistacia atlantica,Pistacia,Anacardiaceae,,deciduous,broadleaved
-Pistacia chinensis,Pistacia,Anacardiaceae,,deciduous,broadleaved
+Pistacia chinensis,Pistacia,Anacardiaceae,Q163273,deciduous,broadleaved
 Pistacia lentiscus,Pistacia,Anacardiaceae,,evergreen,broadleaved
 Pistacia terebinthus,Pistacia,Anacardiaceae,,deciduous,broadleaved
 Pithecellobium dulce,Pithecellobium,Fabaceae,,evergreen,broadleaved
@@ -1386,7 +1441,7 @@ Platanus wrightii,Platanus,Platanaceae,Q4115345,deciduous,broadleaved
 Platanus × acerifolia,Platanus,Platanaceae,Q161374,deciduous,broadleaved
 Platanus × hispanica,Platanus,Platanaceae,Q161374,deciduous,broadleaved
 Platanus × hybrida,Platanus,Platanaceae,Q161374,deciduous,broadleaved
-Platycarya strobilacea,Platycarya,Juglandaceae,,deciduous,broadleaved
+Platycarya strobilacea,Platycarya,Juglandaceae,Q10901838,deciduous,broadleaved
 Platycladus orientalis,Platycladus,Cupressaceae,Q33482,evergreen,needleleaved
 Platypodium elegans,Platypodium,Fabaceae,,evergreen,broadleaved
 Plectrocarpa arborea,Plectrocarpa,Zygophyllaceae,,deciduous,broadleaved
@@ -1396,13 +1451,13 @@ Plumeria alba,Plumeria,Apocynaceae,,deciduous,broadleaved
 Plumeria obtusa,Plumeria,Apocynaceae,,deciduous,broadleaved
 Plumeria pudica,Plumeria,Apocynaceae,,evergreen,broadleaved
 Plumeria rubra,Plumeria,Apocynaceae,,deciduous,broadleaved
-Podocarpus macrophyllus,Podocarpus,Podocarpaceae,,evergreen,needleleaved
+Podocarpus macrophyllus,Podocarpus,Podocarpaceae,Q165063,evergreen,needleleaved
 Podocarpus nubigenus,Podocarpus,Podocarpaceae,Q823016,evergreen,needleleaved
 Podocarpus salignus,Podocarpus,Podocarpaceae,,evergreen,needleleaved
 Podocarpus totara,Podocarpus,Podocarpaceae,,deciduous,needleleaved
-Poliothyrsis sinensis,Poliothyrsis,Salicaceae,,deciduous,broadleaved
+Poliothyrsis sinensis,Poliothyrsis,Salicaceae,Q3394252,deciduous,broadleaved
 Polyalthia longifolia,Polyalthia,Annonaceae,,evergreen,broadleaved
-Poncirus trifoliata,Poncirus,Rutaceae,,deciduous,broadleaved
+Poncirus trifoliata,Poncirus,Rutaceae,Q15390761,evergreen,broadleaved
 Pongamia pinnata,Pongamia,Fabaceae,,evergreen,broadleaved
 Populus alba,Populus,Salicaceae,Q146269,deciduous,broadleaved
 Populus angustifolia,Populus,Salicaceae,,deciduous,broadleaved
@@ -1411,6 +1466,7 @@ Populus berolinensis,Populus,Salicaceae,Q4460779,deciduous,broadleaved
 Populus bolleana,Populus,Salicaceae,Q146269,deciduous,broadleaved
 Populus canadensis,Populus,Salicaceae,Q149319,deciduous,broadleaved
 Populus canescens,Populus,Salicaceae,Q149553,deciduous,broadleaved
+Populus ciliata,Populus,Salicaceae,Q2331107,deciduous,broadleaved
 Populus deltoides,Populus,Salicaceae,Q149319,deciduous,broadleaved
 Populus euramericana,Populus,Salicaceae,Q149622,deciduous,broadleaved
 Populus fremontii,Populus,Salicaceae,,deciduous,broadleaved
@@ -1418,7 +1474,8 @@ Populus grandidentata,Populus,Salicaceae,,deciduous,broadleaved
 Populus hybrida,Populus,Salicaceae,Q146269,deciduous,broadleaved
 Populus italica,Populus,Salicaceae,Q147064,deciduous,broadleaved
 Populus jackii,Populus,Salicaceae,,deciduous,broadleaved
-Populus lasiocarpa,Populus,Salicaceae,,deciduous,broadleaved
+Populus lasiocarpa,Populus,Salicaceae,Q1306148,deciduous,broadleaved
+Populus laurifolia,Populus,Salicaceae,Q1869852,deciduous,broadleaved
 Populus maximowiczii,Populus,Salicaceae,,deciduous,broadleaved
 Populus nigra,Populus,Salicaceae,Q147064,deciduous,broadleaved
 Populus pyramidalis,Populus,Salicaceae,Q147064,deciduous,broadleaved
@@ -1426,11 +1483,12 @@ Populus serotina,Populus,Salicaceae,Q149622,deciduous,broadleaved
 Populus sibirica,Populus,Salicaceae,Q469576,deciduous,broadleaved
 Populus simonii,Populus,Salicaceae,Q182756,deciduous,broadleaved
 Populus suaveolens,Populus,Salicaceae,,deciduous,broadleaved
+Populus szechuanica,Populus,Salicaceae,Q1073825,deciduous,broadleaved
 Populus tomentosa,Populus,Salicaceae,,deciduous,broadleaved
 Populus tremula,Populus,Salicaceae,Q146110,deciduous,broadleaved
 Populus tremuloides,Populus,Salicaceae,Q469576,deciduous,broadleaved
-Populus trichocarpa,Populus,Salicaceae,,deciduous,broadleaved
-Populus tristis,Populus,Salicaceae,,deciduous,broadleaved
+Populus trichocarpa,Populus,Salicaceae,Q10351624,deciduous,broadleaved
+Populus tristis,Populus,Salicaceae,Q10351624,deciduous,broadleaved
 Populus yunnanensis,Populus,Salicaceae,,deciduous,broadleaved
 Populus × berolinensis,Populus,Salicaceae,Q4460779,deciduous,broadleaved
 Populus × canadensis,Populus,Salicaceae,Q149622,deciduous,broadleaved
@@ -1451,12 +1509,13 @@ Prunus americana,Prunus,Rosaceae,,deciduous,broadleaved
 Prunus amygdalus,Prunus,Rosaceae,Q15545507,deciduous,broadleaved
 Prunus armeniaca,Prunus,Rosaceae,Q37453,deciduous,broadleaved
 Prunus avium,Prunus,Rosaceae,Q165137,deciduous,broadleaved
-Prunus blireana,Prunus,Rosaceae,,deciduous,broadleaved
+Prunus blireana,Prunus,Rosaceae,Q145394,deciduous,broadleaved
 Prunus brigantina,Prunus,Rosaceae,Q3408630,deciduous,broadleaved
 Prunus campanulata,Prunus,Rosaceae,,deciduous,broadleaved
 Prunus cerasifera,Prunus,Rosaceae,Q146951,deciduous,broadleaved
 Prunus cerasus,Prunus,Rosaceae,Q131517,deciduous,broadleaved
 Prunus cyclamina,Prunus,Rosaceae,,deciduous,broadleaved
+Prunus davidiana,Prunus,Rosaceae,Q3408638,deciduous,broadleaved
 Prunus domestica,Prunus,Rosaceae,Q44120,deciduous,broadleaved
 Prunus dulcis,Prunus,Rosaceae,Q165137,deciduous,broadleaved
 Prunus effusa,Prunus,Rosaceae,,deciduous,broadleaved
@@ -1466,7 +1525,7 @@ Prunus gondouinii,Prunus,Rosaceae,,deciduous,broadleaved
 Prunus ilicifolia,Prunus,Rosaceae,,evergreen,broadleaved
 Prunus incana,Prunus,Rosaceae,Q17235052,deciduous,broadleaved
 Prunus incisa,Prunus,Rosaceae,Q3269605,deciduous,broadleaved
-Prunus insititia,Prunus,Rosaceae,,deciduous,broadleaved
+Prunus insititia,Prunus,Rosaceae,Q10878191,deciduous,broadleaved
 Prunus itosakura,Prunus,Rosaceae,,deciduous,broadleaved
 Prunus jamasakura,Prunus,Rosaceae,,deciduous,broadleaved
 Prunus japonica,Prunus,Rosaceae,Q1771825,deciduous,broadleaved
@@ -1476,7 +1535,7 @@ Prunus lusitanica,Prunus,Rosaceae,Q1969110,evergreen,broadleaved
 Prunus maackii,Prunus,Rosaceae,Q149392,deciduous,broadleaved
 Prunus mahaleb,Prunus,Rosaceae,Q161920,deciduous,broadleaved
 Prunus mexicana,Prunus,Rosaceae,,deciduous,broadleaved
-Prunus mume,Prunus,Rosaceae,,deciduous,broadleaved
+Prunus mume,Prunus,Rosaceae,Q157763,deciduous,broadleaved
 Prunus nipponica,Prunus,Rosaceae,,deciduous,broadleaved
 Prunus padus,Prunus,Rosaceae,Q165424,deciduous,broadleaved
 Prunus pendula,Prunus,Rosaceae,Q131517,deciduous,broadleaved
@@ -1487,7 +1546,7 @@ Prunus sargentii,Prunus,Rosaceae,Q163039,deciduous,broadleaved
 Prunus serotina,Prunus,Rosaceae,Q158987,deciduous,broadleaved
 Prunus serrula,Prunus,Rosaceae,Q164371,deciduous,broadleaved
 Prunus serrulata,Prunus,Rosaceae,Q165321,deciduous,broadleaved
-Prunus speciosa,Prunus,Rosaceae,,deciduous,broadleaved
+Prunus speciosa,Prunus,Rosaceae,Q2705488,deciduous,broadleaved
 Prunus spinosa,Prunus,Rosaceae,Q129018,deciduous,broadleaved
 Prunus subhirtella,Prunus,Rosaceae,Q163070,deciduous,broadleaved
 Prunus syriaca,Prunus,Rosaceae,,deciduous,broadleaved
@@ -1496,7 +1555,7 @@ Prunus triloba,Prunus,Rosaceae,,deciduous,broadleaved
 Prunus umbellata,Prunus,Rosaceae,Q17235187,deciduous,broadleaved
 Prunus virginiana,Prunus,Rosaceae,Q162829,deciduous,broadleaved
 Prunus yedoensis,Prunus,Rosaceae,Q163078,deciduous,broadleaved
-Prunus × blireana,Prunus,Rosaceae,,deciduous,broadleaved
+Prunus × blireana,Prunus,Rosaceae,Q145394,deciduous,broadleaved
 Prunus × eminens,Prunus,Rosaceae,,deciduous,broadleaved
 Prunus × fruticans,Prunus,Rosaceae,Q3408658,deciduous,broadleaved
 Prunus × gondouinii,Prunus,Rosaceae,,deciduous,broadleaved
@@ -1511,7 +1570,7 @@ Pseudocydonia sinensis,Pseudocydonia,Rosaceae,,deciduous,broadleaved
 Pseudolarix amabilis,Pseudolarix,Pinaceae,Q1458175,deciduous,needleleaved
 Pseudotsuga menziesii,Pseudotsuga,Pinaceae,Q156687,evergreen,needleleaved
 Psidium guajava,Psidium,Myrtaceae,,evergreen,broadleaved
-Ptelea trifoliata,Ptelea,Rutaceae,,deciduous,broadleaved
+Ptelea trifoliata,Ptelea,Rutaceae,Q1326200,deciduous,broadleaved
 Pterocarpus indicus,Pterocarpus,Fabaceae,,deciduous,broadleaved
 Pterocarpus rohrii,Pterocarpus,Fabaceae,,evergreen,broadleaved
 Pterocarpus violaceus,Pterocarpus,Fabaceae,,evergreen,broadleaved
@@ -1523,8 +1582,8 @@ Pterocarya rhoifolia,Pterocarya,Juglandaceae,Q3008950,deciduous,broadleaved
 Pterocarya stenoptera,Pterocarya,Juglandaceae,Q2699896,deciduous,broadleaved
 Pterocarya tonkinensis,Pterocarya,Juglandaceae,Q15248126,deciduous,broadleaved
 Pterocarya × rehderiana,Pterocarya,Juglandaceae,Q3410269,deciduous,broadleaved
-Pteroceltis tatarinowii,Pteroceltis,Cannabaceae,,deciduous,broadleaved
-Punica granatum,Punica,Lythraceae,,deciduous,broadleaved
+Pteroceltis tatarinowii,Pteroceltis,Cannabaceae,Q4383088,deciduous,broadleaved
+Punica granatum,Punica,Lythraceae,Q13188,deciduous,broadleaved
 Pyracantha coccinea,Pyracantha,Rosaceae,,evergreen,broadleaved
 Pyrus amygdaliformis,Pyrus,Rosaceae,,deciduous,broadleaved
 Pyrus betulifolia,Pyrus,Rosaceae,Q9281564,deciduous,broadleaved
@@ -1567,7 +1626,7 @@ Quercus buckleyi,Quercus,Fagaceae,Q3017139,deciduous,broadleaved
 Quercus calliprinos,Quercus,Fagaceae,Q158178,evergreen,broadleaved
 Quercus canariensis,Quercus,Fagaceae,,deciduous,broadleaved
 Quercus carmenensis,Quercus,Fagaceae,Q6323361,deciduous,broadleaved
-Quercus castaneifolia,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus castaneifolia,Quercus,Fagaceae,Q1010050,deciduous,broadleaved
 Quercus cedrosensis,Quercus,Fagaceae,Q2460452,evergreen,broadleaved
 Quercus cerrioides,Quercus,Fagaceae,,deciduous,broadleaved
 Quercus cerris,Quercus,Fagaceae,Q157277,deciduous,broadleaved
@@ -1577,15 +1636,16 @@ Quercus chrysolepis,Quercus,Fagaceae,Q138446,evergreen,broadleaved
 Quercus coccifera,Quercus,Fagaceae,Q158178,evergreen,broadleaved
 Quercus coccinea,Quercus,Fagaceae,Q854714,deciduous,broadleaved
 Quercus congesta,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus crassifolia,Quercus,Fagaceae,Q15336999,deciduous,broadleaved
 Quercus crenata,Quercus,Fagaceae,Q15337558,evergreen,broadleaved
-Quercus crispula,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus crispula,Quercus,Fagaceae,Q1367359,deciduous,broadleaved
 Quercus dalechampii,Quercus,Fagaceae,,deciduous,broadleaved
 Quercus dentata,Quercus,Fagaceae,,deciduous,broadleaved
 Quercus douglasii,Quercus,Fagaceae,Q666160,deciduous,broadleaved
 Quercus ellipsoidalis,Quercus,Fagaceae,Q241698,deciduous,broadleaved
 Quercus emoryi,Quercus,Fagaceae,Q2715241,evergreen,broadleaved
 Quercus engelmannii,Quercus,Fagaceae,Q3009480,evergreen,broadleaved
-Quercus faginea,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus faginea,Quercus,Fagaceae,Q2432250,deciduous,broadleaved
 Quercus falcata,Quercus,Fagaceae,Q1066116,deciduous,broadleaved
 Quercus fastigiata,Quercus,Fagaceae,Q165145,deciduous,broadleaved
 Quercus frainetto,Quercus,Fagaceae,Q857075,deciduous,broadleaved
@@ -1595,7 +1655,7 @@ Quercus garryana,Quercus,Fagaceae,Q2029492,deciduous,broadleaved
 Quercus geminata,Quercus,Fagaceae,Q4112997,evergreen,broadleaved
 Quercus georgiana,Quercus,Fagaceae,Q3815753,deciduous,broadleaved
 Quercus gilva,Quercus,Fagaceae,,evergreen,broadleaved
-Quercus glauca,Quercus,Fagaceae,,evergreen,broadleaved
+Quercus glauca,Quercus,Fagaceae,Q714124,evergreen,broadleaved
 Quercus graciliformis,Quercus,Fagaceae,Q3006265,deciduous,broadleaved
 Quercus gravesii,Quercus,Fagaceae,Q3009711,deciduous,broadleaved
 Quercus grisea,Quercus,Fagaceae,Q4112218,evergreen,broadleaved
@@ -1609,26 +1669,27 @@ Quercus ilex,Quercus,Fagaceae,Q218155,evergreen,broadleaved
 Quercus ilicifolia,Quercus,Fagaceae,Q1017264,deciduous,broadleaved
 Quercus imbricaria,Quercus,Fagaceae,Q528713,deciduous,broadleaved
 Quercus incana,Quercus,Fagaceae,Q4111870,deciduous,broadleaved
-Quercus ithaburensis,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus ithaburensis,Quercus,Fagaceae,Q2739106,deciduous,broadleaved
 Quercus kelloggii,Quercus,Fagaceae,Q693392,deciduous,broadleaved
 Quercus laceyi,Quercus,Fagaceae,Q3024386,deciduous,broadleaved
 Quercus laevis,Quercus,Fagaceae,Q2586757,deciduous,broadleaved
+Quercus lanata,Quercus,Fagaceae,Q4112167,evergreen,broadleaved
 Quercus laurifolia,Quercus,Fagaceae,Q4112143,deciduous,broadleaved
-Quercus libani,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus libani,Quercus,Fagaceae,Q1488985,deciduous,broadleaved
 Quercus lobata,Quercus,Fagaceae,Q1377986,deciduous,broadleaved
 Quercus lusitanica,Quercus,Fagaceae,,deciduous,broadleaved
 Quercus lyrata,Quercus,Fagaceae,Q1633311,deciduous,broadleaved
-Quercus macranthera,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus macranthera,Quercus,Fagaceae,Q1105707,deciduous,broadleaved
 Quercus macrocarpa,Quercus,Fagaceae,Q1082365,deciduous,broadleaved
-Quercus macrolepis,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus macrolepis,Quercus,Fagaceae,Q2739106,deciduous,broadleaved
 Quercus margaretta,Quercus,Fagaceae,Q6325239,deciduous,broadleaved
 Quercus marilandica,Quercus,Fagaceae,Q845791,deciduous,broadleaved
 Quercus michauxii,Quercus,Fagaceae,Q1460497,deciduous,broadleaved
 Quercus mohriana,Quercus,Fagaceae,Q4112180,deciduous,broadleaved
-Quercus mongolica,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus mongolica,Quercus,Fagaceae,Q1367359,deciduous,broadleaved
 Quercus montana,Quercus,Fagaceae,Q1735296,deciduous,broadleaved
 Quercus muehlenbergii,Quercus,Fagaceae,Q2611816,deciduous,broadleaved
-Quercus myrsinifolia,Quercus,Fagaceae,,evergreen,broadleaved
+Quercus myrsinifolia,Quercus,Fagaceae,Q1075985,evergreen,broadleaved
 Quercus myrtifolia,Quercus,Fagaceae,Q6371836,evergreen,broadleaved
 Quercus nigra,Quercus,Fagaceae,Q4112855,deciduous,broadleaved
 Quercus oblongifolia,Quercus,Fagaceae,Q3414214,evergreen,broadleaved
@@ -1640,7 +1701,7 @@ Quercus palustris,Quercus,Fagaceae,Q161253,deciduous,broadleaved
 Quercus pedunculata,Quercus,Fagaceae,Q165145,deciduous,broadleaved
 Quercus petraea,Quercus,Fagaceae,Q158608,deciduous,broadleaved
 Quercus phellos,Quercus,Fagaceae,Q783224,deciduous,broadleaved
-Quercus phillyreoides,Quercus,Fagaceae,,evergreen,broadleaved
+Quercus phillyreoides,Quercus,Fagaceae,Q28811747,evergreen,broadleaved
 Quercus polymorpha,Quercus,Fagaceae,Q4112232,evergreen,broadleaved
 Quercus pontica,Quercus,Fagaceae,,deciduous,broadleaved
 Quercus prinoides,Quercus,Fagaceae,Q4112849,deciduous,broadleaved
@@ -1648,13 +1709,14 @@ Quercus prinus,Quercus,Fagaceae,Q1460497,deciduous,broadleaved
 Quercus pubescens,Quercus,Fagaceae,Q161415,deciduous,broadleaved
 Quercus pungens,Quercus,Fagaceae,Q4112482,evergreen,broadleaved
 Quercus pyrenaica,Quercus,Fagaceae,Q899686,deciduous,broadleaved
+Quercus rhysophylla,Quercus,Fagaceae,Q6372036,evergreen,broadleaved
 Quercus robur,Quercus,Fagaceae,Q165145,deciduous,broadleaved
 Quercus rotundifolia,Quercus,Fagaceae,,evergreen,broadleaved
 Quercus rubra,Quercus,Fagaceae,Q147525,deciduous,broadleaved
 Quercus rugosa,Quercus,Fagaceae,Q980721,evergreen,broadleaved
 Quercus rysophylla,Quercus,Fagaceae,,evergreen,broadleaved
 Quercus schochiana,Quercus,Fagaceae,,deciduous,broadleaved
-Quercus serrata,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus serrata,Quercus,Fagaceae,Q847209,deciduous,broadleaved
 Quercus shumardii,Quercus,Fagaceae,Q4112184,deciduous,broadleaved
 Quercus similis,Quercus,Fagaceae,Q6372166,deciduous,broadleaved
 Quercus sinuata,Quercus,Fagaceae,Q6372185,deciduous,broadleaved
@@ -1664,9 +1726,9 @@ Quercus tardifolia,Quercus,Fagaceae,Q4112208,evergreen,broadleaved
 Quercus texana,Quercus,Fagaceae,Q7271351,deciduous,broadleaved
 Quercus tomentella,Quercus,Fagaceae,Q2715180,evergreen,broadleaved
 Quercus toumeyi,Quercus,Fagaceae,Q3768906,evergreen,broadleaved
-Quercus trojana,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus trojana,Quercus,Fagaceae,Q1914703,deciduous,broadleaved
 Quercus turbinella,Quercus,Fagaceae,Q3006230,evergreen,broadleaved
-Quercus turneri,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus turneri,Quercus,Fagaceae,Q1325491,deciduous,broadleaved
 Quercus variabilis,Quercus,Fagaceae,Q192608,deciduous,broadleaved
 Quercus vaseyana,Quercus,Fagaceae,Q6372344,evergreen,broadleaved
 Quercus velutina,Quercus,Fagaceae,Q1001011,deciduous,broadleaved
@@ -1675,17 +1737,18 @@ Quercus virgiliana,Quercus,Fagaceae,Q161415,deciduous,broadleaved
 Quercus virginiana,Quercus,Fagaceae,Q1758722,evergreen,broadleaved
 Quercus wislizeni,Quercus,Fagaceae,Q3009812,evergreen,broadleaved
 Quercus × bebbiana,Quercus,Fagaceae,,deciduous,broadleaved
-Quercus × bimundorum,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus × bimundorum,Quercus,Fagaceae,Q15337489,deciduous,broadleaved
 Quercus × cerrioides,Quercus,Fagaceae,,deciduous,broadleaved
-Quercus × heterophylla,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus × heterophylla,Quercus,Fagaceae,Q11832170,deciduous,broadleaved
 Quercus × hispanica,Quercus,Fagaceae,Q15337558,evergreen,broadleaved
-Quercus × kewensis,Quercus,Fagaceae,,evergreen,broadleaved
+Quercus × kewensis,Quercus,Fagaceae,Q21370449,evergreen,broadleaved
+Quercus × libanerris,Quercus,Fagaceae,Q21370450,deciduous,broadleaved
 Quercus × rosacea,Quercus,Fagaceae,,deciduous,broadleaved
 Quercus × schochiana,Quercus,Fagaceae,,deciduous,broadleaved
 Quercus × streimii,Quercus,Fagaceae,,deciduous,broadleaved
-Quercus × turneri,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus × turneri,Quercus,Fagaceae,Q1325491,deciduous,broadleaved
 Quercus × undulata,Quercus,Fagaceae,Q15339942,deciduous,broadleaved
-Quercus × warei,Quercus,Fagaceae,,deciduous,broadleaved
+Quercus × warei,Quercus,Fagaceae,Q7271352,deciduous,broadleaved
 Quillaja saponaria,Quillaja,Quillajaceae,,evergreen,broadleaved
 Ravenala madagascariensis,Ravenala,Strelitziaceae,,evergreen,broadleaved
 Rhamnus alaternus,Rhamnus,Rhamnaceae,,evergreen,broadleaved
@@ -1700,6 +1763,7 @@ Rhododendron ponticum,Rhododendron,Ericaceae,,evergreen,broadleaved
 Rhodoleia championii,Rhodoleia,Hamamelidaceae,,evergreen,broadleaved
 Rhopalostylis sapida,Rhopalostylis,Arecaceae,,evergreen,palm
 Rhus integrifolia,Rhus,Anacardiaceae,,evergreen,broadleaved
+Rhus potaninii,Rhus,Anacardiaceae,Q15224862,deciduous,broadleaved
 Rhus typhina,Rhus,Anacardiaceae,Q148986,deciduous,broadleaved
 Ribes nigrum,Ribes,Grossulariaceae,,deciduous,broadleaved
 Ribes rubrum,Ribes,Grossulariaceae,,deciduous,broadleaved
@@ -1723,7 +1787,7 @@ Sabal domingensis,Sabal,Arecaceae,,deciduous,palm
 Sabal mauritiiformis,Sabal,Arecaceae,,evergreen,palm
 Sabal minor,Sabal,Arecaceae,,evergreen,palm
 Sabal palmetto,Sabal,Arecaceae,Q1088471,evergreen,palm
-Salix acutifolia,Salix,Salicaceae,,deciduous,broadleaved
+Salix acutifolia,Salix,Salicaceae,Q2603234,deciduous,broadleaved
 Salix alba,Salix,Salicaceae,Q156918,deciduous,broadleaved
 Salix appendiculata,Salix,Salicaceae,,deciduous,broadleaved
 Salix atrocinerea,Salix,Salicaceae,Q3320649,deciduous,broadleaved
@@ -1732,19 +1796,23 @@ Salix babylonica,Salix,Salicaceae,Q156307,deciduous,broadleaved
 Salix caprea,Salix,Salicaceae,Q159565,deciduous,broadleaved
 Salix chilensis,Salix,Salicaceae,Q50864811,deciduous,broadleaved
 Salix cinerea,Salix,Salicaceae,Q157540,deciduous,broadleaved
-Salix daphnoides,Salix,Salicaceae,,deciduous,broadleaved
+Salix daphnoides,Salix,Salicaceae,Q159476,deciduous,broadleaved
 Salix discolor,Salix,Salicaceae,,deciduous,broadleaved
 Salix eleagnos,Salix,Salicaceae,,deciduous,broadleaved
 Salix euxina,Salix,Salicaceae,Q18119933,deciduous,broadleaved
+Salix exigua,Salix,Salicaceae,Q2060469,deciduous,broadleaved
 Salix fragilis,Salix,Salicaceae,Q157518,deciduous,broadleaved
+Salix hookeriana,Salix,Salicaceae,Q2091516,deciduous,broadleaved
 Salix hultenii,Salix,Salicaceae,Q159565,deciduous,broadleaved
 Salix humboldtiana,Salix,Salicaceae,,deciduous,broadleaved
+Salix humilis,Salix,Salicaceae,Q3469829,deciduous,broadleaved
 Salix integra,Salix,Salicaceae,,deciduous,broadleaved
 Salix laevigata,Salix,Salicaceae,,deciduous,broadleaved
+Salix magnifica,Salix,Salicaceae,Q1897380,deciduous,broadleaved
 Salix matsudana,Salix,Salicaceae,Q156307,deciduous,broadleaved
 Salix nigra,Salix,Salicaceae,,deciduous,broadleaved
 Salix pentandra,Salix,Salicaceae,Q158912,deciduous,broadleaved
-Salix purpurea,Salix,Salicaceae,,deciduous,broadleaved
+Salix purpurea,Salix,Salicaceae,Q39708,deciduous,broadleaved
 Salix rubens,Salix,Salicaceae,,deciduous,broadleaved
 Salix sepulcralis,Salix,Salicaceae,Q10497720,deciduous,broadleaved
 Salix silesiaca,Salix,Salicaceae,,deciduous,broadleaved
@@ -1767,7 +1835,7 @@ Sapindus mukorossi,Sapindus,Sapindaceae,,deciduous,broadleaved
 Sapindus saponaria,Sapindus,Sapindaceae,,evergreen,broadleaved
 Sarcomphalus joazeiro,Sarcomphalus,Rhamnaceae,,evergreen,broadleaved
 Saribus rotundifolius,Saribus,Arecaceae,,deciduous,palm
-Sassafras albidum,Sassafras,Lauraceae,,deciduous,broadleaved
+Sassafras albidum,Sassafras,Lauraceae,Q584469,deciduous,broadleaved
 Saxegothaea conspicua,Saxegothaea,Podocarpaceae,,evergreen,needleleaved
 Scandosorbus intermedia,Scandosorbus,Rosaceae,Q139936592,deciduous,broadleaved
 Schefflera actinophylla,Schefflera,Araliaceae,,evergreen,broadleaved
@@ -1799,17 +1867,19 @@ Sorbus americana,Sorbus,Rosaceae,,deciduous,broadleaved
 Sorbus aria,Sorbus,Rosaceae,Q41068995,deciduous,broadleaved
 Sorbus aucuparia,Sorbus,Rosaceae,Q146198,deciduous,broadleaved
 Sorbus austriaca,Sorbus,Rosaceae,,deciduous,broadleaved
-Sorbus commixta,Sorbus,Rosaceae,,deciduous,broadleaved
-Sorbus cuspidata,Sorbus,Rosaceae,,deciduous,broadleaved
+Sorbus commixta,Sorbus,Rosaceae,Q1210209,deciduous,broadleaved
+Sorbus cuspidata,Sorbus,Rosaceae,Q89177881,deciduous,broadleaved
 Sorbus decora,Sorbus,Rosaceae,,deciduous,broadleaved
 Sorbus discolor,Sorbus,Rosaceae,,deciduous,broadleaved
 Sorbus domestica,Sorbus,Rosaceae,Q18593737,deciduous,broadleaved
+Sorbus forrestii,Sorbus,Rosaceae,Q21325577,deciduous,broadleaved
 Sorbus hupehensis,Sorbus,Rosaceae,,deciduous,broadleaved
 Sorbus hybrida,Sorbus,Rosaceae,,deciduous,broadleaved
 Sorbus incana,Sorbus,Rosaceae,,deciduous,broadleaved
 Sorbus intermedia,Sorbus,Rosaceae,Q139936592,deciduous,broadleaved
-Sorbus latifolia,Sorbus,Rosaceae,,deciduous,broadleaved
+Sorbus latifolia,Sorbus,Rosaceae,Q140811437,deciduous,broadleaved
 Sorbus mougeotii,Sorbus,Rosaceae,,deciduous,broadleaved
+Sorbus randaiensis,Sorbus,Rosaceae,Q716461,deciduous,broadleaved
 Sorbus scalaris,Sorbus,Rosaceae,Q1037204,deciduous,broadleaved
 Sorbus thuringiaca,Sorbus,Rosaceae,Q134483448,deciduous,broadleaved
 Sorbus torminalis,Sorbus,Rosaceae,Q139936561,deciduous,broadleaved
@@ -1830,7 +1900,7 @@ Stenocarpus sinuatus,Stenocarpus,Proteaceae,,deciduous,broadleaved
 Stephanandra incisa,Stephanandra,Rosaceae,,deciduous,broadleaved
 Sterculia apetala,Sterculia,Malvaceae,,deciduous,broadleaved
 Sterculia foetida,Sterculia,Malvaceae,,evergreen,broadleaved
-Sterculia platanifolia,Sterculia,Malvaceae,,deciduous,broadleaved
+Sterculia platanifolia,Sterculia,Malvaceae,Q776705,deciduous,broadleaved
 Sterculia striata,Sterculia,Malvaceae,,deciduous,broadleaved
 Stewartia pseudocamellia,Stewartia,Theaceae,Q1041653,deciduous,broadleaved
 Strelitzia nicolai,Strelitzia,Strelitziaceae,,deciduous,broadleaved
@@ -1855,7 +1925,7 @@ Syringa pekinensis,Syringa,Oleaceae,Q17713034,deciduous,broadleaved
 Syringa reticulata,Syringa,Oleaceae,Q1683340,deciduous,broadleaved
 Syringa villosa,Syringa,Oleaceae,,deciduous,broadleaved
 Syringa vulgaris,Syringa,Oleaceae,Q6565319,deciduous,broadleaved
-Syringa × prestoniae,Syringa,Oleaceae,,deciduous,broadleaved
+Syringa × prestoniae,Syringa,Oleaceae,Q17713033,deciduous,broadleaved
 Syzygium australe,Syzygium,Myrtaceae,,evergreen,broadleaved
 Syzygium cumini,Syzygium,Myrtaceae,,evergreen,broadleaved
 Syzygium floribundum,Syzygium,Myrtaceae,,evergreen,broadleaved
@@ -1889,11 +1959,11 @@ Taxus baccata,Taxus,Taxaceae,Q179729,evergreen,needleleaved
 Taxus brevifolia,Taxus,Taxaceae,Q2065540,evergreen,needleleaved
 Taxus canadensis,Taxus,Taxaceae,Q1723511,evergreen,needleleaved
 Taxus cuspidata,Taxus,Taxaceae,Q1144815,evergreen,needleleaved
-Taxus × media,Taxus,Taxaceae,,evergreen,needleleaved
+Taxus × media,Taxus,Taxaceae,Q6292155,evergreen,needleleaved
 Tecoma stans,Tecoma,Bignoniaceae,,evergreen,broadleaved
 Tectona grandis,Tectona,Lamiaceae,,evergreen,broadleaved
 Terminalia arjuna,Terminalia,Combretaceae,,evergreen,broadleaved
-Terminalia boivinii,Terminalia,Combretaceae,Q15573081,contribute,broadleaved
+Terminalia boivinii,Terminalia,Combretaceae,,deciduous,broadleaved
 Terminalia buceras,Terminalia,Combretaceae,,deciduous,broadleaved
 Terminalia catappa,Terminalia,Combretaceae,,deciduous,broadleaved
 Terminalia chebula,Terminalia,Combretaceae,,deciduous,broadleaved
@@ -1913,10 +1983,11 @@ Thuja occidentalis,Thuja,Cupressaceae,Q147468,evergreen,needleleaved
 Thuja orientalis,Thuja,Cupressaceae,Q33482,evergreen,needleleaved
 Thuja plicata,Thuja,Cupressaceae,Q147417,evergreen,needleleaved
 Thuja standishii,Thuja,Cupressaceae,,evergreen,needleleaved
-Thujopsis dolabrata,Thujopsis,Cupressaceae,,evergreen,needleleaved
+Thujopsis dolabrata,Thujopsis,Cupressaceae,Q1330391,evergreen,needleleaved
 Tibouchina urvilleana,Tibouchina,Melastomataceae,,evergreen,broadleaved
 Tilia americana,Tilia,Malvaceae,Q163981,deciduous,broadleaved
 Tilia argentea,Tilia,Malvaceae,Q161382,deciduous,broadleaved
+Tilia chinensis,Tilia,Malvaceae,Q4392776,deciduous,broadleaved
 Tilia cordata,Tilia,Malvaceae,Q158746,deciduous,broadleaved
 Tilia dasystyla,Tilia,Malvaceae,Q1353171,deciduous,broadleaved
 Tilia euchlora,Tilia,Malvaceae,Q159657,deciduous,broadleaved
@@ -1926,9 +1997,9 @@ Tilia henryana,Tilia,Malvaceae,Q142912,deciduous,broadleaved
 Tilia intermedia,Tilia,Malvaceae,Q156831,deciduous,broadleaved
 Tilia japonica,Tilia,Malvaceae,,deciduous,broadleaved
 Tilia kiusiana,Tilia,Malvaceae,,deciduous,broadleaved
-Tilia mandshurica,Tilia,Malvaceae,,deciduous,broadleaved
+Tilia mandshurica,Tilia,Malvaceae,Q857321,deciduous,broadleaved
 Tilia maximowicziana,Tilia,Malvaceae,,deciduous,broadleaved
-Tilia miqueliana,Tilia,Malvaceae,,deciduous,broadleaved
+Tilia miqueliana,Tilia,Malvaceae,Q856646,deciduous,broadleaved
 Tilia mongolica,Tilia,Malvaceae,Q1944479,deciduous,broadleaved
 Tilia oliveri,Tilia,Malvaceae,,deciduous,broadleaved
 Tilia petiolaris,Tilia,Malvaceae,Q161382,deciduous,broadleaved
@@ -1936,6 +2007,7 @@ Tilia platyphyllos,Tilia,Malvaceae,Q156831,deciduous,broadleaved
 Tilia tomentosa,Tilia,Malvaceae,Q161382,deciduous,broadleaved
 Tilia × euchlora,Tilia,Malvaceae,Q159657,deciduous,broadleaved
 Tilia × europaea,Tilia,Malvaceae,Q163760,deciduous,broadleaved
+Tilia × flaccida,Tilia,Malvaceae,Q136820544,deciduous,broadleaved
 Tilia × flavescens,Tilia,Malvaceae,,deciduous,broadleaved
 Tilia × intermedia,Tilia,Malvaceae,Q163760,deciduous,broadleaved
 Tilia × moltkei,Tilia,Malvaceae,,deciduous,broadleaved
@@ -1943,11 +2015,12 @@ Tilia × viridis,Tilia,Malvaceae,,deciduous,broadleaved
 Tilia × vulgaris,Tilia,Malvaceae,Q163760,deciduous,broadleaved
 Tipuana tipu,Tipuana,Fabaceae,Q2716902,deciduous,broadleaved
 Toona calantas,Toona,Meliaceae,,evergreen,broadleaved
-Toona sinensis,Toona,Meliaceae,,deciduous,broadleaved
+Toona sinensis,Toona,Meliaceae,Q855853,deciduous,broadleaved
 Torminalis glaberrima,Torminalis,Rosaceae,Q41297526,deciduous,broadleaved
 Torreya californica,Torreya,Taxaceae,,evergreen,needleleaved
+Torreya grandis,Torreya,Taxaceae,Q1548337,evergreen,needleleaved
 Torreya nucifera,Torreya,Taxaceae,,evergreen,needleleaved
-Toxicodendron vernicifluum,Toxicodendron,Anacardiaceae,,deciduous,broadleaved
+Toxicodendron vernicifluum,Toxicodendron,Anacardiaceae,Q28933284,deciduous,broadleaved
 Trachycarpus fortunei,Trachycarpus,Arecaceae,Q158383,evergreen,palm
 Trachycarpus martianus,Trachycarpus,Arecaceae,Q145672,evergreen,palm
 Trema micranthum,Trema,Cannabaceae,,deciduous,broadleaved
@@ -1956,12 +2029,13 @@ Trichilia emetica,Trichilia,Meliaceae,,deciduous,broadleaved
 Triplaris americana,Triplaris,Polygonaceae,,evergreen,broadleaved
 Tristaniopsis laurina,Tristaniopsis,Myrtaceae,,evergreen,broadleaved
 Tsuga canadensis,Tsuga,Pinaceae,Q1137143,evergreen,needleleaved
-Tsuga caroliniana,Tsuga,Pinaceae,,evergreen,needleleaved
+Tsuga caroliniana,Tsuga,Pinaceae,Q1044374,evergreen,needleleaved
 Tsuga heterophylla,Tsuga,Pinaceae,Q1144409,evergreen,needleleaved
-Tsuga mertensiana,Tsuga,Pinaceae,,evergreen,needleleaved
+Tsuga mertensiana,Tsuga,Pinaceae,Q593894,evergreen,needleleaved
 Ulmus americana,Ulmus,Ulmaceae,Q469382,deciduous,broadleaved
 Ulmus campestris,Ulmus,Ulmaceae,Q147498,deciduous,broadleaved
 Ulmus carpinifolia,Ulmus,Ulmaceae,Q3547946,deciduous,broadleaved
+Ulmus chenmoui,Ulmus,Ulmaceae,Q2109862,deciduous,broadleaved
 Ulmus crassifolia,Ulmus,Ulmaceae,Q7879431,deciduous,broadleaved
 Ulmus davidiana,Ulmus,Ulmaceae,Q2109921,deciduous,broadleaved
 Ulmus glabra,Ulmus,Ulmaceae,Q147498,deciduous,broadleaved
@@ -2011,7 +2085,9 @@ Yucca filifera,Yucca,Asparagaceae,,evergreen,broadleaved
 Yucca gigantea,Yucca,Asparagaceae,,evergreen,broadleaved
 Yucca gloriosa,Yucca,Asparagaceae,,evergreen,broadleaved
 Yucca guatemalensis,Yucca,Asparagaceae,,evergreen,broadleaved
-Zanthoxylum piperitum,Zanthoxylum,Rutaceae,,deciduous,broadleaved
+Zanthoxylum americanum,Zanthoxylum,Rutaceae,Q3079244,deciduous,broadleaved
+Zanthoxylum caribaeum,Zanthoxylum,Rutaceae,Q3574776,deciduous,broadleaved
+Zanthoxylum piperitum,Zanthoxylum,Rutaceae,Q167881,deciduous,broadleaved
 Zanthoxylum simulans,Zanthoxylum,Rutaceae,,deciduous,broadleaved
 Zelkova carpinifolia,Zelkova,Ulmaceae,Q1737093,deciduous,broadleaved
 Zelkova serrata,Zelkova,Ulmaceae,Q920344,deciduous,broadleaved
@@ -2024,3 +2100,4 @@ Zygia longifolia,Zygia,Fabaceae,,evergreen,broadleaved
 × Chitalpa tashkentensis,Chitalpa,Bignoniaceae,,deciduous,broadleaved
 × Cupressocyparis leylandii,Cupressocyparis,Cupressaceae,Q42688380,evergreen,needleleaved
 × Hesperotropsis leylandii,× Hesperotropsis,Cupressaceae,Q42688380,evergreen,needleleaved
+× Pyraria irregularis,× Pyraria,Rosaceae,Q41550462,deciduous,broadleaved

@@ -4,14 +4,14 @@ To generate tree textures, the plugin uses the [SeedThree](https://github.com/Sk
 
 |  | OSM/UrbanEye | SeedThree
 |---|---:|---:|
-**Known species** | 2,025 | 33|
+**Known species** | 2,102 | 33|
 **Trees covered** | 100% | **42.6%**|
 
 Trees getting species-specific model from a SeedThree preset: <br />
 █████████████████░░░░░░░░░░░░░░░░░░░░░░░
 **42.6%**
 
-The share is counted over the **2,067,210** trees whose `species` value is [a species the plugin knows](tree_species.md). The other 69,236 trees carry a value that is not in that list — 6,927 more species names, mostly typos, one-worders and cultivars — and cannot get a species-specific model at all.
+The share is counted over the **2,067,850** trees whose `species` value is [a species the plugin knows](tree_species.md). The other 68,596 trees carry a value that is not in that list — 6,861 more species names, mostly typos, one-worders and cultivars — and cannot get a species-specific model at all.
 
 ## Top 150 OSM species
 These 150 are the most popular species among the ones the plugin knows. They cover 90% of the trees carrying a valid `species` tag. <br /> **23** of these species have a preset, so within them **47%** of the trees get a species-specific model.
@@ -199,14 +199,14 @@ Both the rank and the occurrences are counted over the known species, the very s
 | 146 | Ficus carica | 1939 | `fig` | desert / leaves | yes | <img src="../src/main/resources/textures/trees/Ficus_carica_01.png" width="128" alt="Ficus_carica_01.png"> |
 | 186 | Populus tremuloides | 1178 | `quakingAspen` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Populus_tremuloides_01.png" width="128" alt="Populus_tremuloides_01.png"> |
 | 241 | Cornus florida | 734 | `floweringDogwood` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Cornus_florida_01.png" width="128" alt="Cornus_florida_01.png"> |
-| 278 | Pinus taeda | 488 | `loblolly` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Pinus_taeda_01.png" width="128" alt="Pinus_taeda_01.png"> |
-| 319 | Punica granatum | 343 | `pomegranate` | desert / leaves | yes | <img src="../src/main/resources/textures/trees/Punica_granatum_01.png" width="128" alt="Punica_granatum_01.png"> |
-| 339 | Juniperus communis | 298 | `commonJuniper` | temperate / sprayClusters | yes | <img src="../src/main/resources/textures/trees/Juniperus_communis_01.png" width="128" alt="Juniperus_communis_01.png"> |
-| 388 | Fagus grandifolia | 197 | `americanBeech` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Fagus_grandifolia_01.png" width="128" alt="Fagus_grandifolia_01.png"> |
-| 389 | Pinus ponderosa | 197 | `pine` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Pinus_ponderosa_01.png" width="128" alt="Pinus_ponderosa_01.png"> |
-| 845 | Carnegiea gigantea | 24 | `saguaro` | desert / rosette | yes | <img src="../src/main/resources/textures/trees/Carnegiea_gigantea_01.png" width="128" alt="Carnegiea_gigantea_01.png"> |
-| 990 | Yucca brevifolia | 14 | `joshuaTree` | desert / rosette | yes | <img src="../src/main/resources/textures/trees/Yucca_brevifolia_01.png" width="128" alt="Yucca_brevifolia_01.png"> |
-| 1285 | Tamarix aphylla | 6 | `tamarisk` | desert / leaves | yes | <img src="../src/main/resources/textures/trees/Tamarix_aphylla_01.png" width="128" alt="Tamarix_aphylla_01.png"> |
+| 279 | Pinus taeda | 488 | `loblolly` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Pinus_taeda_01.png" width="128" alt="Pinus_taeda_01.png"> |
+| 320 | Punica granatum | 343 | `pomegranate` | desert / leaves | yes | <img src="../src/main/resources/textures/trees/Punica_granatum_01.png" width="128" alt="Punica_granatum_01.png"> |
+| 340 | Juniperus communis | 298 | `commonJuniper` | temperate / sprayClusters | yes | <img src="../src/main/resources/textures/trees/Juniperus_communis_01.png" width="128" alt="Juniperus_communis_01.png"> |
+| 389 | Fagus grandifolia | 197 | `americanBeech` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Fagus_grandifolia_01.png" width="128" alt="Fagus_grandifolia_01.png"> |
+| 390 | Pinus ponderosa | 197 | `pine` | temperate / leaves | yes | <img src="../src/main/resources/textures/trees/Pinus_ponderosa_01.png" width="128" alt="Pinus_ponderosa_01.png"> |
+| 847 | Carnegiea gigantea | 24 | `saguaro` | desert / rosette | yes | <img src="../src/main/resources/textures/trees/Carnegiea_gigantea_01.png" width="128" alt="Carnegiea_gigantea_01.png"> |
+| 992 | Yucca brevifolia | 14 | `joshuaTree` | desert / rosette | yes | <img src="../src/main/resources/textures/trees/Yucca_brevifolia_01.png" width="128" alt="Yucca_brevifolia_01.png"> |
+| 1287 | Tamarix aphylla | 6 | `tamarisk` | desert / leaves | yes | <img src="../src/main/resources/textures/trees/Tamarix_aphylla_01.png" width="128" alt="Tamarix_aphylla_01.png"> |
 | - | Vaccinium myrtillus | 0 | `bilberry` | temperate / sprayClusters | no (not in tree_species.csv) | <img src="../src/main/resources/textures/trees/Vaccinium_myrtillus_01.png" width="128" alt="Vaccinium_myrtillus_01.png"> |
 | - | Rubus idaeus | 0 | `raspberry` | temperate / sprayClusters | no (not in tree_species.csv) | <img src="../src/main/resources/textures/trees/Rubus_idaeus_01.png" width="128" alt="Rubus_idaeus_01.png"> |
 | - | Larrea tridentata | 0 | `creosote` | desert / sprayClusters | no (not in tree_species.csv) | <img src="../src/main/resources/textures/trees/Larrea_tridentata_01.png" width="128" alt="Larrea_tridentata_01.png"> |
