@@ -15,17 +15,17 @@
             "flag:wikidata",
             "flag:colour"
         ],
-        "number of rules": 1027
+        "number of rules": 1029
     },
     "rules": {
         "flag:name": {
             "United States": {
-                "count": 16740,
+                "count": 16841,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537",
                         "prob": 1.0,
-                        "count": 16729
+                        "count": 16830
                     }
                 }
             },
@@ -40,22 +40,22 @@
                 }
             },
             "Panama": {
-                "count": 44,
+                "count": 45,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q168941",
                         "prob": 1.0,
-                        "count": 44
+                        "count": 45
                     }
                 }
             },
             "Australia": {
-                "count": 344,
+                "count": 347,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81676",
                         "prob": 1.0,
-                        "count": 343
+                        "count": 346
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -90,12 +90,12 @@
                 }
             },
             "Germany": {
-                "count": 298,
+                "count": 299,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q48160",
                         "prob": 1.0,
-                        "count": 297
+                        "count": 298
                     }
                 }
             },
@@ -110,12 +110,12 @@
                 }
             },
             "Spain": {
-                "count": 376,
+                "count": 379,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q121688",
                         "prob": 0.99,
-                        "count": 374
+                        "count": 377
                     }
                 }
             },
@@ -150,42 +150,42 @@
                 }
             },
             "Philippines": {
-                "count": 1219,
+                "count": 1220,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q134627",
                         "prob": 1.0,
-                        "count": 1219
+                        "count": 1220
                     }
                 }
             },
             "Canada": {
-                "count": 1083,
+                "count": 1093,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q80110",
                         "prob": 1.0,
-                        "count": 1070
+                        "count": 1080
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 1055
+                        "count": 1065
                     }
                 }
             },
             "California": {
-                "count": 213,
+                "count": 214,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q330517",
                         "prob": 1.0,
-                        "count": 211
+                        "count": 212
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 197
+                        "count": 198
                     }
                 }
             },
@@ -200,12 +200,12 @@
                 }
             },
             "Italy": {
-                "count": 591,
+                "count": 594,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42876",
                         "prob": 1.0,
-                        "count": 590
+                        "count": 593
                     }
                 }
             },
@@ -230,12 +230,12 @@
                 }
             },
             "usa": {
-                "count": 151,
+                "count": 152,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537",
                         "prob": 1.0,
-                        "count": 151
+                        "count": 152
                     },
                     "flag:colour": {
                         "value": "black",
@@ -245,12 +245,12 @@
                 }
             },
             "France": {
-                "count": 2388,
+                "count": 2396,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q43192",
                         "prob": 1.0,
-                        "count": 2376
+                        "count": 2384
                     }
                 }
             },
@@ -265,22 +265,22 @@
                 }
             },
             "Chile": {
-                "count": 445,
+                "count": 446,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q160872",
                         "prob": 1.0,
-                        "count": 444
+                        "count": 445
                     }
                 }
             },
             "Estonia": {
-                "count": 112,
+                "count": 113,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81471",
                         "prob": 1.0,
-                        "count": 111
+                        "count": 112
                     }
                 }
             },
@@ -295,12 +295,12 @@
                 }
             },
             "Europe": {
-                "count": 1562,
+                "count": 1567,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q122482",
                         "prob": 1.0,
-                        "count": 1549
+                        "count": 1554
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -310,12 +310,12 @@
                 }
             },
             "Turkey": {
-                "count": 266,
+                "count": 279,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81952",
                         "prob": 1.0,
-                        "count": 265
+                        "count": 278
                     }
                 }
             },
@@ -350,22 +350,22 @@
                 }
             },
             "China": {
-                "count": 1114,
+                "count": 1150,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q131147",
                         "prob": 1.0,
-                        "count": 1114
+                        "count": 1150
                     }
                 }
             },
             "Finland": {
-                "count": 300,
+                "count": 301,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q47891",
                         "prob": 1.0,
-                        "count": 299
+                        "count": 300
                     }
                 }
             },
@@ -380,42 +380,42 @@
                 }
             },
             "Illinois": {
-                "count": 363,
+                "count": 365,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q752837",
                         "prob": 1.0,
-                        "count": 363
+                        "count": 365
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 362
+                        "count": 364
                     }
                 }
             },
             "Chicago": {
-                "count": 344,
+                "count": 345,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1402799",
                         "prob": 1.0,
-                        "count": 344
+                        "count": 345
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 344
+                        "count": 345
                     }
                 }
             },
             "Georgia": {
-                "count": 101,
+                "count": 102,
                 "targets": {
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 28
+                        "count": 29
                     }
                 }
             },
@@ -490,12 +490,12 @@
                 }
             },
             "New Zealand": {
-                "count": 159,
+                "count": 160,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q160260",
                         "prob": 1.0,
-                        "count": 159
+                        "count": 160
                     }
                 }
             },
@@ -535,12 +535,12 @@
                 }
             },
             "Argentina": {
-                "count": 632,
+                "count": 634,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q130774",
                         "prob": 1.0,
-                        "count": 630
+                        "count": 632
                     }
                 }
             },
@@ -555,12 +555,12 @@
                 }
             },
             "Belarus": {
-                "count": 72,
+                "count": 73,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q132633",
                         "prob": 1.0,
-                        "count": 69
+                        "count": 70
                     }
                 }
             },
@@ -665,12 +665,12 @@
                 }
             },
             "Thailand": {
-                "count": 181,
+                "count": 183,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q134885",
                         "prob": 1.0,
-                        "count": 181
+                        "count": 183
                     }
                 }
             },
@@ -705,12 +705,12 @@
                 }
             },
             "Slovenia": {
-                "count": 123,
+                "count": 130,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q130807",
                         "prob": 1.0,
-                        "count": 122
+                        "count": 129
                     }
                 }
             },
@@ -755,12 +755,12 @@
                 }
             },
             "Russia": {
-                "count": 140,
+                "count": 141,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q16611",
                         "prob": 1.0,
-                        "count": 138
+                        "count": 139
                     }
                 }
             },
@@ -785,12 +785,12 @@
                 }
             },
             "Poland": {
-                "count": 624,
+                "count": 632,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42436",
                         "prob": 1.0,
-                        "count": 621
+                        "count": 629
                     }
                 }
             },
@@ -945,12 +945,12 @@
                 }
             },
             "Laos": {
-                "count": 10,
+                "count": 11,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q46008",
                         "prob": 1.0,
-                        "count": 10
+                        "count": 11
                     }
                 }
             },
@@ -975,12 +975,12 @@
                 }
             },
             "Japan": {
-                "count": 129,
+                "count": 130,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q43175",
                         "prob": 0.99,
-                        "count": 129
+                        "count": 130
                     }
                 }
             },
@@ -1025,22 +1025,22 @@
                 }
             },
             "Indonesia": {
-                "count": 232,
+                "count": 235,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q101472",
                         "prob": 1.0,
-                        "count": 232
+                        "count": 235
                     }
                 }
             },
             "India": {
-                "count": 111,
+                "count": 112,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q41673",
                         "prob": 1.0,
-                        "count": 111
+                        "count": 112
                     }
                 }
             },
@@ -1055,12 +1055,12 @@
                 }
             },
             "Hungary": {
-                "count": 118,
+                "count": 119,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81970",
                         "prob": 1.0,
-                        "count": 117
+                        "count": 118
                     }
                 }
             },
@@ -1155,12 +1155,12 @@
                 }
             },
             "Denmark": {
-                "count": 622,
+                "count": 625,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q60149",
                         "prob": 1.0,
-                        "count": 621
+                        "count": 624
                     }
                 }
             },
@@ -1235,12 +1235,12 @@
                 }
             },
             "Colombia": {
-                "count": 51,
+                "count": 52,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q160425",
                         "prob": 1.0,
-                        "count": 51
+                        "count": 52
                     }
                 }
             },
@@ -1295,12 +1295,12 @@
                 }
             },
             "Bosnia and Herzegovina": {
-                "count": 28,
+                "count": 30,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q162033",
                         "prob": 1.0,
-                        "count": 27
+                        "count": 29
                     }
                 }
             },
@@ -1325,12 +1325,12 @@
                 }
             },
             "Belgium": {
-                "count": 173,
+                "count": 174,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q12990",
                         "prob": 0.99,
-                        "count": 172
+                        "count": 173
                     }
                 }
             },
@@ -1375,12 +1375,12 @@
                 }
             },
             "Armenia": {
-                "count": 53,
+                "count": 55,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q33213",
                         "prob": 1.0,
-                        "count": 53
+                        "count": 55
                     }
                 }
             },
@@ -1415,17 +1415,17 @@
                 }
             },
             "United States;POW/MIA": {
-                "count": 441,
+                "count": 445,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q1463762",
                         "prob": 1.0,
-                        "count": 441
+                        "count": 445
                     },
                     "flag:colour": {
                         "value": "black",
                         "prob": 0.99,
-                        "count": 355
+                        "count": 359
                     }
                 }
             },
@@ -1440,32 +1440,32 @@
                 }
             },
             "POW/MIA": {
-                "count": 216,
+                "count": 219,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1463762",
                         "prob": 1.0,
-                        "count": 215
+                        "count": 218
                     },
                     "flag:colour": {
                         "value": "black",
                         "prob": 1.0,
-                        "count": 196
+                        "count": 199
                     }
                 }
             },
             "McDonald's": {
-                "count": 160,
+                "count": 161,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q64300176",
                         "prob": 0.99,
-                        "count": 157
+                        "count": 158
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 0.93,
-                        "count": 156
+                        "count": 157
                     }
                 }
             },
@@ -1480,12 +1480,12 @@
                 }
             },
             "Union Jack": {
-                "count": 262,
+                "count": 265,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q83278",
                         "prob": 0.99,
-                        "count": 258
+                        "count": 261
                     }
                 }
             },
@@ -1525,67 +1525,67 @@
                 }
             },
             "European Union": {
-                "count": 304,
+                "count": 309,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q98055852",
                         "prob": 0.99,
-                        "count": 300
+                        "count": 305
                     }
                 }
             },
             "United States Coast Guard": {
-                "count": 103,
+                "count": 104,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456895",
                         "prob": 1.0,
-                        "count": 102
+                        "count": 103
                     }
                 }
             },
             "United States of America": {
-                "count": 16,
+                "count": 17,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537",
                         "prob": 1.0,
-                        "count": 14
+                        "count": 15
                     }
                 }
             },
             "Minnesota": {
-                "count": 37,
+                "count": 38,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q828147",
                         "prob": 0.97,
-                        "count": 34
+                        "count": 35
                     },
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 31
+                        "count": 32
                     }
                 }
             },
             "Maryland": {
-                "count": 55,
+                "count": 56,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q752569",
                         "prob": 1.0,
-                        "count": 55
+                        "count": 56
                     }
                 }
             },
             "United States Army": {
-                "count": 119,
+                "count": 120,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456898",
                         "prob": 0.99,
-                        "count": 118
+                        "count": 119
                     },
                     "flag:colour": {
                         "value": "white",
@@ -1595,12 +1595,12 @@
                 }
             },
             "United States Marine Corps": {
-                "count": 114,
+                "count": 115,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456897",
                         "prob": 1.0,
-                        "count": 113
+                        "count": 114
                     },
                     "flag:colour": {
                         "value": "red",
@@ -1610,22 +1610,22 @@
                 }
             },
             "United States Navy": {
-                "count": 104,
+                "count": 105,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456899",
                         "prob": 1.0,
-                        "count": 104
+                        "count": 105
                     }
                 }
             },
             "United States Air Force": {
-                "count": 95,
+                "count": 96,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456894",
                         "prob": 1.0,
-                        "count": 95
+                        "count": 96
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -1810,12 +1810,12 @@
                 }
             },
             "Missouri": {
-                "count": 40,
+                "count": 41,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q752557",
                         "prob": 1.0,
-                        "count": 40
+                        "count": 41
                     }
                 }
             },
@@ -1965,17 +1965,17 @@
                 }
             },
             "South Carolina": {
-                "count": 43,
+                "count": 44,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q19373",
                         "prob": 1.0,
-                        "count": 43
+                        "count": 44
                     },
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 41
+                        "count": 42
                     }
                 }
             },
@@ -2080,12 +2080,12 @@
                 }
             },
             "Michigan": {
-                "count": 51,
+                "count": 52,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q285418",
                         "prob": 0.98,
-                        "count": 50
+                        "count": 51
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -2105,12 +2105,12 @@
                 }
             },
             "Catalunya": {
-                "count": 30,
+                "count": 31,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q148807",
                         "prob": 1.0,
-                        "count": 30
+                        "count": 31
                     }
                 }
             },
@@ -2155,7 +2155,7 @@
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 56
+                        "count": 57
                     }
                 }
             },
@@ -2390,12 +2390,12 @@
                 }
             },
             "Galicia": {
-                "count": 19,
+                "count": 20,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q938601",
                         "prob": 1.0,
-                        "count": 18
+                        "count": 19
                     }
                 }
             },
@@ -2450,17 +2450,17 @@
                 }
             },
             "South Vietnam": {
-                "count": 77,
+                "count": 78,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1740429",
                         "prob": 1.0,
-                        "count": 76
+                        "count": 77
                     },
                     "flag:colour": {
                         "value": "yellow",
                         "prob": 1.0,
-                        "count": 75
+                        "count": 76
                     }
                 }
             },
@@ -2485,17 +2485,17 @@
                 }
             },
             "canada": {
-                "count": 27,
+                "count": 28,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q80110",
                         "prob": 1.0,
-                        "count": 27
+                        "count": 28
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 27
+                        "count": 28
                     }
                 }
             },
@@ -2574,18 +2574,28 @@
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q98055852",
-                        "prob": 0.72,
+                        "prob": 0.74,
                         "count": 68
                     }
                 }
             },
+            "Berlin": {
+                "count": 10,
+                "targets": {
+                    "flag:wikidata": {
+                        "value": "Q819691",
+                        "prob": 1.0,
+                        "count": 10
+                    }
+                }
+            },
             "New South Wales": {
-                "count": 43,
+                "count": 44,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1064042",
                         "prob": 1.0,
-                        "count": 43
+                        "count": 44
                     }
                 }
             },
@@ -2605,17 +2615,17 @@
                 }
             },
             "United States;Indiana": {
-                "count": 21,
+                "count": 22,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q673117",
                         "prob": 1.0,
-                        "count": 21
+                        "count": 22
                     },
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 20
+                        "count": 21
                     }
                 }
             },
@@ -2775,12 +2785,12 @@
                 }
             },
             "Australian Aboriginal": {
-                "count": 85,
+                "count": 87,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1285625",
                         "prob": 1.0,
-                        "count": 83
+                        "count": 85
                     }
                 }
             },
@@ -2885,7 +2895,7 @@
                     "flag:wikidata": {
                         "value": "Q3039109",
                         "prob": 1.0,
-                        "count": 45
+                        "count": 47
                     }
                 }
             },
@@ -2910,12 +2920,12 @@
                 }
             },
             "Torres Strait Islander": {
-                "count": 35,
+                "count": 36,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q462621",
                         "prob": 1.0,
-                        "count": 35
+                        "count": 36
                     }
                 }
             },
@@ -3015,32 +3025,32 @@
                 }
             },
             "United States;Illinois": {
-                "count": 28,
+                "count": 29,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q752837",
                         "prob": 1.0,
-                        "count": 28
+                        "count": 29
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 28
+                        "count": 29
                     }
                 }
             },
             "United States;McDonald's": {
-                "count": 14,
+                "count": 16,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q64300176",
                         "prob": 1.0,
-                        "count": 14
+                        "count": 16
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 14
+                        "count": 16
                     }
                 }
             },
@@ -3125,12 +3135,12 @@
                 }
             },
             "Progress Pride": {
-                "count": 17,
+                "count": 18,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q96633914",
                         "prob": 1.0,
-                        "count": 17
+                        "count": 18
                     }
                 }
             },
@@ -3157,12 +3167,12 @@
         },
         "subject": {
             "United States": {
-                "count": 17369,
+                "count": 17478,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537",
                         "prob": 1.0,
-                        "count": 17368
+                        "count": 17477
                     }
                 }
             },
@@ -3177,22 +3187,22 @@
                 }
             },
             "Panama": {
-                "count": 45,
+                "count": 46,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q168941",
                         "prob": 1.0,
-                        "count": 45
+                        "count": 46
                     }
                 }
             },
             "Australia": {
-                "count": 346,
+                "count": 349,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81676",
                         "prob": 1.0,
-                        "count": 346
+                        "count": 349
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -3227,12 +3237,12 @@
                 }
             },
             "Germany": {
-                "count": 318,
+                "count": 319,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q48160",
                         "prob": 1.0,
-                        "count": 317
+                        "count": 318
                     }
                 }
             },
@@ -3247,12 +3257,12 @@
                 }
             },
             "Spain": {
-                "count": 409,
+                "count": 412,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q121688",
                         "prob": 1.0,
-                        "count": 407
+                        "count": 410
                     }
                 }
             },
@@ -3272,57 +3282,57 @@
                 }
             },
             "McDonald's": {
-                "count": 181,
+                "count": 182,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q64300176",
                         "prob": 1.0,
-                        "count": 178
+                        "count": 179
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 0.95,
-                        "count": 178
+                        "count": 179
                     }
                 }
             },
             "Philippines": {
-                "count": 1241,
+                "count": 1242,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q134627",
                         "prob": 1.0,
-                        "count": 1241
+                        "count": 1242
                     }
                 }
             },
             "Canada": {
-                "count": 1100,
+                "count": 1111,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q80110",
                         "prob": 1.0,
-                        "count": 1100
+                        "count": 1111
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 1091
+                        "count": 1102
                     }
                 }
             },
             "California": {
-                "count": 214,
+                "count": 215,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q330517",
                         "prob": 1.0,
-                        "count": 214
+                        "count": 215
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 202
+                        "count": 203
                     }
                 }
             },
@@ -3337,22 +3347,22 @@
                 }
             },
             "Italy": {
-                "count": 607,
+                "count": 610,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42876",
                         "prob": 1.0,
-                        "count": 606
+                        "count": 609
                     }
                 }
             },
             "People's Republic of China": {
-                "count": 1125,
+                "count": 1161,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q131147",
                         "prob": 1.0,
-                        "count": 1125
+                        "count": 1161
                     }
                 }
             },
@@ -3377,47 +3387,47 @@
                 }
             },
             "France": {
-                "count": 2409,
+                "count": 2417,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q43192",
                         "prob": 1.0,
-                        "count": 2403
+                        "count": 2411
                     }
                 }
             },
             "United States;National League of POW/MIA Families": {
-                "count": 469,
+                "count": 474,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q1463762",
                         "prob": 0.99,
-                        "count": 469
+                        "count": 474
                     },
                     "flag:colour": {
                         "value": "black",
                         "prob": 0.99,
-                        "count": 367
+                        "count": 372
                     }
                 }
             },
             "Chile": {
-                "count": 450,
+                "count": 451,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q160872",
                         "prob": 1.0,
-                        "count": 449
+                        "count": 450
                     }
                 }
             },
             "Estonia": {
-                "count": 113,
+                "count": 114,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81471",
                         "prob": 1.0,
-                        "count": 112
+                        "count": 113
                     }
                 }
             },
@@ -3432,12 +3442,12 @@
                 }
             },
             "Europe": {
-                "count": 1621,
+                "count": 1625,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q122482",
                         "prob": 1.0,
-                        "count": 1615
+                        "count": 1619
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -3447,12 +3457,12 @@
                 }
             },
             "Turkey": {
-                "count": 300,
+                "count": 313,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81952",
                         "prob": 1.0,
-                        "count": 300
+                        "count": 313
                     }
                 }
             },
@@ -3487,12 +3497,12 @@
                 }
             },
             "Finland": {
-                "count": 303,
+                "count": 304,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q47891",
                         "prob": 1.0,
-                        "count": 302
+                        "count": 303
                     }
                 }
             },
@@ -3507,42 +3517,42 @@
                 }
             },
             "Illinois": {
-                "count": 368,
+                "count": 370,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q752837",
                         "prob": 1.0,
-                        "count": 368
+                        "count": 370
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 367
+                        "count": 369
                     }
                 }
             },
             "Chicago": {
-                "count": 347,
+                "count": 348,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1402799",
                         "prob": 1.0,
-                        "count": 347
+                        "count": 348
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 347
+                        "count": 348
                     }
                 }
             },
             "Georgia": {
-                "count": 108,
+                "count": 109,
                 "targets": {
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 33
+                        "count": 34
                     }
                 }
             },
@@ -3617,12 +3627,12 @@
                 }
             },
             "New Zealand": {
-                "count": 159,
+                "count": 160,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q160260",
                         "prob": 1.0,
-                        "count": 159
+                        "count": 160
                     }
                 }
             },
@@ -3662,12 +3672,12 @@
                 }
             },
             "Argentina": {
-                "count": 634,
+                "count": 636,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q130774",
                         "prob": 1.0,
-                        "count": 633
+                        "count": 635
                     }
                 }
             },
@@ -3682,12 +3692,12 @@
                 }
             },
             "Belarus": {
-                "count": 71,
+                "count": 72,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q132633",
                         "prob": 1.0,
-                        "count": 69
+                        "count": 70
                     }
                 }
             },
@@ -3742,12 +3752,12 @@
                 }
             },
             "United Kingdom": {
-                "count": 285,
+                "count": 288,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q83278",
                         "prob": 0.99,
-                        "count": 283
+                        "count": 286
                     }
                 }
             },
@@ -3792,12 +3802,12 @@
                 }
             },
             "Thailand": {
-                "count": 183,
+                "count": 185,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q134885",
                         "prob": 1.0,
-                        "count": 183
+                        "count": 185
                     }
                 }
             },
@@ -3832,12 +3842,12 @@
                 }
             },
             "Slovenia": {
-                "count": 134,
+                "count": 141,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q130807",
                         "prob": 1.0,
-                        "count": 133
+                        "count": 140
                     }
                 }
             },
@@ -3902,12 +3912,12 @@
                 }
             },
             "Russia": {
-                "count": 142,
+                "count": 143,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q16611",
                         "prob": 1.0,
-                        "count": 142
+                        "count": 143
                     }
                 }
             },
@@ -3932,12 +3942,12 @@
                 }
             },
             "Poland": {
-                "count": 655,
+                "count": 663,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42436",
                         "prob": 1.0,
-                        "count": 653
+                        "count": 661
                     }
                 }
             },
@@ -4092,12 +4102,12 @@
                 }
             },
             "Laos": {
-                "count": 10,
+                "count": 11,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q46008",
                         "prob": 1.0,
-                        "count": 10
+                        "count": 11
                     }
                 }
             },
@@ -4122,12 +4132,12 @@
                 }
             },
             "Japan": {
-                "count": 129,
+                "count": 130,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q43175",
                         "prob": 1.0,
-                        "count": 129
+                        "count": 130
                     }
                 }
             },
@@ -4172,22 +4182,22 @@
                 }
             },
             "Indonesia": {
-                "count": 235,
+                "count": 238,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q101472",
                         "prob": 1.0,
-                        "count": 235
+                        "count": 238
                     }
                 }
             },
             "India": {
-                "count": 115,
+                "count": 116,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q41673",
                         "prob": 1.0,
-                        "count": 115
+                        "count": 116
                     }
                 }
             },
@@ -4202,12 +4212,12 @@
                 }
             },
             "Hungary": {
-                "count": 133,
+                "count": 134,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81970",
                         "prob": 1.0,
-                        "count": 132
+                        "count": 133
                     }
                 }
             },
@@ -4302,12 +4312,12 @@
                 }
             },
             "Denmark": {
-                "count": 655,
+                "count": 658,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q60149",
                         "prob": 1.0,
-                        "count": 654
+                        "count": 657
                     }
                 }
             },
@@ -4382,12 +4392,12 @@
                 }
             },
             "Colombia": {
-                "count": 51,
+                "count": 52,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q160425",
                         "prob": 1.0,
-                        "count": 51
+                        "count": 52
                     }
                 }
             },
@@ -4422,12 +4432,12 @@
                 }
             },
             "Brazil": {
-                "count": 124,
+                "count": 125,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q82194",
                         "prob": 1.0,
-                        "count": 124
+                        "count": 125
                     }
                 }
             },
@@ -4442,12 +4452,12 @@
                 }
             },
             "Bosnia and Herzegovina": {
-                "count": 28,
+                "count": 30,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q162033",
                         "prob": 1.0,
-                        "count": 27
+                        "count": 29
                     }
                 }
             },
@@ -4472,12 +4482,12 @@
                 }
             },
             "Belgium": {
-                "count": 177,
+                "count": 178,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q12990",
                         "prob": 1.0,
-                        "count": 176
+                        "count": 177
                     }
                 }
             },
@@ -4532,12 +4542,12 @@
                 }
             },
             "Armenia": {
-                "count": 53,
+                "count": 55,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q33213",
                         "prob": 1.0,
-                        "count": 53
+                        "count": 55
                     }
                 }
             },
@@ -4572,17 +4582,17 @@
                 }
             },
             "National League of POW/MIA Families": {
-                "count": 255,
+                "count": 258,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1463762",
                         "prob": 1.0,
-                        "count": 255
+                        "count": 258
                     },
                     "flag:colour": {
                         "value": "black",
                         "prob": 1.0,
-                        "count": 236
+                        "count": 239
                     }
                 }
             },
@@ -4642,57 +4652,57 @@
                 }
             },
             "European Union": {
-                "count": 378,
+                "count": 384,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q98055852",
                         "prob": 0.99,
-                        "count": 378
+                        "count": 384
                     }
                 }
             },
             "United States Coast Guard": {
-                "count": 110,
+                "count": 111,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456895",
                         "prob": 1.0,
-                        "count": 110
+                        "count": 111
                     }
                 }
             },
             "Minnesota": {
-                "count": 36,
+                "count": 37,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q828147",
                         "prob": 1.0,
-                        "count": 34
+                        "count": 35
                     },
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 32
+                        "count": 33
                     }
                 }
             },
             "Maryland": {
-                "count": 56,
+                "count": 57,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q752569",
                         "prob": 1.0,
-                        "count": 56
+                        "count": 57
                     }
                 }
             },
             "United States Army": {
-                "count": 128,
+                "count": 129,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456898",
                         "prob": 1.0,
-                        "count": 128
+                        "count": 129
                     },
                     "flag:colour": {
                         "value": "white",
@@ -4702,12 +4712,12 @@
                 }
             },
             "United States Marine Corps": {
-                "count": 127,
+                "count": 128,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456897",
                         "prob": 1.0,
-                        "count": 127
+                        "count": 128
                     },
                     "flag:colour": {
                         "value": "red",
@@ -4717,22 +4727,22 @@
                 }
             },
             "United States Navy": {
-                "count": 115,
+                "count": 116,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456899",
                         "prob": 1.0,
-                        "count": 115
+                        "count": 116
                     }
                 }
             },
             "United States Air Force": {
-                "count": 107,
+                "count": 108,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456894",
                         "prob": 1.0,
-                        "count": 107
+                        "count": 108
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -4927,12 +4937,12 @@
                 }
             },
             "Missouri": {
-                "count": 40,
+                "count": 41,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q752557",
                         "prob": 1.0,
-                        "count": 40
+                        "count": 41
                     }
                 }
             },
@@ -5112,17 +5122,17 @@
                 }
             },
             "South Carolina": {
-                "count": 44,
+                "count": 45,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q19373",
                         "prob": 1.0,
-                        "count": 44
+                        "count": 45
                     },
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 42
+                        "count": 43
                     }
                 }
             },
@@ -5227,12 +5237,12 @@
                 }
             },
             "Michigan": {
-                "count": 51,
+                "count": 52,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q285418",
                         "prob": 1.0,
-                        "count": 51
+                        "count": 52
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -5252,12 +5262,12 @@
                 }
             },
             "Catalunya": {
-                "count": 30,
+                "count": 31,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q148807",
                         "prob": 1.0,
-                        "count": 30
+                        "count": 31
                     }
                 }
             },
@@ -5322,7 +5332,7 @@
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 61
+                        "count": 62
                     }
                 }
             },
@@ -5497,12 +5507,12 @@
                 }
             },
             "Galicia": {
-                "count": 18,
+                "count": 19,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q938601",
                         "prob": 1.0,
-                        "count": 18
+                        "count": 19
                     }
                 }
             },
@@ -5532,17 +5542,17 @@
                 }
             },
             "South Vietnam": {
-                "count": 77,
+                "count": 78,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1740429",
                         "prob": 1.0,
-                        "count": 76
+                        "count": 77
                     },
                     "flag:colour": {
                         "value": "yellow",
                         "prob": 1.0,
-                        "count": 75
+                        "count": 76
                     }
                 }
             },
@@ -5617,12 +5627,12 @@
                 }
             },
             "New South Wales": {
-                "count": 43,
+                "count": 44,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1064042",
                         "prob": 1.0,
-                        "count": 43
+                        "count": 44
                     }
                 }
             },
@@ -5642,27 +5652,27 @@
                 }
             },
             "United States;Indiana": {
-                "count": 21,
+                "count": 22,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q673117",
                         "prob": 1.0,
-                        "count": 21
+                        "count": 22
                     },
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 20
+                        "count": 21
                     }
                 }
             },
             "Savoie": {
-                "count": 29,
+                "count": 30,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q16630001",
-                        "prob": 1.0,
-                        "count": 29
+                        "prob": 0.97,
+                        "count": 30
                     }
                 }
             },
@@ -5802,12 +5812,12 @@
                 }
             },
             "Aboriginal Australians": {
-                "count": 85,
+                "count": 87,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1285625",
                         "prob": 1.0,
-                        "count": 85
+                        "count": 87
                     }
                 }
             },
@@ -5882,7 +5892,7 @@
                     "flag:wikidata": {
                         "value": "Q3039109",
                         "prob": 1.0,
-                        "count": 48
+                        "count": 50
                     }
                 }
             },
@@ -5897,12 +5907,12 @@
                 }
             },
             "Torres Strait Islanders": {
-                "count": 38,
+                "count": 39,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q462621",
                         "prob": 1.0,
-                        "count": 38
+                        "count": 39
                     }
                 }
             },
@@ -5937,32 +5947,32 @@
                 }
             },
             "United States;Illinois": {
-                "count": 31,
+                "count": 32,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q752837",
                         "prob": 0.94,
-                        "count": 31
+                        "count": 32
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 31
+                        "count": 32
                     }
                 }
             },
             "United States;McDonald's": {
-                "count": 14,
+                "count": 16,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q64300176",
                         "prob": 1.0,
-                        "count": 14
+                        "count": 16
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 14
+                        "count": 16
                     }
                 }
             },
@@ -6007,12 +6017,12 @@
                 }
             },
             "LGBT+ Rights": {
-                "count": 20,
+                "count": 21,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q96633914",
-                        "prob": 0.85,
-                        "count": 20
+                        "prob": 0.86,
+                        "count": 21
                     }
                 }
             },
@@ -6029,12 +6039,12 @@
         },
         "subject:wikidata": {
             "Q30": {
-                "count": 17372,
+                "count": 17480,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537",
                         "prob": 1.0,
-                        "count": 17370
+                        "count": 17478
                     }
                 }
             },
@@ -6049,22 +6059,22 @@
                 }
             },
             "Q804": {
-                "count": 45,
+                "count": 46,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q168941",
                         "prob": 1.0,
-                        "count": 45
+                        "count": 46
                     }
                 }
             },
             "Q408": {
-                "count": 346,
+                "count": 349,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81676",
                         "prob": 1.0,
-                        "count": 346
+                        "count": 349
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -6099,12 +6109,12 @@
                 }
             },
             "Q183": {
-                "count": 319,
+                "count": 320,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q48160",
                         "prob": 1.0,
-                        "count": 318
+                        "count": 319
                     }
                 }
             },
@@ -6119,12 +6129,12 @@
                 }
             },
             "Q29": {
-                "count": 411,
+                "count": 414,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q121688",
                         "prob": 1.0,
-                        "count": 409
+                        "count": 412
                     }
                 }
             },
@@ -6144,57 +6154,57 @@
                 }
             },
             "Q38076": {
-                "count": 196,
+                "count": 197,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q64300176",
                         "prob": 1.0,
-                        "count": 193
+                        "count": 194
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 0.95,
-                        "count": 181
+                        "count": 182
                     }
                 }
             },
             "Q928": {
-                "count": 1241,
+                "count": 1242,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q134627",
                         "prob": 1.0,
-                        "count": 1241
+                        "count": 1242
                     }
                 }
             },
             "Q16": {
-                "count": 1100,
+                "count": 1111,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q80110",
                         "prob": 1.0,
-                        "count": 1100
+                        "count": 1111
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 1091
+                        "count": 1102
                     }
                 }
             },
             "Q99": {
-                "count": 214,
+                "count": 215,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q330517",
                         "prob": 1.0,
-                        "count": 214
+                        "count": 215
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 202
+                        "count": 203
                     }
                 }
             },
@@ -6209,22 +6219,22 @@
                 }
             },
             "Q38": {
-                "count": 608,
+                "count": 611,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42876",
                         "prob": 1.0,
-                        "count": 607
+                        "count": 610
                     }
                 }
             },
             "Q148": {
-                "count": 1125,
+                "count": 1161,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q131147",
                         "prob": 1.0,
-                        "count": 1125
+                        "count": 1161
                     }
                 }
             },
@@ -6249,47 +6259,47 @@
                 }
             },
             "Q142": {
-                "count": 2409,
+                "count": 2417,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q43192",
                         "prob": 1.0,
-                        "count": 2403
+                        "count": 2411
                     }
                 }
             },
             "Q30;Q6974069": {
-                "count": 468,
+                "count": 473,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q1463762",
                         "prob": 0.99,
-                        "count": 468
+                        "count": 473
                     },
                     "flag:colour": {
                         "value": "black",
                         "prob": 1.0,
-                        "count": 365
+                        "count": 370
                     }
                 }
             },
             "Q298": {
-                "count": 450,
+                "count": 451,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q160872",
                         "prob": 1.0,
-                        "count": 449
+                        "count": 450
                     }
                 }
             },
             "Q191": {
-                "count": 113,
+                "count": 114,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81471",
                         "prob": 1.0,
-                        "count": 112
+                        "count": 113
                     }
                 }
             },
@@ -6304,12 +6314,12 @@
                 }
             },
             "Q46": {
-                "count": 1620,
+                "count": 1624,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q122482",
                         "prob": 1.0,
-                        "count": 1614
+                        "count": 1618
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -6319,12 +6329,12 @@
                 }
             },
             "Q43": {
-                "count": 300,
+                "count": 313,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81952",
                         "prob": 1.0,
-                        "count": 300
+                        "count": 313
                     }
                 }
             },
@@ -6359,12 +6369,12 @@
                 }
             },
             "Q33": {
-                "count": 304,
+                "count": 305,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q47891",
                         "prob": 1.0,
-                        "count": 303
+                        "count": 304
                     }
                 }
             },
@@ -6379,32 +6389,32 @@
                 }
             },
             "Q1204": {
-                "count": 368,
+                "count": 370,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q752837",
                         "prob": 1.0,
-                        "count": 368
+                        "count": 370
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 367
+                        "count": 369
                     }
                 }
             },
             "Q1297": {
-                "count": 347,
+                "count": 348,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1402799",
                         "prob": 1.0,
-                        "count": 347
+                        "count": 348
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 347
+                        "count": 348
                     }
                 }
             },
@@ -6489,12 +6499,12 @@
                 }
             },
             "Q664": {
-                "count": 159,
+                "count": 160,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q160260",
                         "prob": 1.0,
-                        "count": 159
+                        "count": 160
                     }
                 }
             },
@@ -6534,12 +6544,12 @@
                 }
             },
             "Q414": {
-                "count": 634,
+                "count": 636,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q130774",
                         "prob": 1.0,
-                        "count": 633
+                        "count": 635
                     }
                 }
             },
@@ -6554,12 +6564,12 @@
                 }
             },
             "Q184": {
-                "count": 71,
+                "count": 72,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q132633",
                         "prob": 1.0,
-                        "count": 69
+                        "count": 70
                     }
                 }
             },
@@ -6614,12 +6624,12 @@
                 }
             },
             "Q145": {
-                "count": 283,
+                "count": 286,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q83278",
                         "prob": 0.99,
-                        "count": 283
+                        "count": 286
                     }
                 }
             },
@@ -6664,12 +6674,12 @@
                 }
             },
             "Q869": {
-                "count": 183,
+                "count": 185,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q134885",
                         "prob": 1.0,
-                        "count": 183
+                        "count": 185
                     }
                 }
             },
@@ -6704,12 +6714,12 @@
                 }
             },
             "Q215": {
-                "count": 135,
+                "count": 142,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q130807",
                         "prob": 1.0,
-                        "count": 134
+                        "count": 141
                     }
                 }
             },
@@ -6774,12 +6784,12 @@
                 }
             },
             "Q159": {
-                "count": 142,
+                "count": 143,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q16611",
                         "prob": 1.0,
-                        "count": 142
+                        "count": 143
                     }
                 }
             },
@@ -6804,12 +6814,12 @@
                 }
             },
             "Q36": {
-                "count": 661,
+                "count": 669,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42436",
                         "prob": 1.0,
-                        "count": 659
+                        "count": 667
                     }
                 }
             },
@@ -6964,12 +6974,12 @@
                 }
             },
             "Q819": {
-                "count": 10,
+                "count": 11,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q46008",
                         "prob": 1.0,
-                        "count": 10
+                        "count": 11
                     }
                 }
             },
@@ -6994,12 +7004,12 @@
                 }
             },
             "Q17": {
-                "count": 129,
+                "count": 130,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q43175",
                         "prob": 1.0,
-                        "count": 129
+                        "count": 130
                     }
                 }
             },
@@ -7044,22 +7054,22 @@
                 }
             },
             "Q252": {
-                "count": 235,
+                "count": 238,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q101472",
                         "prob": 1.0,
-                        "count": 235
+                        "count": 238
                     }
                 }
             },
             "Q668": {
-                "count": 115,
+                "count": 116,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q41673",
                         "prob": 1.0,
-                        "count": 115
+                        "count": 116
                     }
                 }
             },
@@ -7074,12 +7084,12 @@
                 }
             },
             "Q28": {
-                "count": 134,
+                "count": 135,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81970",
                         "prob": 1.0,
-                        "count": 133
+                        "count": 134
                     }
                 }
             },
@@ -7174,12 +7184,12 @@
                 }
             },
             "Q35": {
-                "count": 656,
+                "count": 659,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q60149",
                         "prob": 1.0,
-                        "count": 655
+                        "count": 658
                     }
                 }
             },
@@ -7254,12 +7264,12 @@
                 }
             },
             "Q739": {
-                "count": 51,
+                "count": 52,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q160425",
                         "prob": 1.0,
-                        "count": 51
+                        "count": 52
                     }
                 }
             },
@@ -7294,12 +7304,12 @@
                 }
             },
             "Q155": {
-                "count": 124,
+                "count": 125,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q82194",
                         "prob": 1.0,
-                        "count": 124
+                        "count": 125
                     }
                 }
             },
@@ -7314,12 +7324,12 @@
                 }
             },
             "Q225": {
-                "count": 28,
+                "count": 30,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q162033",
                         "prob": 1.0,
-                        "count": 27
+                        "count": 29
                     }
                 }
             },
@@ -7344,12 +7354,12 @@
                 }
             },
             "Q31": {
-                "count": 179,
+                "count": 180,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q12990",
                         "prob": 1.0,
-                        "count": 178
+                        "count": 179
                     }
                 }
             },
@@ -7404,12 +7414,12 @@
                 }
             },
             "Q399": {
-                "count": 53,
+                "count": 55,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q33213",
                         "prob": 1.0,
-                        "count": 53
+                        "count": 55
                     }
                 }
             },
@@ -7444,17 +7454,17 @@
                 }
             },
             "Q6974069": {
-                "count": 255,
+                "count": 258,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1463762",
                         "prob": 1.0,
-                        "count": 255
+                        "count": 258
                     },
                     "flag:colour": {
                         "value": "black",
                         "prob": 1.0,
-                        "count": 236
+                        "count": 239
                     }
                 }
             },
@@ -7514,57 +7524,57 @@
                 }
             },
             "Q458": {
-                "count": 386,
+                "count": 392,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q98055852",
                         "prob": 0.98,
-                        "count": 385
+                        "count": 391
                     }
                 }
             },
             "Q11224": {
-                "count": 110,
+                "count": 111,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456895",
                         "prob": 1.0,
-                        "count": 110
+                        "count": 111
                     }
                 }
             },
             "Q1527": {
-                "count": 34,
+                "count": 35,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q828147",
                         "prob": 1.0,
-                        "count": 34
+                        "count": 35
                     },
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 30
+                        "count": 31
                     }
                 }
             },
             "Q1391": {
-                "count": 56,
+                "count": 57,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q752569",
                         "prob": 1.0,
-                        "count": 56
+                        "count": 57
                     }
                 }
             },
             "Q9212": {
-                "count": 128,
+                "count": 129,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456898",
                         "prob": 1.0,
-                        "count": 128
+                        "count": 129
                     },
                     "flag:colour": {
                         "value": "white",
@@ -7574,12 +7584,12 @@
                 }
             },
             "Q11218": {
-                "count": 127,
+                "count": 128,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456897",
                         "prob": 1.0,
-                        "count": 127
+                        "count": 128
                     },
                     "flag:colour": {
                         "value": "red",
@@ -7589,22 +7599,22 @@
                 }
             },
             "Q11220": {
-                "count": 115,
+                "count": 116,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456899",
                         "prob": 1.0,
-                        "count": 115
+                        "count": 116
                     }
                 }
             },
             "Q11223": {
-                "count": 107,
+                "count": 108,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q5456894",
                         "prob": 1.0,
-                        "count": 107
+                        "count": 108
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -7799,12 +7809,12 @@
                 }
             },
             "Q1581": {
-                "count": 40,
+                "count": 41,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q752557",
                         "prob": 1.0,
-                        "count": 40
+                        "count": 41
                     }
                 }
             },
@@ -7984,32 +7994,32 @@
                 }
             },
             "Q1456": {
-                "count": 44,
+                "count": 45,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q19373",
                         "prob": 1.0,
-                        "count": 44
+                        "count": 45
                     },
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 42
+                        "count": 43
                     }
                 }
             },
             "Q1428": {
-                "count": 41,
+                "count": 42,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q676623",
                         "prob": 0.88,
-                        "count": 41
+                        "count": 42
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 33
+                        "count": 34
                     }
                 }
             },
@@ -8114,12 +8124,12 @@
                 }
             },
             "Q1166": {
-                "count": 51,
+                "count": 52,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q285418",
                         "prob": 1.0,
-                        "count": 51
+                        "count": 52
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -8139,12 +8149,12 @@
                 }
             },
             "Q5705": {
-                "count": 33,
+                "count": 34,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q148807",
                         "prob": 1.0,
-                        "count": 33
+                        "count": 34
                     }
                 }
             },
@@ -8209,7 +8219,7 @@
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 61
+                        "count": 62
                     }
                 }
             },
@@ -8309,17 +8319,17 @@
                 }
             },
             "Q30;Q38076": {
-                "count": 25,
+                "count": 27,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q64300176",
                         "prob": 1.0,
-                        "count": 25
+                        "count": 27
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 15
+                        "count": 17
                     }
                 }
             },
@@ -8394,12 +8404,12 @@
                 }
             },
             "Q3908": {
-                "count": 18,
+                "count": 19,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q938601",
                         "prob": 1.0,
-                        "count": 18
+                        "count": 19
                     }
                 }
             },
@@ -8439,17 +8449,17 @@
                 }
             },
             "Q180573": {
-                "count": 76,
+                "count": 77,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1740429",
                         "prob": 1.0,
-                        "count": 76
+                        "count": 77
                     },
                     "flag:colour": {
                         "value": "yellow",
                         "prob": 1.0,
-                        "count": 74
+                        "count": 75
                     }
                 }
             },
@@ -8498,6 +8508,16 @@
                     }
                 }
             },
+            "Q1772052": {
+                "count": 10,
+                "targets": {
+                    "flag:wikidata": {
+                        "value": "Q96912183",
+                        "prob": 1.0,
+                        "count": 10
+                    }
+                }
+            },
             "Q7391498": {
                 "count": 15,
                 "targets": {
@@ -8524,12 +8544,12 @@
                 }
             },
             "Q3224": {
-                "count": 43,
+                "count": 44,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1064042",
                         "prob": 1.0,
-                        "count": 43
+                        "count": 44
                     }
                 }
             },
@@ -8549,27 +8569,27 @@
                 }
             },
             "Q30;Q1415": {
-                "count": 21,
+                "count": 22,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q673117",
                         "prob": 1.0,
-                        "count": 21
+                        "count": 22
                     },
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 20
+                        "count": 21
                     }
                 }
             },
             "Q14118": {
-                "count": 29,
+                "count": 30,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q16630001",
-                        "prob": 1.0,
-                        "count": 29
+                        "prob": 0.97,
+                        "count": 30
                     }
                 }
             },
@@ -8694,12 +8714,12 @@
                 }
             },
             "Q12060728": {
-                "count": 86,
+                "count": 88,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q1285625",
                         "prob": 1.0,
-                        "count": 86
+                        "count": 88
                     }
                 }
             },
@@ -8774,7 +8794,7 @@
                     "flag:wikidata": {
                         "value": "Q3039109",
                         "prob": 1.0,
-                        "count": 45
+                        "count": 47
                     }
                 }
             },
@@ -8789,12 +8809,12 @@
                 }
             },
             "Q379636": {
-                "count": 38,
+                "count": 39,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q462621",
                         "prob": 1.0,
-                        "count": 38
+                        "count": 39
                     }
                 }
             },
@@ -8829,17 +8849,17 @@
                 }
             },
             "Q30;Q1204": {
-                "count": 31,
+                "count": 32,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537;Q752837",
                         "prob": 0.94,
-                        "count": 31
+                        "count": 32
                     },
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 31
+                        "count": 32
                     }
                 }
             },
@@ -8884,12 +8904,12 @@
                 }
             },
             "Q17625913": {
-                "count": 20,
+                "count": 21,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q96633914",
-                        "prob": 0.85,
-                        "count": 20
+                        "prob": 0.86,
+                        "count": 21
                     }
                 }
             },
@@ -8906,7 +8926,7 @@
         },
         "flag:wikidata": {
             "Q81676": {
-                "count": 349,
+                "count": 352,
                 "targets": {
                     "flag:colour": {
                         "value": "blue",
@@ -8936,47 +8956,47 @@
                 }
             },
             "Q64300176": {
-                "count": 195,
+                "count": 196,
                 "targets": {
                     "flag:colour": {
                         "value": "red",
                         "prob": 0.96,
-                        "count": 180
+                        "count": 181
                     }
                 }
             },
             "Q80110": {
-                "count": 1110,
+                "count": 1121,
                 "targets": {
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 1092
+                        "count": 1103
                     }
                 }
             },
             "Q330517": {
-                "count": 220,
+                "count": 221,
                 "targets": {
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 202
+                        "count": 203
                     }
                 }
             },
             "Q42537;Q1463762": {
-                "count": 488,
+                "count": 492,
                 "targets": {
                     "flag:colour": {
                         "value": "black",
                         "prob": 0.99,
-                        "count": 364
+                        "count": 368
                     }
                 }
             },
             "Q122482": {
-                "count": 1682,
+                "count": 1685,
                 "targets": {
                     "flag:colour": {
                         "value": "blue",
@@ -8986,22 +9006,22 @@
                 }
             },
             "Q752837": {
-                "count": 368,
+                "count": 370,
                 "targets": {
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 367
+                        "count": 369
                     }
                 }
             },
             "Q1402799": {
-                "count": 346,
+                "count": 347,
                 "targets": {
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 346
+                        "count": 347
                     }
                 }
             },
@@ -9046,12 +9066,12 @@
                 }
             },
             "Q1463762": {
-                "count": 257,
+                "count": 260,
                 "targets": {
                     "flag:colour": {
                         "value": "black",
                         "prob": 1.0,
-                        "count": 236
+                        "count": 239
                     }
                 }
             },
@@ -9066,17 +9086,17 @@
                 }
             },
             "Q828147": {
-                "count": 34,
+                "count": 35,
                 "targets": {
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 30
+                        "count": 31
                     }
                 }
             },
             "Q5456898": {
-                "count": 128,
+                "count": 129,
                 "targets": {
                     "flag:colour": {
                         "value": "white",
@@ -9086,7 +9106,7 @@
                 }
             },
             "Q5456897": {
-                "count": 127,
+                "count": 128,
                 "targets": {
                     "flag:colour": {
                         "value": "red",
@@ -9096,7 +9116,7 @@
                 }
             },
             "Q5456894": {
-                "count": 107,
+                "count": 108,
                 "targets": {
                     "flag:colour": {
                         "value": "blue",
@@ -9296,12 +9316,12 @@
                 }
             },
             "Q19373": {
-                "count": 44,
+                "count": 45,
                 "targets": {
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 42
+                        "count": 43
                     }
                 }
             },
@@ -9311,7 +9331,7 @@
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 33
+                        "count": 34
                     }
                 }
             },
@@ -9376,7 +9396,7 @@
                 }
             },
             "Q285418": {
-                "count": 51,
+                "count": 52,
                 "targets": {
                     "flag:colour": {
                         "value": "blue",
@@ -9401,7 +9421,7 @@
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 61
+                        "count": 62
                     }
                 }
             },
@@ -9436,12 +9456,12 @@
                 }
             },
             "Q42537;Q64300176": {
-                "count": 25,
+                "count": 27,
                 "targets": {
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 15
+                        "count": 17
                     }
                 }
             },
@@ -9476,12 +9496,12 @@
                 }
             },
             "Q1740429": {
-                "count": 77,
+                "count": 78,
                 "targets": {
                     "flag:colour": {
                         "value": "yellow",
                         "prob": 1.0,
-                        "count": 74
+                        "count": 75
                     }
                 }
             },
@@ -9506,12 +9526,12 @@
                 }
             },
             "Q42537;Q673117": {
-                "count": 21,
+                "count": 22,
                 "targets": {
                     "flag:colour": {
                         "value": "blue",
                         "prob": 1.0,
-                        "count": 20
+                        "count": 21
                     }
                 }
             },
@@ -9566,24 +9586,24 @@
                 }
             },
             "Q42537;Q752837": {
-                "count": 29,
+                "count": 30,
                 "targets": {
                     "flag:colour": {
                         "value": "white",
                         "prob": 1.0,
-                        "count": 29
+                        "count": 30
                     }
                 }
             }
         },
         "country": {
             "US": {
-                "count": 18794,
+                "count": 18919,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537",
                         "prob": 1.0,
-                        "count": 18569
+                        "count": 18686
                     }
                 }
             },
@@ -9598,22 +9618,22 @@
                 }
             },
             "PA": {
-                "count": 46,
+                "count": 47,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q168941",
                         "prob": 1.0,
-                        "count": 45
+                        "count": 46
                     }
                 }
             },
             "AU": {
-                "count": 390,
+                "count": 393,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81676",
                         "prob": 1.0,
-                        "count": 373
+                        "count": 376
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -9633,12 +9653,12 @@
                 }
             },
             "DE": {
-                "count": 391,
+                "count": 393,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q48160",
                         "prob": 1.0,
-                        "count": 334
+                        "count": 335
                     }
                 }
             },
@@ -9653,37 +9673,37 @@
                 }
             },
             "ES": {
-                "count": 476,
+                "count": 478,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q121688",
                         "prob": 1.0,
-                        "count": 430
+                        "count": 433
                     }
                 }
             },
             "PH": {
-                "count": 1281,
+                "count": 1282,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q134627",
                         "prob": 1.0,
-                        "count": 1246
+                        "count": 1247
                     }
                 }
             },
             "CA": {
-                "count": 1216,
+                "count": 1227,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q80110",
                         "prob": 1.0,
-                        "count": 1110
+                        "count": 1121
                     },
                     "flag:colour": {
                         "value": "red",
                         "prob": 1.0,
-                        "count": 1095
+                        "count": 1106
                     }
                 }
             },
@@ -9698,22 +9718,22 @@
                 }
             },
             "IT": {
-                "count": 730,
+                "count": 733,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42876",
                         "prob": 1.0,
-                        "count": 650
+                        "count": 653
                     }
                 }
             },
             "CN": {
-                "count": 1161,
+                "count": 1199,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q131147",
                         "prob": 1.0,
-                        "count": 1125
+                        "count": 1161
                     }
                 }
             },
@@ -9738,22 +9758,22 @@
                 }
             },
             "PL": {
-                "count": 879,
+                "count": 892,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42436",
                         "prob": 1.0,
-                        "count": 757
+                        "count": 770
                     }
                 }
             },
             "FR": {
-                "count": 2736,
+                "count": 2745,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q43192",
                         "prob": 1.0,
-                        "count": 2455
+                        "count": 2463
                     }
                 }
             },
@@ -9763,17 +9783,17 @@
                     "flag:wikidata": {
                         "value": "Q160872",
                         "prob": 1.0,
-                        "count": 449
+                        "count": 450
                     }
                 }
             },
             "EE": {
-                "count": 139,
+                "count": 138,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81471",
                         "prob": 1.0,
-                        "count": 115
+                        "count": 116
                     }
                 }
             },
@@ -9788,12 +9808,12 @@
                 }
             },
             "EU": {
-                "count": 1992,
+                "count": 1999,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q122482",
                         "prob": 0.8,
-                        "count": 1890
+                        "count": 1896
                     },
                     "flag:colour": {
                         "value": "blue",
@@ -9803,12 +9823,12 @@
                 }
             },
             "TR": {
-                "count": 314,
+                "count": 327,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81952",
                         "prob": 1.0,
-                        "count": 300
+                        "count": 313
                     }
                 }
             },
@@ -9843,17 +9863,17 @@
                 }
             },
             "FI": {
-                "count": 333,
+                "count": 334,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q47891",
                         "prob": 1.0,
-                        "count": 308
+                        "count": 309
                     }
                 }
             },
             "UA": {
-                "count": 362,
+                "count": 363,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q127974",
@@ -9903,37 +9923,37 @@
                 }
             },
             "KR": {
-                "count": 73,
+                "count": 74,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q127296",
                         "prob": 1.0,
-                        "count": 70
+                        "count": 71
                     }
                 }
             },
             "AR": {
-                "count": 679,
+                "count": 681,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q130774",
                         "prob": 1.0,
-                        "count": 639
+                        "count": 641
                     }
                 }
             },
             "NZ": {
-                "count": 162,
+                "count": 163,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q160260",
                         "prob": 1.0,
-                        "count": 160
+                        "count": 161
                     }
                 }
             },
             "BR": {
-                "count": 161,
+                "count": 162,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q82194",
@@ -9963,12 +9983,12 @@
                 }
             },
             "BY": {
-                "count": 76,
+                "count": 77,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q132633",
                         "prob": 1.0,
-                        "count": 69
+                        "count": 70
                     }
                 }
             },
@@ -10033,12 +10053,12 @@
                 }
             },
             "GB": {
-                "count": 340,
+                "count": 343,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q83278",
                         "prob": 1.0,
-                        "count": 284
+                        "count": 287
                     }
                 }
             },
@@ -10083,12 +10103,12 @@
                 }
             },
             "TH": {
-                "count": 197,
+                "count": 199,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q134885",
                         "prob": 1.0,
-                        "count": 185
+                        "count": 187
                     }
                 }
             },
@@ -10133,12 +10153,12 @@
                 }
             },
             "SI": {
-                "count": 153,
+                "count": 160,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q130807",
                         "prob": 1.0,
-                        "count": 133
+                        "count": 140
                     }
                 }
             },
@@ -10203,12 +10223,12 @@
                 }
             },
             "RU": {
-                "count": 181,
+                "count": 183,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q16611",
                         "prob": 1.0,
-                        "count": 146
+                        "count": 148
                     }
                 }
             },
@@ -10393,12 +10413,12 @@
                 }
             },
             "LA": {
-                "count": 11,
+                "count": 12,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q46008",
                         "prob": 1.0,
-                        "count": 10
+                        "count": 11
                     }
                 }
             },
@@ -10423,12 +10443,12 @@
                 }
             },
             "JP": {
-                "count": 144,
+                "count": 145,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q43175",
                         "prob": 1.0,
-                        "count": 130
+                        "count": 131
                     }
                 }
             },
@@ -10473,12 +10493,12 @@
                 }
             },
             "ID": {
-                "count": 249,
+                "count": 252,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q101472",
                         "prob": 1.0,
-                        "count": 235
+                        "count": 238
                     }
                 }
             },
@@ -10488,7 +10508,7 @@
                     "flag:wikidata": {
                         "value": "Q41673",
                         "prob": 1.0,
-                        "count": 126
+                        "count": 127
                     }
                 }
             },
@@ -10503,12 +10523,12 @@
                 }
             },
             "HU": {
-                "count": 166,
+                "count": 167,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q81970",
                         "prob": 1.0,
-                        "count": 141
+                        "count": 142
                     }
                 }
             },
@@ -10703,12 +10723,12 @@
                 }
             },
             "CO": {
-                "count": 56,
+                "count": 57,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q160425",
                         "prob": 1.0,
-                        "count": 52
+                        "count": 53
                     }
                 }
             },
@@ -10753,12 +10773,12 @@
                 }
             },
             "BA": {
-                "count": 38,
+                "count": 40,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q162033",
                         "prob": 1.0,
-                        "count": 27
+                        "count": 29
                     }
                 }
             },
@@ -10783,12 +10803,12 @@
                 }
             },
             "BE": {
-                "count": 217,
+                "count": 218,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q12990",
                         "prob": 1.0,
-                        "count": 190
+                        "count": 191
                     }
                 }
             },
@@ -10843,12 +10863,12 @@
                 }
             },
             "AM": {
-                "count": 56,
+                "count": 58,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q33213",
                         "prob": 1.0,
-                        "count": 53
+                        "count": 55
                     }
                 }
             },
@@ -12090,12 +12110,12 @@
                 }
             },
             "United States Postal Service": {
-                "count": 60,
+                "count": 61,
                 "targets": {
                     "flag:wikidata": {
                         "value": "Q42537",
-                        "prob": 0.91,
-                        "count": 58
+                        "prob": 0.92,
+                        "count": 59
                     },
                     "flag:colour": {
                         "value": "black",
@@ -12160,12 +12180,12 @@
                 }
             },
             "Gobierno Autónomo Municipal de Cochabamba": {
-                "count": 10,
+                "count": 11,
                 "targets": {
                     "flag:colour": {
                         "value": "sky_blue",
                         "prob": 1.0,
-                        "count": 7
+                        "count": 8
                     }
                 }
             },

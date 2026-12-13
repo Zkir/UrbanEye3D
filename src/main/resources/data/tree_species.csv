@@ -1,5 +1,4 @@
 species,genus,family,species:wikidata,leaf_cycle,leaf_type
-Abelia × grandiflora,Abelia,Caprifoliaceae,,deciduous,broadleaved
 Abies alba,Abies,Pinaceae,Q146992,evergreen,needleleaved
 Abies amabilis,Abies,Pinaceae,,evergreen,needleleaved
 Abies balsamea,Abies,Pinaceae,Q428023,evergreen,needleleaved
@@ -21,7 +20,6 @@ Abies nebrodensis,Abies,Pinaceae,Q657812,evergreen,needleleaved
 Abies nephrolepis,Abies,Pinaceae,,evergreen,needleleaved
 Abies nordmanniana,Abies,Pinaceae,Q148920,evergreen,needleleaved
 Abies numidica,Abies,Pinaceae,Q2004978,evergreen,needleleaved
-Abies occidentalis,Abies,Pinaceae,Q147434,evergreen,needleleaved
 Abies pindrow,Abies,Pinaceae,Q1036491,evergreen,needleleaved
 Abies pinsapo,Abies,Pinaceae,Q849381,evergreen,needleleaved
 Abies procera,Abies,Pinaceae,,evergreen,needleleaved
@@ -684,6 +682,7 @@ Delonix regia,Delonix,Fabaceae,Q238486,evergreen,broadleaved
 Delostoma integrifolium,Delostoma,Bignoniaceae,,evergreen,broadleaved
 Dillenia indica,Dillenia,Dilleniaceae,,evergreen,broadleaved
 Dilodendron costaricense,Dilodendron,Sapindaceae,,evergreen,broadleaved
+Dimocarpus longan,Dimocarpus,Sapindaceae,,evergreen,broadleaved
 Diospyros johnstoniana,Diospyros,Ebenaceae,,deciduous,broadleaved
 Diospyros kaki,Diospyros,Ebenaceae,Q158482,deciduous,broadleaved
 Diospyros lotus,Diospyros,Ebenaceae,Q771101,deciduous,broadleaved
@@ -715,6 +714,7 @@ Elaeagnus multiflora,Elaeagnus,Elaeagnaceae,,deciduous,broadleaved
 Elaeagnus pungens,Elaeagnus,Elaeagnaceae,,deciduous,broadleaved
 Elaeagnus umbellata,Elaeagnus,Elaeagnaceae,,deciduous,broadleaved
 Elaeis guineensis,Elaeis,Arecaceae,,evergreen,palm
+Elaeocarpus reticulatus,Elaeocarpus,Elaeocarpaceae,,deciduous,broadleaved
 Elaeocarpus sylvestris,Elaeocarpus,Elaeocarpaceae,,evergreen,broadleaved
 Embothrium coccineum,Embothrium,Proteaceae,,evergreen,broadleaved
 Emmenopterys henryi,Emmenopterys,Rubiaceae,,deciduous,broadleaved
@@ -1000,6 +1000,7 @@ Juniperus communis,Juniperus,Cupressaceae,Q26325,evergreen,needleleaved
 Juniperus davurica,Juniperus,Cupressaceae,Q4299557,evergreen,needleleaved
 Juniperus deppeana,Juniperus,Cupressaceae,,evergreen,needleleaved
 Juniperus drupacea,Juniperus,Cupressaceae,,deciduous,needleleaved
+Juniperus excelsa,Juniperus,Cupressaceae,,evergreen,needleleaved
 Juniperus horizontalis,Juniperus,Cupressaceae,,evergreen,needleleaved
 Juniperus monosperma,Juniperus,Cupressaceae,,evergreen,needleleaved
 Juniperus oxycedrus,Juniperus,Cupressaceae,,evergreen,needleleaved
@@ -1043,6 +1044,7 @@ Larix × marschlinsii,Larix,Pinaceae,Q21177790,deciduous,needleleaved
 Latania borbonica,Latania,Arecaceae,,deciduous,palm
 Latania lontaroides,Latania,Arecaceae,,deciduous,palm
 Laurelia sempervirens,Laurelia,Atherospermataceae,,evergreen,broadleaved
+Laureliopsis philippiana,Laureliopsis,Atherospermataceae,,evergreen,broadleaved
 Laurus nobilis,Laurus,Lauraceae,Q26006,evergreen,broadleaved
 Leptospermum brevipes,Leptospermum,Myrtaceae,,deciduous,broadleaved
 Leptospermum laevigatum,Leptospermum,Myrtaceae,,deciduous,broadleaved
@@ -1318,6 +1320,7 @@ Phellodendron chinense,Phellodendron,Rutaceae,Q5232988,deciduous,broadleaved
 Phellodendron japonicum,Phellodendron,Rutaceae,Q481711,deciduous,broadleaved
 Phillyrea angustifolia,Phillyrea,Oleaceae,,evergreen,broadleaved
 Phillyrea latifolia,Phillyrea,Oleaceae,,deciduous,broadleaved
+Phillyrea major,Phillyrea,Oleaceae,,deciduous,broadleaved
 Phoenix canariensis,Phoenix,Arecaceae,Q27657,evergreen,palm
 Phoenix dactylifera,Phoenix,Arecaceae,Q25292,evergreen,palm
 Phoenix reclinata,Phoenix,Arecaceae,,evergreen,palm

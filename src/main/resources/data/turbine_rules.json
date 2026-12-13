@@ -11,27 +11,27 @@
             "rotor:diameter",
             "generator:output:electricity"
         ],
-        "number of rules": 1068
+        "number of rules": 1067
     },
     "rules": {
         "manufacturer+model": {
             "Vestas V47": {
-                "count": 643,
+                "count": 652,
                 "targets": {
                     "height": {
                         "value": "50",
-                        "prob": 0.5,
-                        "count": 232
+                        "prob": 0.48,
+                        "count": 242
                     },
                     "rotor:diameter": {
                         "value": "47",
                         "prob": 1.0,
-                        "count": 116
+                        "count": 126
                     },
                     "generator:output:electricity": {
                         "value": "660 kW",
                         "prob": 0.99,
-                        "count": 640
+                        "count": 646
                     }
                 }
             },
@@ -51,42 +51,42 @@
                 }
             },
             "Vestas V90": {
-                "count": 1487,
+                "count": 1486,
                 "targets": {
                     "height": {
                         "value": "150",
                         "prob": 0.52,
-                        "count": 693
+                        "count": 692
                     },
                     "rotor:diameter": {
                         "value": "90",
                         "prob": 0.98,
-                        "count": 665
+                        "count": 664
                     },
                     "generator:output:electricity": {
                         "value": "2000 kW",
                         "prob": 0.68,
-                        "count": 1451
+                        "count": 1450
                     }
                 }
             },
             "Enercon E-40": {
-                "count": 135,
+                "count": 133,
                 "targets": {
                     "height": {
                         "value": "85",
-                        "prob": 0.37,
-                        "count": 35
+                        "prob": 0.39,
+                        "count": 33
                     },
                     "rotor:diameter": {
                         "value": "40",
-                        "prob": 0.74,
-                        "count": 38
+                        "prob": 0.72,
+                        "count": 36
                     },
                     "generator:output:electricity": {
                         "value": "500 kW",
-                        "prob": 0.64,
-                        "count": 95
+                        "prob": 0.63,
+                        "count": 93
                     }
                 }
             },
@@ -111,22 +111,22 @@
                 }
             },
             "Vestas V 112": {
-                "count": 21,
+                "count": 16,
                 "targets": {
                     "height": {
                         "value": "196",
-                        "prob": 0.62,
-                        "count": 21
+                        "prob": 0.81,
+                        "count": 16
                     },
                     "rotor:diameter": {
                         "value": "112",
-                        "prob": 0.76,
-                        "count": 21
+                        "prob": 1.0,
+                        "count": 16
                     },
                     "generator:output:electricity": {
                         "value": "3000 kW",
-                        "prob": 0.9,
-                        "count": 21
+                        "prob": 1.0,
+                        "count": 16
                     }
                 }
             },
@@ -241,22 +241,22 @@
                 }
             },
             "Nordex N149/5.X": {
-                "count": 374,
+                "count": 380,
                 "targets": {
                     "height": {
                         "value": "238",
-                        "prob": 0.45,
-                        "count": 180
+                        "prob": 0.44,
+                        "count": 186
                     },
                     "rotor:diameter": {
                         "value": "149",
                         "prob": 0.95,
-                        "count": 187
+                        "count": 193
                     },
                     "generator:output:electricity": {
                         "value": "5700 kW",
                         "prob": 0.96,
-                        "count": 372
+                        "count": 378
                     }
                 }
             },
@@ -265,12 +265,12 @@
                 "targets": {
                     "height": {
                         "value": "133",
-                        "prob": 0.29,
-                        "count": 56
+                        "prob": 0.3,
+                        "count": 57
                     },
                     "rotor:diameter": {
                         "value": "70",
-                        "prob": 0.63,
+                        "prob": 0.65,
                         "count": 62
                     },
                     "generator:output:electricity": {
@@ -281,22 +281,22 @@
                 }
             },
             "Enercon E-40/5.40": {
-                "count": 154,
+                "count": 152,
                 "targets": {
                     "height": {
                         "value": "85",
                         "prob": 0.77,
-                        "count": 79
+                        "count": 78
                     },
                     "rotor:diameter": {
                         "value": "40",
                         "prob": 1.0,
-                        "count": 103
+                        "count": 102
                     },
                     "generator:output:electricity": {
                         "value": "500 kW",
                         "prob": 0.99,
-                        "count": 153
+                        "count": 151
                     }
                 }
             },
@@ -351,32 +351,32 @@
                 }
             },
             "Enercon E-70 E4": {
-                "count": 714,
+                "count": 716,
                 "targets": {
                     "height": {
                         "value": "120",
                         "prob": 0.21,
-                        "count": 457
+                        "count": 459
                     },
                     "rotor:diameter": {
                         "value": "70",
                         "prob": 0.57,
-                        "count": 420
+                        "count": 422
                     },
                     "generator:output:electricity": {
                         "value": "2300 kW",
                         "prob": 0.64,
-                        "count": 644
+                        "count": 646
                     }
                 }
             },
             "Nordex N149": {
-                "count": 421,
+                "count": 416,
                 "targets": {
                     "height": {
                         "value": "220",
                         "prob": 0.38,
-                        "count": 300
+                        "count": 298
                     },
                     "rotor:diameter": {
                         "value": "149",
@@ -385,8 +385,8 @@
                     },
                     "generator:output:electricity": {
                         "value": "4500 kW",
-                        "prob": 0.34,
-                        "count": 402
+                        "prob": 0.35,
+                        "count": 399
                     }
                 }
             },
@@ -446,22 +446,22 @@
                 }
             },
             "Südwind S-77": {
-                "count": 34,
+                "count": 39,
                 "targets": {
                     "height": {
                         "value": "124",
                         "prob": 1.0,
-                        "count": 8
+                        "count": 19
                     },
                     "rotor:diameter": {
                         "value": "77",
                         "prob": 1.0,
-                        "count": 8
+                        "count": 19
                     },
                     "generator:output:electricity": {
                         "value": "1500 kW",
                         "prob": 1.0,
-                        "count": 15
+                        "count": 20
                     }
                 }
             },
@@ -741,7 +741,7 @@
                     "generator:output:electricity": {
                         "value": "2300 kW",
                         "prob": 0.8,
-                        "count": 733
+                        "count": 734
                     }
                 }
             },
@@ -856,42 +856,42 @@
                 }
             },
             "Enercon E-53": {
-                "count": 286,
+                "count": 288,
                 "targets": {
                     "height": {
                         "value": "86",
-                        "prob": 0.37,
-                        "count": 190
+                        "prob": 0.36,
+                        "count": 192
                     },
                     "rotor:diameter": {
                         "value": "53",
                         "prob": 0.99,
-                        "count": 193
+                        "count": 195
                     },
                     "generator:output:electricity": {
                         "value": "800 kW",
                         "prob": 1.0,
-                        "count": 274
+                        "count": 276
                     }
                 }
             },
             "Enercon E-101": {
-                "count": 605,
+                "count": 609,
                 "targets": {
                     "height": {
                         "value": "186",
-                        "prob": 0.25,
-                        "count": 216
+                        "prob": 0.26,
+                        "count": 219
                     },
                     "rotor:diameter": {
                         "value": "101",
                         "prob": 0.99,
-                        "count": 128
+                        "count": 132
                     },
                     "generator:output:electricity": {
                         "value": "3050 kW",
-                        "prob": 0.63,
-                        "count": 482
+                        "prob": 0.64,
+                        "count": 486
                     }
                 }
             },
@@ -916,12 +916,12 @@
                 }
             },
             "Nordex N27": {
-                "count": 16,
+                "count": 20,
                 "targets": {
                     "height": {
-                        "value": "54",
-                        "prob": 1.0,
-                        "count": 3
+                        "value": "36",
+                        "prob": 0.57,
+                        "count": 7
                     },
                     "rotor:diameter": {
                         "value": "27",
@@ -930,8 +930,8 @@
                     },
                     "generator:output:electricity": {
                         "value": "150 kW",
-                        "prob": 0.81,
-                        "count": 16
+                        "prob": 0.85,
+                        "count": 20
                     }
                 }
             },
@@ -1056,7 +1056,7 @@
                 }
             },
             "Vestas V80": {
-                "count": 565,
+                "count": 566,
                 "targets": {
                     "height": {
                         "value": "140",
@@ -1071,7 +1071,7 @@
                     "generator:output:electricity": {
                         "value": "2000 kW",
                         "prob": 0.73,
-                        "count": 562
+                        "count": 563
                     }
                 }
             },
@@ -1192,26 +1192,6 @@
                         "value": "3600 kW",
                         "prob": 0.87,
                         "count": 30
-                    }
-                }
-            },
-            "Vestas V80-2MW": {
-                "count": 26,
-                "targets": {
-                    "height": {
-                        "value": "135",
-                        "prob": 0.67,
-                        "count": 3
-                    },
-                    "rotor:diameter": {
-                        "value": "80",
-                        "prob": 1.0,
-                        "count": 2
-                    },
-                    "generator:output:electricity": {
-                        "value": "2000 kW",
-                        "prob": 1.0,
-                        "count": 26
                     }
                 }
             },
@@ -1591,12 +1571,12 @@
                 }
             },
             "Nordex N62": {
-                "count": 15,
+                "count": 14,
                 "targets": {
                     "height": {
                         "value": "69",
-                        "prob": 0.71,
-                        "count": 7
+                        "prob": 0.83,
+                        "count": 6
                     },
                     "rotor:diameter": {
                         "value": "62",
@@ -1606,7 +1586,7 @@
                     "generator:output:electricity": {
                         "value": "1300 kW",
                         "prob": 1.0,
-                        "count": 15
+                        "count": 14
                     }
                 }
             },
@@ -1631,22 +1611,22 @@
                 }
             },
             "Enercon E-82": {
-                "count": 825,
+                "count": 826,
                 "targets": {
                     "height": {
                         "value": "149",
                         "prob": 0.21,
-                        "count": 345
+                        "count": 346
                     },
                     "rotor:diameter": {
                         "value": "82",
                         "prob": 0.98,
-                        "count": 358
+                        "count": 359
                     },
                     "generator:output:electricity": {
                         "value": "2000 kW",
                         "prob": 0.54,
-                        "count": 672
+                        "count": 673
                     }
                 }
             },
@@ -1801,7 +1781,7 @@
                 }
             },
             "Vestas V112-3.0 MW": {
-                "count": 37,
+                "count": 35,
                 "targets": {
                     "height": {
                         "value": "119",
@@ -1814,9 +1794,9 @@
                         "count": 9
                     },
                     "generator:output:electricity": {
-                        "value": "3075 kW",
+                        "value": "3000 kW",
                         "prob": 0.51,
-                        "count": 37
+                        "count": 35
                     }
                 }
             },
@@ -1961,22 +1941,22 @@
                 }
             },
             "Enercon E-92/2.3MW": {
-                "count": 42,
+                "count": 41,
                 "targets": {
                     "height": {
                         "value": "184",
                         "prob": 0.98,
-                        "count": 42
+                        "count": 41
                     },
                     "rotor:diameter": {
                         "value": "92",
                         "prob": 1.0,
-                        "count": 42
+                        "count": 41
                     },
                     "generator:output:electricity": {
                         "value": "2350 kW",
                         "prob": 1.0,
-                        "count": 42
+                        "count": 41
                     }
                 }
             },
@@ -2371,7 +2351,7 @@
                     "generator:output:electricity": {
                         "value": "1500 kW",
                         "prob": 1.0,
-                        "count": 58
+                        "count": 56
                     }
                 }
             },
@@ -3306,22 +3286,22 @@
                 }
             },
             "Enercon E-138 EP3 E2": {
-                "count": 364,
+                "count": 366,
                 "targets": {
                     "height": {
                         "value": "160",
                         "prob": 0.29,
-                        "count": 157
+                        "count": 159
                     },
                     "rotor:diameter": {
                         "value": "138",
                         "prob": 0.99,
-                        "count": 110
+                        "count": 112
                     },
                     "generator:output:electricity": {
                         "value": "4200 kW",
                         "prob": 0.94,
-                        "count": 361
+                        "count": 363
                     }
                 }
             },
@@ -3481,22 +3461,22 @@
                 }
             },
             "Enercon E-101/3.0MW": {
-                "count": 123,
+                "count": 119,
                 "targets": {
                     "height": {
                         "value": "186",
-                        "prob": 0.71,
-                        "count": 123
+                        "prob": 0.7,
+                        "count": 119
                     },
                     "rotor:diameter": {
                         "value": "101",
                         "prob": 1.0,
-                        "count": 123
+                        "count": 119
                     },
                     "generator:output:electricity": {
                         "value": "3050 kW",
                         "prob": 1.0,
-                        "count": 123
+                        "count": 119
                     }
                 }
             },
@@ -4995,13 +4975,13 @@
                 "targets": {
                     "height": {
                         "value": "159",
-                        "prob": 0.47,
-                        "count": 60
+                        "prob": 0.45,
+                        "count": 62
                     },
                     "rotor:diameter": {
                         "value": "141",
                         "prob": 1.0,
-                        "count": 9
+                        "count": 11
                     },
                     "generator:output:electricity": {
                         "value": "4200 kW",
@@ -5111,22 +5091,22 @@
                 }
             },
             "Enercon E-92": {
-                "count": 536,
+                "count": 537,
                 "targets": {
                     "height": {
                         "value": "150",
                         "prob": 0.21,
-                        "count": 276
+                        "count": 277
                     },
                     "rotor:diameter": {
                         "value": "92",
                         "prob": 1.0,
-                        "count": 238
+                        "count": 239
                     },
                     "generator:output:electricity": {
                         "value": "2350 kW",
                         "prob": 0.76,
-                        "count": 492
+                        "count": 493
                     }
                 }
             },
@@ -6410,7 +6390,7 @@
                     },
                     "rotor:diameter": {
                         "value": "90",
-                        "prob": 0.96,
+                        "prob": 1.0,
                         "count": 51
                     },
                     "generator:output:electricity": {
@@ -6556,7 +6536,7 @@
                     "rotor:diameter": {
                         "value": "150",
                         "prob": 0.99,
-                        "count": 230
+                        "count": 232
                     },
                     "generator:output:electricity": {
                         "value": "4200 kW",
@@ -7206,7 +7186,7 @@
                 }
             },
             "Vestas V112-3.0": {
-                "count": 255,
+                "count": 257,
                 "targets": {
                     "height": {
                         "value": "185",
@@ -7221,7 +7201,7 @@
                     "generator:output:electricity": {
                         "value": "3000 kW",
                         "prob": 0.95,
-                        "count": 255
+                        "count": 257
                     }
                 }
             },
@@ -7346,22 +7326,22 @@
                 }
             },
             "Enercon E-138 EP3 E3": {
-                "count": 141,
+                "count": 145,
                 "targets": {
                     "height": {
                         "value": "229",
-                        "prob": 0.46,
-                        "count": 100
+                        "prob": 0.47,
+                        "count": 102
                     },
                     "rotor:diameter": {
                         "value": "138",
                         "prob": 0.99,
-                        "count": 100
+                        "count": 102
                     },
                     "generator:output:electricity": {
                         "value": "4260 kW",
                         "prob": 0.96,
-                        "count": 141
+                        "count": 145
                     }
                 }
             },
@@ -8285,13 +8265,13 @@
                 "targets": {
                     "height": {
                         "value": "246",
-                        "prob": 0.87,
-                        "count": 89
+                        "prob": 0.85,
+                        "count": 91
                     },
                     "rotor:diameter": {
                         "value": "163",
-                        "prob": 1.0,
-                        "count": 158
+                        "prob": 0.99,
+                        "count": 160
                     },
                     "generator:output:electricity": {
                         "value": "6800 kW",
@@ -9052,6 +9032,46 @@
                         "value": "3000 kW",
                         "prob": 1.0,
                         "count": 97
+                    }
+                }
+            },
+            "Vestas V150-5.6": {
+                "count": 103,
+                "targets": {
+                    "height": {
+                        "value": "241",
+                        "prob": 0.7,
+                        "count": 57
+                    },
+                    "rotor:diameter": {
+                        "value": "150",
+                        "prob": 1.0,
+                        "count": 57
+                    },
+                    "generator:output:electricity": {
+                        "value": "5600 kW",
+                        "prob": 0.97,
+                        "count": 103
+                    }
+                }
+            },
+            "Vestas V136-4.2": {
+                "count": 124,
+                "targets": {
+                    "height": {
+                        "value": "234",
+                        "prob": 0.27,
+                        "count": 11
+                    },
+                    "rotor:diameter": {
+                        "value": "136",
+                        "prob": 1.0,
+                        "count": 12
+                    },
+                    "generator:output:electricity": {
+                        "value": "4200 kW",
+                        "prob": 1.0,
+                        "count": 124
                     }
                 }
             },
@@ -10111,22 +10131,22 @@
                 }
             },
             "Nordex N175/6.X": {
-                "count": 100,
+                "count": 112,
                 "targets": {
                     "height": {
                         "value": "266",
                         "prob": 0.99,
-                        "count": 76
+                        "count": 83
                     },
                     "rotor:diameter": {
                         "value": "175",
                         "prob": 1.0,
-                        "count": 75
+                        "count": 82
                     },
                     "generator:output:electricity": {
                         "value": "6800 kW",
                         "prob": 0.96,
-                        "count": 100
+                        "count": 107
                     }
                 }
             },
@@ -11916,22 +11936,22 @@
                 }
             },
             "Vestas V150": {
-                "count": 763,
+                "count": 752,
                 "targets": {
                     "height": {
                         "value": "200",
-                        "prob": 0.27,
-                        "count": 450
+                        "prob": 0.26,
+                        "count": 457
                     },
                     "rotor:diameter": {
                         "value": "150",
                         "prob": 0.98,
-                        "count": 396
+                        "count": 403
                     },
                     "generator:output:electricity": {
                         "value": "4200 kW",
-                        "prob": 0.28,
-                        "count": 653
+                        "prob": 0.29,
+                        "count": 642
                     }
                 }
             },
@@ -11966,22 +11986,22 @@
                 }
             },
             "Nordex N133": {
-                "count": 139,
+                "count": 142,
                 "targets": {
                     "height": {
                         "value": "200",
-                        "prob": 0.42,
-                        "count": 45
+                        "prob": 0.4,
+                        "count": 48
                     },
                     "rotor:diameter": {
                         "value": "133",
                         "prob": 1.0,
-                        "count": 36
+                        "count": 39
                     },
                     "generator:output:electricity": {
                         "value": "4800 kW",
                         "prob": 1.0,
-                        "count": 119
+                        "count": 122
                     }
                 }
             },
@@ -12166,22 +12186,22 @@
                 }
             },
             "Vestas V150-4.2": {
-                "count": 945,
+                "count": 952,
                 "targets": {
                     "height": {
-                        "value": "241",
-                        "prob": 0.37,
-                        "count": 19
+                        "value": "198",
+                        "prob": 0.46,
+                        "count": 26
                     },
                     "rotor:diameter": {
                         "value": "116",
-                        "prob": 0.76,
-                        "count": 67
+                        "prob": 0.69,
+                        "count": 74
                     },
                     "generator:output:electricity": {
                         "value": "4200 kW",
                         "prob": 0.96,
-                        "count": 945
+                        "count": 952
                     }
                 }
             },
@@ -12835,6 +12855,26 @@
                     }
                 }
             },
+            "Nordex N163/6.X": {
+                "count": 289,
+                "targets": {
+                    "height": {
+                        "value": "246",
+                        "prob": 0.91,
+                        "count": 159
+                    },
+                    "rotor:diameter": {
+                        "value": "163",
+                        "prob": 1.0,
+                        "count": 159
+                    },
+                    "generator:output:electricity": {
+                        "value": "7000 kW",
+                        "prob": 0.5,
+                        "count": 287
+                    }
+                }
+            },
             "Vestas V150/4000-4200": {
                 "count": 27,
                 "targets": {
@@ -12842,26 +12882,6 @@
                         "value": "4000 kW",
                         "prob": 1.0,
                         "count": 27
-                    }
-                }
-            },
-            "Vestas V136-4.2": {
-                "count": 121,
-                "targets": {
-                    "height": {
-                        "value": "150",
-                        "prob": 0.38,
-                        "count": 8
-                    },
-                    "rotor:diameter": {
-                        "value": "136",
-                        "prob": 1.0,
-                        "count": 9
-                    },
-                    "generator:output:electricity": {
-                        "value": "4200 kW",
-                        "prob": 1.0,
-                        "count": 121
                     }
                 }
             },
@@ -13241,7 +13261,7 @@
                 }
             },
             "Vestas V162-5.6": {
-                "count": 130,
+                "count": 129,
                 "targets": {
                     "height": {
                         "value": "229",
@@ -13256,7 +13276,7 @@
                     "generator:output:electricity": {
                         "value": "5600 kW",
                         "prob": 0.99,
-                        "count": 130
+                        "count": 129
                     }
                 }
             },
@@ -13415,26 +13435,6 @@
                     }
                 }
             },
-            "Nordex N163/6.X": {
-                "count": 270,
-                "targets": {
-                    "height": {
-                        "value": "246",
-                        "prob": 0.91,
-                        "count": 136
-                    },
-                    "rotor:diameter": {
-                        "value": "163",
-                        "prob": 1.0,
-                        "count": 136
-                    },
-                    "generator:output:electricity": {
-                        "value": "6800 kW",
-                        "prob": 0.5,
-                        "count": 268
-                    }
-                }
-            },
             "General Electrics Cypress 6.0-164 onshore": {
                 "count": 15,
                 "targets": {
@@ -13456,22 +13456,22 @@
                 }
             },
             "Vestas V162-6.2": {
-                "count": 183,
+                "count": 195,
                 "targets": {
                     "height": {
                         "value": "250",
-                        "prob": 0.41,
-                        "count": 107
+                        "prob": 0.43,
+                        "count": 110
                     },
                     "rotor:diameter": {
                         "value": "162",
                         "prob": 1.0,
-                        "count": 112
+                        "count": 115
                     },
                     "generator:output:electricity": {
                         "value": "6200 kW",
                         "prob": 0.99,
-                        "count": 180
+                        "count": 186
                     }
                 }
             },
@@ -13692,26 +13692,6 @@
                         "value": "3000 kW",
                         "prob": 1.0,
                         "count": 12
-                    }
-                }
-            },
-            "Vestas V150-5.6": {
-                "count": 79,
-                "targets": {
-                    "height": {
-                        "value": "241",
-                        "prob": 0.64,
-                        "count": 33
-                    },
-                    "rotor:diameter": {
-                        "value": "150",
-                        "prob": 1.0,
-                        "count": 33
-                    },
-                    "generator:output:electricity": {
-                        "value": "5600 kW",
-                        "prob": 0.96,
-                        "count": 79
                     }
                 }
             },
@@ -14096,22 +14076,22 @@
                 }
             },
             "Vestas V150-6.0": {
-                "count": 135,
+                "count": 137,
                 "targets": {
                     "height": {
                         "value": "185",
-                        "prob": 0.38,
-                        "count": 56
+                        "prob": 0.36,
+                        "count": 58
                     },
                     "rotor:diameter": {
                         "value": "150",
                         "prob": 1.0,
-                        "count": 35
+                        "count": 37
                     },
                     "generator:output:electricity": {
                         "value": "6000 kW",
                         "prob": 1.0,
-                        "count": 134
+                        "count": 136
                     }
                 }
             },
@@ -14226,22 +14206,22 @@
                 }
             },
             "Vestas V162-6.0": {
-                "count": 189,
+                "count": 198,
                 "targets": {
                     "height": {
                         "value": "200",
-                        "prob": 0.81,
-                        "count": 84
+                        "prob": 0.73,
+                        "count": 93
                     },
                     "rotor:diameter": {
                         "value": "162",
                         "prob": 1.0,
-                        "count": 84
+                        "count": 93
                     },
                     "generator:output:electricity": {
                         "value": "6000 kW",
                         "prob": 1.0,
-                        "count": 187
+                        "count": 196
                     }
                 }
             },
@@ -14991,7 +14971,7 @@
                 }
             },
             "Vestas V236-15.0": {
-                "count": 165,
+                "count": 217,
                 "targets": {
                     "rotor:diameter": {
                         "value": "236",
@@ -15001,7 +14981,7 @@
                     "generator:output:electricity": {
                         "value": "15000 kW",
                         "prob": 1.0,
-                        "count": 165
+                        "count": 217
                     }
                 }
             },
@@ -15026,22 +15006,22 @@
                 }
             },
             "Enercon E-160 EP5 E3 R1": {
-                "count": 143,
+                "count": 156,
                 "targets": {
                     "height": {
                         "value": "246",
                         "prob": 0.52,
-                        "count": 98
+                        "count": 99
                     },
                     "rotor:diameter": {
                         "value": "160",
                         "prob": 0.98,
-                        "count": 87
+                        "count": 88
                     },
                     "generator:output:electricity": {
                         "value": "5560 kW",
                         "prob": 0.95,
-                        "count": 130
+                        "count": 143
                     }
                 }
             },
@@ -15081,22 +15061,22 @@
                 }
             },
             "Enercon E-175 EP5 E2": {
-                "count": 78,
+                "count": 136,
                 "targets": {
                     "height": {
                         "value": "250",
-                        "prob": 0.88,
-                        "count": 57
+                        "prob": 0.91,
+                        "count": 77
                     },
                     "rotor:diameter": {
                         "value": "175",
                         "prob": 1.0,
-                        "count": 52
+                        "count": 72
                     },
                     "generator:output:electricity": {
                         "value": "7000 kW",
                         "prob": 1.0,
-                        "count": 63
+                        "count": 85
                     }
                 }
             },
@@ -15136,42 +15116,42 @@
                 }
             },
             "Enercon E-175 EP5": {
-                "count": 104,
+                "count": 118,
                 "targets": {
                     "height": {
                         "value": "250",
                         "prob": 1.0,
-                        "count": 34
+                        "count": 46
                     },
                     "rotor:diameter": {
                         "value": "175",
                         "prob": 1.0,
-                        "count": 34
+                        "count": 46
                     },
                     "generator:output:electricity": {
                         "value": "6000 kW",
-                        "prob": 0.9,
-                        "count": 96
+                        "prob": 0.8,
+                        "count": 110
                     }
                 }
             },
             "Vestas V172-7.2": {
-                "count": 91,
+                "count": 137,
                 "targets": {
                     "height": {
                         "value": "261",
-                        "prob": 0.96,
-                        "count": 47
+                        "prob": 0.81,
+                        "count": 64
                     },
                     "rotor:diameter": {
                         "value": "172",
                         "prob": 1.0,
-                        "count": 47
+                        "count": 64
                     },
                     "generator:output:electricity": {
                         "value": "7200 kW",
                         "prob": 1.0,
-                        "count": 91
+                        "count": 122
                     }
                 }
             },
@@ -15246,22 +15226,22 @@
                 }
             },
             "Enercon E-175 EP5 E1": {
-                "count": 52,
+                "count": 60,
                 "targets": {
                     "height": {
                         "value": "250",
                         "prob": 1.0,
-                        "count": 38
+                        "count": 42
                     },
                     "rotor:diameter": {
                         "value": "175",
                         "prob": 1.0,
-                        "count": 40
+                        "count": 44
                     },
                     "generator:output:electricity": {
                         "value": "6000 kW",
-                        "prob": 0.96,
-                        "count": 49
+                        "prob": 0.91,
+                        "count": 53
                     }
                 }
             },
@@ -15376,22 +15356,22 @@
                 }
             },
             "Vestas V162-7.2": {
-                "count": 81,
+                "count": 86,
                 "targets": {
                     "height": {
                         "value": "250",
-                        "prob": 1.0,
-                        "count": 22
+                        "prob": 0.88,
+                        "count": 25
                     },
                     "rotor:diameter": {
                         "value": "162",
                         "prob": 1.0,
-                        "count": 22
+                        "count": 25
                     },
                     "generator:output:electricity": {
                         "value": "7200 kW",
                         "prob": 1.0,
-                        "count": 81
+                        "count": 86
                     }
                 }
             },
@@ -15553,17 +15533,17 @@
         },
         "generator:output:electricity": {
             "800": {
-                "count": 1422,
+                "count": 1424,
                 "targets": {
                     "height": {
                         "value": "100",
                         "prob": 0.35,
-                        "count": 666
+                        "count": 668
                     },
                     "rotor:diameter": {
                         "value": "53",
                         "prob": 0.43,
-                        "count": 776
+                        "count": 778
                     }
                 }
             },
@@ -15573,67 +15553,67 @@
                     "height": {
                         "value": "87",
                         "prob": 0.11,
-                        "count": 985
+                        "count": 987
                     },
                     "rotor:diameter": {
                         "value": "44",
                         "prob": 0.44,
-                        "count": 1204
+                        "count": 1206
                     }
                 }
             },
             "660": {
-                "count": 3797,
+                "count": 3794,
                 "targets": {
                     "height": {
                         "value": "50",
-                        "prob": 0.26,
-                        "count": 508
+                        "prob": 0.25,
+                        "count": 518
                     },
                     "rotor:diameter": {
                         "value": "47",
                         "prob": 0.85,
-                        "count": 1250
+                        "count": 1260
                     }
                 }
             },
             "2000": {
-                "count": 26162,
+                "count": 26145,
                 "targets": {
                     "height": {
                         "value": "150",
                         "prob": 0.21,
-                        "count": 6829
+                        "count": 6828
                     },
                     "rotor:diameter": {
                         "value": "90",
                         "prob": 0.26,
-                        "count": 8410
+                        "count": 8409
                     }
                 }
             },
             "1500": {
-                "count": 17593,
+                "count": 17595,
                 "targets": {
                     "height": {
                         "value": "80",
                         "prob": 0.25,
-                        "count": 2336
+                        "count": 2346
                     },
                     "rotor:diameter": {
                         "value": "77",
                         "prob": 0.71,
-                        "count": 3669
+                        "count": 3680
                     }
                 }
             },
             "1300": {
-                "count": 1104,
+                "count": 1103,
                 "targets": {
                     "height": {
                         "value": "99",
                         "prob": 0.33,
-                        "count": 231
+                        "count": 230
                     },
                     "rotor:diameter": {
                         "value": "62",
@@ -15643,17 +15623,17 @@
                 }
             },
             "3000": {
-                "count": 8477,
+                "count": 8474,
                 "targets": {
                     "height": {
                         "value": "150",
                         "prob": 0.16,
-                        "count": 2917
+                        "count": 2914
                     },
                     "rotor:diameter": {
                         "value": "90",
                         "prob": 0.15,
-                        "count": 2749
+                        "count": 2746
                     }
                 }
             },
@@ -15678,7 +15658,7 @@
                     "height": {
                         "value": "125",
                         "prob": 0.2,
-                        "count": 791
+                        "count": 792
                     },
                     "rotor:diameter": {
                         "value": "100",
@@ -15688,42 +15668,42 @@
                 }
             },
             "2300": {
-                "count": 11977,
+                "count": 11979,
                 "targets": {
                     "rotor:diameter": {
                         "value": "82",
                         "prob": 0.26,
-                        "count": 3778
+                        "count": 3783
                     }
                 }
             },
             "750": {
-                "count": 1416,
+                "count": 1417,
                 "targets": {
                     "height": {
                         "value": "69",
                         "prob": 0.33,
-                        "count": 385
+                        "count": 386
                     },
                     "rotor:diameter": {
                         "value": "48",
-                        "prob": 0.76,
-                        "count": 582
+                        "prob": 0.75,
+                        "count": 583
                     }
                 }
             },
             "500": {
-                "count": 954,
+                "count": 952,
                 "targets": {
                     "height": {
                         "value": "85",
                         "prob": 0.34,
-                        "count": 335
+                        "count": 332
                     },
                     "rotor:diameter": {
                         "value": "40",
                         "prob": 0.59,
-                        "count": 352
+                        "count": 349
                     }
                 }
             },
@@ -15733,7 +15713,7 @@
                     "height": {
                         "value": "186",
                         "prob": 0.32,
-                        "count": 318
+                        "count": 317
                     },
                     "rotor:diameter": {
                         "value": "101",
@@ -15773,17 +15753,17 @@
                 }
             },
             "5700": {
-                "count": 936,
+                "count": 939,
                 "targets": {
                     "height": {
                         "value": "200",
                         "prob": 0.33,
-                        "count": 556
+                        "count": 562
                     },
                     "rotor:diameter": {
                         "value": "149",
-                        "prob": 0.42,
-                        "count": 555
+                        "prob": 0.43,
+                        "count": 561
                     }
                 }
             },
@@ -15878,12 +15858,12 @@
                 }
             },
             "150": {
-                "count": 139,
+                "count": 142,
                 "targets": {
                     "height": {
                         "value": "42",
-                        "prob": 0.29,
-                        "count": 70
+                        "prob": 0.27,
+                        "count": 73
                     },
                     "rotor:diameter": {
                         "value": "27",
@@ -15923,17 +15903,17 @@
                 }
             },
             "4200": {
-                "count": 4146,
+                "count": 4158,
                 "targets": {
                     "height": {
                         "value": "150",
-                        "prob": 0.14,
-                        "count": 1773
+                        "prob": 0.13,
+                        "count": 1787
                     },
                     "rotor:diameter": {
                         "value": "150",
                         "prob": 0.32,
-                        "count": 1171
+                        "count": 1187
                     }
                 }
             },
@@ -16178,17 +16158,17 @@
                 }
             },
             "6000": {
-                "count": 1523,
+                "count": 1533,
                 "targets": {
                     "height": {
                         "value": "250",
-                        "prob": 0.19,
-                        "count": 542
+                        "prob": 0.2,
+                        "count": 552
                     },
                     "rotor:diameter": {
                         "value": "154",
-                        "prob": 0.34,
-                        "count": 652
+                        "prob": 0.33,
+                        "count": 663
                     }
                 }
             },
@@ -16467,21 +16447,6 @@
                     }
                 }
             },
-            "20": {
-                "count": 28,
-                "targets": {
-                    "height": {
-                        "value": "26",
-                        "prob": 0.22,
-                        "count": 9
-                    },
-                    "rotor:diameter": {
-                        "value": "14",
-                        "prob": 0.5,
-                        "count": 6
-                    }
-                }
-            },
             "3075": {
                 "count": 367,
                 "targets": {
@@ -16543,17 +16508,17 @@
                 }
             },
             "5560": {
-                "count": 515,
+                "count": 528,
                 "targets": {
                     "height": {
                         "value": "246",
-                        "prob": 0.48,
-                        "count": 301
+                        "prob": 0.47,
+                        "count": 302
                     },
                     "rotor:diameter": {
                         "value": "160",
                         "prob": 0.93,
-                        "count": 294
+                        "count": 295
                     }
                 }
             },
@@ -16762,18 +16727,33 @@
                     }
                 }
             },
+            "20": {
+                "count": 27,
+                "targets": {
+                    "height": {
+                        "value": "26",
+                        "prob": 0.25,
+                        "count": 8
+                    },
+                    "rotor:diameter": {
+                        "value": "14",
+                        "prob": 0.5,
+                        "count": 6
+                    }
+                }
+            },
             "7000": {
-                "count": 993,
+                "count": 1027,
                 "targets": {
                     "height": {
                         "value": "246",
-                        "prob": 0.67,
-                        "count": 166
+                        "prob": 0.62,
+                        "count": 202
                     },
                     "rotor:diameter": {
                         "value": "163",
                         "prob": 0.43,
-                        "count": 273
+                        "count": 309
                     }
                 }
             },
@@ -16858,17 +16838,17 @@
                 }
             },
             "4260": {
-                "count": 177,
+                "count": 181,
                 "targets": {
                     "height": {
                         "value": "229",
-                        "prob": 0.52,
-                        "count": 116
+                        "prob": 0.53,
+                        "count": 118
                     },
                     "rotor:diameter": {
                         "value": "138",
                         "prob": 0.99,
-                        "count": 116
+                        "count": 118
                     }
                 }
             },
@@ -16913,17 +16893,17 @@
                 }
             },
             "6800": {
-                "count": 448,
+                "count": 455,
                 "targets": {
                     "height": {
                         "value": "266",
-                        "prob": 0.46,
-                        "count": 270
+                        "prob": 0.45,
+                        "count": 277
                     },
                     "rotor:diameter": {
                         "value": "163",
-                        "prob": 0.56,
-                        "count": 293
+                        "prob": 0.57,
+                        "count": 300
                     }
                 }
             },
@@ -16978,32 +16958,32 @@
                 }
             },
             "5600": {
-                "count": 517,
+                "count": 518,
                 "targets": {
                     "height": {
                         "value": "200",
-                        "prob": 0.29,
-                        "count": 253
+                        "prob": 0.27,
+                        "count": 274
                     },
                     "rotor:diameter": {
                         "value": "162",
-                        "prob": 0.55,
-                        "count": 246
+                        "prob": 0.51,
+                        "count": 267
                     }
                 }
             },
             "6200": {
-                "count": 938,
+                "count": 956,
                 "targets": {
                     "height": {
                         "value": "200",
                         "prob": 0.32,
-                        "count": 390
+                        "count": 393
                     },
                     "rotor:diameter": {
                         "value": "162",
                         "prob": 0.86,
-                        "count": 269
+                        "count": 272
                     }
                 }
             },
@@ -17153,17 +17133,17 @@
                 }
             },
             "7200": {
-                "count": 335,
+                "count": 371,
                 "targets": {
                     "height": {
                         "value": "261",
-                        "prob": 0.52,
-                        "count": 185
+                        "prob": 0.51,
+                        "count": 205
                     },
                     "rotor:diameter": {
                         "value": "172",
-                        "prob": 0.55,
-                        "count": 185
+                        "prob": 0.58,
+                        "count": 205
                     }
                 }
             },
@@ -17253,17 +17233,17 @@
                 }
             },
             "4800": {
-                "count": 956,
+                "count": 959,
                 "targets": {
                     "height": {
                         "value": "182",
                         "prob": 0.3,
-                        "count": 422
+                        "count": 425
                     },
                     "rotor:diameter": {
                         "value": "149",
                         "prob": 0.62,
-                        "count": 376
+                        "count": 379
                     }
                 }
             },
@@ -17428,7 +17408,7 @@
                 }
             },
             "15000": {
-                "count": 665,
+                "count": 717,
                 "targets": {
                     "height": {
                         "value": "278",
@@ -17747,13 +17727,13 @@
                 "targets": {
                     "height": {
                         "value": "200",
-                        "prob": 0.65,
-                        "count": 26
+                        "prob": 0.61,
+                        "count": 28
                     },
                     "rotor:diameter": {
                         "value": "163",
-                        "prob": 0.84,
-                        "count": 64
+                        "prob": 0.82,
+                        "count": 66
                     }
                 }
             },
@@ -17778,17 +17758,17 @@
                 }
             },
             "6300": {
-                "count": 37,
+                "count": 52,
                 "targets": {
                     "height": {
                         "value": "250",
                         "prob": 1.0,
-                        "count": 3
+                        "count": 16
                     },
                     "rotor:diameter": {
                         "value": "175",
                         "prob": 1.0,
-                        "count": 3
+                        "count": 16
                     }
                 }
             },
