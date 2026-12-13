@@ -321,9 +321,9 @@ node[traffic_calming=table] {
 }
 
 /* Artwork */
-node[tourism=artwork][artwork_type=statue], 
-node[tourism=artwork][artwork_type=sculpture],
-node[tourism=artwork][artwork_type=installation] {
+*[tourism=artwork][artwork_type=statue], 
+*[tourism=artwork][artwork_type=sculpture],
+*[tourism=artwork][artwork_type=installation] {
     model: "/models/sculpture_abstract_spiral.obj";
     rotatable: true;
     scalable: true;
