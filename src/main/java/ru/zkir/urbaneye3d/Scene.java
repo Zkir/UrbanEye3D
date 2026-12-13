@@ -776,14 +776,15 @@ public class Scene {
     private static final double ROOF_CANOPY_COLUMN_SIZE = 0.4;
 
     /**
-     * A building is a canopy (a roof on columns, not a solid volume) if it is tagged building=roof,
-     * or building=yes together with wall=no. An explicit wall=yes always wins and keeps the building solid.
+     * A building is a canopy (a roof on columns, not a solid volume) if it is tagged building=roof
+     * or building=carport, or building=yes together with wall=no.
+     * An explicit wall=yes always wins and keeps the building solid.
      */
     private static boolean isRoofCanopy(OsmPrimitive primitive) {
         if (primitive.hasTag("wall", "yes")) {
             return false; //an explicit wall=yes keeps the building a solid volume
         }
-        return primitive.hasTag("building", "roof") ||
+        return primitive.hasTag("building", "roof") || primitive.hasTag("building", "carport") ||
                 (primitive.hasTag("building", "yes") && primitive.hasTag("wall", "no"));
     }
 
@@ -798,6 +799,10 @@ public class Scene {
         Map<String, String> roofTags = new HashMap<>(tags);
         roofTags.remove("building");
         roofTags.put("building:part", "roof");
+        //a carport is a storey under a roof, so without explicit height tags it is one level high
+        if (primitive.hasTag("building", "carport")) {
+            roofTags.putIfAbsent("building:levels", "1");
+        }
 
         //the recipe of the roof gives us the height its underside rests at
         BuildingRecipe roof = RenderableElement.createBuildingOrPartRecipe(primitive, origin, contour, roofTags, null);

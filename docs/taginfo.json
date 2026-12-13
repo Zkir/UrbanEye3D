@@ -1,6 +1,6 @@
 {
   "data_format" : 1,
-  "data_updated" : "20261213T174036Z",
+  "data_updated" : "20261213T174945Z",
   "project" : {
     "name" : "Urban Eye 3D",
     "description" : "JOSM plugin for 3D visualization of buildings",
@@ -297,6 +297,10 @@
     "key" : "building:part",
     "value" : "steps",
     "description" : "Produces steps-shaped structure or a flight of stairs. Should be used together with roof:shape=skillion"
+  }, {
+    "key" : "building",
+    "value" : "carport",
+    "description" : "Same as building=roof, but one level high when no height tags are given."
   }, {
     "key" : "building",
     "value" : "no",

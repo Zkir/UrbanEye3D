@@ -195,6 +195,7 @@ public class TagInfoGeneratorTest {
         TAG_DESCRIPTIONS.put("wall=no", "Alternative for building=roof or building:part=roof. In case of building:part=yes + wall=no walls are not generated and roof floats");
 
         TAG_DESCRIPTIONS.put("building=roof", "Supposed to be a canopy. If no building parts are present, it is rendered as a roof plus columns at the corners of the outline." );
+        TAG_DESCRIPTIONS.put("building=carport", "Same as building=roof, but one level high when no height tags are given." );
         TAG_DESCRIPTIONS.put("building:part=roof", "Produces a floating roof without walls. Could be used to model canopies, awnings, or visors." );
         TAG_DESCRIPTIONS.put("building:part=steps", "Produces steps-shaped structure or a flight of stairs. Should be used together with roof:shape=skillion" );
 
