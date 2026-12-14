@@ -1,6 +1,6 @@
 {
   "data_format" : 1,
-  "data_updated" : "20261213T174945Z",
+  "data_updated" : "20261214T214340Z",
   "project" : {
     "name" : "Urban Eye 3D",
     "description" : "JOSM plugin for 3D visualization of buildings",
@@ -512,10 +512,6 @@
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "historic",
-    "value" : "castle_walls",
-    "description" : "Used for 2D ground plane rendering"
-  }, {
-    "key" : "historic",
     "value" : "citywalls",
     "description" : "Used for 2D ground plane rendering"
   }, {
@@ -595,10 +591,6 @@
   }, {
     "key" : "landuse",
     "value" : "farmyard",
-    "description" : "Used for 2D ground plane rendering"
-  }, {
-    "key" : "landuse",
-    "value" : "field",
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "landuse",
@@ -903,10 +895,6 @@
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "natural",
-    "value" : "field",
-    "description" : "Used for 2D ground plane rendering"
-  }, {
-    "key" : "natural",
     "value" : "glacier",
     "description" : "Used for 2D ground plane rendering"
   }, {
@@ -1070,14 +1058,6 @@
   }, {
     "key" : "railway",
     "value" : "rail",
-    "description" : "Used for 2D ground plane rendering"
-  }, {
-    "key" : "railway",
-    "value" : "siding",
-    "description" : "Used for 2D ground plane rendering"
-  }, {
-    "key" : "railway",
-    "value" : "spur",
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "railway",
