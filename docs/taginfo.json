@@ -1,6 +1,6 @@
 {
   "data_format" : 1,
-  "data_updated" : "20261214T214340Z",
+  "data_updated" : "20261215T161916Z",
   "project" : {
     "name" : "Urban Eye 3D",
     "description" : "JOSM plugin for 3D visualization of buildings",
@@ -924,7 +924,7 @@
   }, {
     "key" : "natural",
     "value" : "scrub",
-    "description" : "Used for 2D ground plane rendering"
+    "description" : "An area of low, woody vegetation. Automatically populated with 3D bush objects based on the forest density setting."
   }, {
     "key" : "natural",
     "value" : "shrub",

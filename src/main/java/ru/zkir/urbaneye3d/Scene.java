@@ -24,6 +24,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static ru.zkir.urbaneye3d.RenderableElement.isPrimitiveUnderground;
+import static ru.zkir.urbaneye3d.UrbanEye3dPlugin.DEFAULT_SHRUB_HEIGHT;
 import static ru.zkir.urbaneye3d.UrbanEye3dPlugin.DEFAULT_TREE_HEIGHT;
 import static ru.zkir.urbaneye3d.utils.OsmDataWasher.getTagD;
 
@@ -633,21 +634,29 @@ public class Scene {
         }
 
         /*
-         * Forests
+         * Forests and scrub
          */
         int forestDensitySetting = Config.getPref().getInt("urbaneye3d.forest-density", 50);
         if (forestDensitySetting > 0) {
             double densityRatio = forestDensitySetting / 100.0;
-            // The user requested R = DEFAULT_TREE_HEIGHT / 3.0 at full density.
-            // We scale R inversely with the square root of density to maintain uniform coverage.
-            double minDist = (DEFAULT_TREE_HEIGHT / 3.0) / Math.sqrt(densityRatio);
 
             for (OsmPrimitive primitive : dataSet.allPrimitives()) {
                 if (primitive instanceof Node || !isPrimitiveComplete(primitive)) {
                     continue;
                 }
 
-                if (primitive.hasTag("natural", "wood") || primitive.hasTag("landuse", "forest")) {
+                boolean isScrub = primitive.hasTag("natural", "scrub");
+
+                if (isScrub || primitive.hasTag("natural", "wood") || primitive.hasTag("landuse", "forest")) {
+                    // Trees and bushes differ in size by a factor of six, so the spacing between the
+                    // generated objects must depend on the object size, not on a single tree constant.
+                    // The user requested R = DEFAULT_TREE_HEIGHT / 3.0 at full density for trees;
+                    // bushes are packed at about their own width.
+                    // We scale R inversely with the square root of density to maintain uniform coverage.
+                    double minDist = isScrub
+                            ? DEFAULT_SHRUB_HEIGHT / Math.sqrt(densityRatio)
+                            : (DEFAULT_TREE_HEIGHT / 3.0) / Math.sqrt(densityRatio);
+
                     Contour forestContour = new Contour(primitive);
                     LatLon center = primitive.getBBox().getCenter();
                     forestContour.toLocalCoords(center);
@@ -674,16 +683,18 @@ public class Scene {
                         for (Point2D p : treePoints) {
                             LatLon treeOrigin = FlatEarth.fromLocalCoords(p.x, p.y, center);
 
-                            // Randomize height slightly
-                            double baseHeight = DEFAULT_TREE_HEIGHT * (0.75 + random.nextDouble() / 2); //50% variance
+                            // Randomize height slightly (bushes keep the nominal shrub height)
+                            double baseHeight = isScrub
+                                    ? DEFAULT_SHRUB_HEIGHT
+                                    : DEFAULT_TREE_HEIGHT * (0.75 + random.nextDouble() / 2); //50% variance
 
-                            // Synthetic tags for the individual tree
+                            // Synthetic tags for the individual tree or bush
                             Map<String, String> treeTags = new HashMap<>(primitive.getInterestingTags());
-                            treeTags.put("natural", "tree");
+                            treeTags.put("natural", isScrub ? "shrub" : "tree");
                             treeTags.remove("landuse"); // prevent wood/forest from inflating scores
 
                             // Handle mixed forest
-                            if ("mixed".equals(treeTags.get("leaf_type"))) {
+                            if (!isScrub && "mixed".equals(treeTags.get("leaf_type"))) {
                                 if (random.nextBoolean()) {
                                     treeTags.put("leaf_type", "broadleaved");
                                 } else {
@@ -692,11 +703,14 @@ public class Scene {
                                 //treeTags.remove("leaf_type");
                             }
                             Node dummyNode = new Node();
-                            if (!treeTags.containsKey("leaf_type")) {
+                            // Leaf type makes no sense for a shrub: the bush model is chosen by natural=shrub
+                            if (!isScrub && !treeTags.containsKey("leaf_type")) {
                                 treeTags = TreeSpeciesDatabase.getInstance().enrichTags(treeTags, center, new Random(dummyNode.getId()));
                             }
 
-                            treeTags.put("height", String.valueOf(baseHeight));
+                            if (!isScrub) {
+                                treeTags.put("height", String.valueOf(baseHeight));
+                            }
 
                             // Query AssetConfig to determine the correct texture based on enriched tags
 
@@ -710,7 +724,8 @@ public class Scene {
                                 continue;// we cannot generate tree without texture.
                             }
 
-                            double width = baseHeight * 0.9;
+                            // A bush billboard is as wide as it is tall, see the node[natural=shrub] rule
+                            double width = isScrub ? baseHeight : baseHeight * 0.9;
                             var mesh =  RenderableElement.createBillboard(texturePath, width, baseHeight);
                             RenderableElement element = RenderableElement.createFromModel(primitive, treeOrigin, mesh, 0 ,0);
                             if (element != null) {

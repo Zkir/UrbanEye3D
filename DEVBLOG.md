@@ -9,6 +9,9 @@
   belongs to: on a densely mapped or heavily segmented barrier the gate is narrowed to fit, while its
   height stays as before. The gap cut in the fence matches the narrowed gate, so no wall fragment is
   left growing through the gate leaves.
+* Scrub is scrub now: areas tagged `natural=scrub` are filled with 3D bushes instead of staying flat.
+  Like forests, they follow the "Forest density" setting, but the bushes are placed closer to each
+  other, because a bush is much smaller than a tree.
 
 ## Dec 12, 2026
 

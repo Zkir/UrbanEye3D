@@ -363,6 +363,7 @@ The plugin renders some natural features to provide more context to the 3D scene
 
 -   Areas tagged with `natural=wood` or `landuse=forest` are automatically populated with 3D tree models.
 -   **Density Control:** The density of trees can be adjusted in the plugin preferences using the "Forest density" slider.
+-   Areas tagged with `natural=scrub` are populated the same way, but with **bushes** instead of trees. Bushes are placed closer to each other because they are much smaller; the same "Forest density" slider controls them.
 
 
 

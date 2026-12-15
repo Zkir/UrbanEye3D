@@ -206,13 +206,13 @@ area|z10-13[natural=scrub] {
 }
 
 area|z14-[natural=scrub] {
-    fill-image: "mapcss-styles/symbols/scrub.png";
+    fill-color: #b5e3b5;
 }
 
 /*let's consider natural=shrubbery to be a synonym of natural=scrub for now */
 area|z14-[natural=shrubbery] {
-    fill-image: "mapcss-styles/symbols/scrub.png";
-    /*fill-color: #90e090; */
+    /* fill-image: "mapcss-styles/symbols/scrub.png"; */
+    fill-color: #b5e3b5;
 }
 
 area|z10-[natural=grassland] {
