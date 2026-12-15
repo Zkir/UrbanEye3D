@@ -438,6 +438,7 @@ public class Scene {
 
                 // Check if rotation is allowed or automatic orientation is requested
                 Double direction = null;
+                Double spanLimit = null;
                 Double translationZ = OsmDataWasher.getTagD("min_height", nodeEnriched, 0);
                 if (isRotatable) { //rotatable means that direction tag is defined for this object
                     if (node.hasKey("direction")) {
@@ -480,6 +481,10 @@ public class Scene {
                         if (direction != null) {
                             // Model is perpendicular to its local Y axis, so we add 90 to align along the barrier
                             direction = (direction + 90.0) % 360.0;
+                            // A gate is a part of the barrier, so it must not stick out past the
+                            // neighbouring nodes of that barrier way. Only its width is limited,
+                            // the height of the model is kept as is.
+                            spanLimit = maximumSpanAlongParentBarrier((Node) node);
                         } else {
                             // If no barrier found, fall back to road-based orientation (perpendicular to the road)
                             direction = calculateOrientationByParent((Node)node, way -> way.hasKey("highway") && !NON_ROAD_FOR_ORIENTATION.contains(way.get("highway")), false);
@@ -500,8 +505,22 @@ public class Scene {
                     }
                 }
 
+                // Width of a point gate is limited by the barrier way it belongs to.
+                // The model spans its local X axis, so it is squeezed along X only, keeping the height.
+                if (spanLimit != null) {
+                    double modelWidth = mesh.getMaxBounds().x - mesh.getMinBounds().x;
+                    if (modelWidth > spanLimit && modelWidth > 1e-6) {
+                        if (instanceMesh == mesh) {
+                            instanceMesh = mesh.clone();
+                        }
+                        instanceMesh.scale(spanLimit / modelWidth, 1.0, 1.0);
+                    }
+                }
+
                 if (direction != null && direction != 0.0) {
-                    instanceMesh = mesh.clone();
+                    if (instanceMesh == mesh) {
+                        instanceMesh = mesh.clone();
+                    }
                     instanceMesh.rotate(-direction);
                 } else {
                     direction = 0.0;
@@ -996,6 +1015,44 @@ public class Scene {
             }
         }
         return neighbors;
+    }
+
+    /**
+     * Largest width a point barrier (gate) may occupy along the parent barrier way without
+     * sticking out past the neighbouring nodes of that way.
+     * Only barrier ways are considered, roads are ignored on purpose: a gate is a part of a
+     * fence/wall, and it is the fence that must not be cut into pieces by an oversized gate.
+     * Returns null when the node has no barrier way parent.
+     */
+    private Double maximumSpanAlongParentBarrier(Node node) {
+        LatLon nodeCoor = node.getCoor();
+        double nearestNeighborDistance = Double.POSITIVE_INFINITY;
+
+        for (Way way : node.getParentWays()) {
+            if (!way.hasKey("barrier") || "yes".equals(way.get("area"))) {
+                continue;
+            }
+            List<Node> wayNodes = way.getNodes();
+            for (int i = 0; i < wayNodes.size(); i++) {
+                if (!wayNodes.get(i).equals(node)) {
+                    continue;
+                }
+                if (i > 0) {
+                    Point2D prev = FlatEarth.getLocalCoords(wayNodes.get(i - 1).lat(), wayNodes.get(i - 1).lon(), nodeCoor);
+                    nearestNeighborDistance = Math.min(nearestNeighborDistance, prev.length());
+                }
+                if (i < wayNodes.size() - 1) {
+                    Point2D next = FlatEarth.getLocalCoords(wayNodes.get(i + 1).lat(), wayNodes.get(i + 1).lon(), nodeCoor);
+                    nearestNeighborDistance = Math.min(nearestNeighborDistance, next.length());
+                }
+            }
+        }
+
+        if (Double.isInfinite(nearestNeighborDistance)) {
+            return null;
+        }
+        // The gate is centered on the node, so it may reach half of its width to each side.
+        return 2.0 * nearestNeighborDistance;
     }
 
     private static final List<String> NON_ROAD_FOR_ORIENTATION = Arrays.asList(

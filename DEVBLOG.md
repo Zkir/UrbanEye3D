@@ -2,6 +2,14 @@
 
 ## Version 2.11.0 (Dec 13, 2026) 
 
+## Dec 15, 2026
+
+* Point gates (`barrier=gate`, `lift_gate`, `wicket_gate`) no longer stick out of a short piece of
+  fence or wall. A gate now never reaches further than the neighbouring nodes of the barrier way it
+  belongs to: on a densely mapped or heavily segmented barrier the gate is narrowed to fit, while its
+  height stays as before. The gap cut in the fence matches the narrowed gate, so no wall fragment is
+  left growing through the gate leaves.
+
 ## Dec 12, 2026
 
 * As is well known, there is no such thing as a flying building. Nevertheless, the `building=roof` tag deserves special handling. 

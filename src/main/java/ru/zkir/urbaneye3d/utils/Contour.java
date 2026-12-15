@@ -133,7 +133,9 @@ public class Contour {
 
                         // We want the gap to be ALONG the barrier.
                         // For entrances, we can respect the width tag.
-                        // For gates, we MUST use a fixed width (3.5m) because the 3D models have fixed dimensions.
+                        // For gates, we MUST use a fixed width (3.5m) because the 3D models have fixed dimensions,
+                        // but the gap is still limited by the neighbouring nodes of the way, exactly like the
+                        // gate model itself is limited in Scene.
                         double gapWidth;
                         if (node.hasTag("barrier", "entrance")) {
                             double defaultEntranceWidth = 1.5;
@@ -144,6 +146,18 @@ public class Contour {
                         } else {
                             // barrier=gate or barrier=lift_gate
                             gapWidth = 3.5;
+                        }
+
+                        if (!node.hasTag("barrier", "entrance")) {
+                            // Gates must not reach further than the neighbouring nodes of this way.
+                            if (i > 0) {
+                                Point2D prev = getNodeLocalCoords(way.getNode(i - 1), center);
+                                gapWidth = Math.min(gapWidth, 2.0 * localPos.distance(prev));
+                            }
+                            if (i < way.getNodesCount() - 1) {
+                                Point2D next = getNodeLocalCoords(way.getNode(i + 1), center);
+                                gapWidth = Math.min(gapWidth, 2.0 * localPos.distance(next));
+                            }
                         }
                         
                         double hx = gapWidth / 2.0; 
