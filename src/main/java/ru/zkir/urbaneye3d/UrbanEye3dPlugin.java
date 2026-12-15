@@ -3,13 +3,20 @@ package ru.zkir.urbaneye3d;
 import org.openstreetmap.josm.data.validation.OsmValidator;
 import org.openstreetmap.josm.plugins.Plugin;
 import org.openstreetmap.josm.plugins.PluginInformation;
+import org.openstreetmap.josm.gui.MainApplication;
 import org.openstreetmap.josm.gui.MapFrame;
+import org.openstreetmap.josm.gui.Notification;
 import org.openstreetmap.josm.gui.preferences.PreferenceSetting;
 import ru.zkir.urbaneye3d.josmactions.OpenF4MapAction;
 import ru.zkir.urbaneye3d.josmactions.OpenFelisEditorAction;
 import ru.zkir.urbaneye3d.validator.OverlappingWallsCheck;
 import ru.zkir.urbaneye3d.validator.SpatialConsistencyChecks;
 import ru.zkir.urbaneye3d.validator.TagChecks;
+import org.openstreetmap.josm.tools.Logging;
+
+import javax.swing.JOptionPane;
+
+import static org.openstreetmap.josm.tools.I18n.tr;
 
 /**
  * This is the main class for the 3D Viewer plugin.
@@ -29,6 +36,7 @@ public class UrbanEye3dPlugin extends Plugin {
     public static final double MAX_FOREST_DENSITY = 0.05;  // trees per square meter.
 
     private static boolean f4mapMenuInitialized = false;
+    private static boolean glFailureNotified = false;
 
     public UrbanEye3dPlugin(PluginInformation info) {
         super(info);
@@ -59,21 +67,44 @@ public class UrbanEye3dPlugin extends Plugin {
             dialog = null;
         }
         if (newFrame != null) {
-            dialog = new DialogWindow3D(this);
-            newFrame.addToggleDialog(dialog);
+            // The 3D window creates an OpenGL component, so it is created only once OpenGL is initialized.
+            // whenReady starts that initialization in the background on the first map frame (never on the event
+            // thread: on macOS that can deadlock JOSM, see GLInitializer).
+            GLInitializer.jogl().whenReady(() -> {
+                // The map frame may have been closed or replaced meanwhile.
+                if (MainApplication.getMap() == newFrame && dialog == null) {
+                    attach3DWindow(newFrame);
+                }
+            }, this::onGLInitFailed);
+        }
+    }
 
-            if (!f4mapMenuInitialized) {
-                // Add "Open in F4Map" to the "View" menu
-                OpenF4MapAction openF4MapAction = new OpenF4MapAction();
-                org.openstreetmap.josm.gui.MainApplication.getMenu().viewMenu.add(openF4MapAction);
+    private void attach3DWindow(MapFrame frame) {
+        dialog = new DialogWindow3D(this);
+        frame.addToggleDialog(dialog);
 
-                //Add "Open in Felis Editor" to the "View" menu
-                OpenFelisEditorAction openFelisEditorAction = new OpenFelisEditorAction();
-                org.openstreetmap.josm.gui.MainApplication.getMenu().viewMenu.add(openFelisEditorAction);
+        if (!f4mapMenuInitialized) {
+            // Add "Open in F4Map" to the "View" menu
+            OpenF4MapAction openF4MapAction = new OpenF4MapAction();
+            MainApplication.getMenu().viewMenu.add(openF4MapAction);
 
-                //make record that menu(s) added
-                f4mapMenuInitialized = true;
-            }
+            //Add "Open in Felis Editor" to the "View" menu
+            OpenFelisEditorAction openFelisEditorAction = new OpenFelisEditorAction();
+            MainApplication.getMenu().viewMenu.add(openFelisEditorAction);
+
+            //make record that menu(s) added
+            f4mapMenuInitialized = true;
+        }
+    }
+
+    private void onGLInitFailed(Throwable e) {
+        debugMsg("OpenGL initialization failed: " + e);
+        if (!glFailureNotified) {
+            glFailureNotified = true;
+            Logging.error(e);
+            new Notification(tr("Urban Eye 3D: OpenGL could not be initialized. The 3D window is disabled."))
+                    .setIcon(JOptionPane.WARNING_MESSAGE)
+                    .show();
         }
     }
 }

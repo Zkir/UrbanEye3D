@@ -115,14 +115,16 @@ public class DialogWindow3D extends ToggleDialog
         MainApplication.getLayerManager().addLayerChangeListener(this);
         MainApplication.getLayerManager().addActiveLayerChangeListener(this);
 
-        //it's highly unlikely for layers to exist on this stage, just to be on a safe side
-        // we also add listeners to layers when they are added.
+        // The window is created only after OpenGL is initialized (see GLInitializer), which is usually after
+        // the first layer was added, so existing layers need listeners too; later ones get them in layerAdded().
         for (Layer layer : MainApplication.getLayerManager().getLayers()) {
             layer.addPropertyChangeListener(this);
         }
 
         updateListenedLayer();
         requestSceneUpdate(null);
+        // The edit layer may already exist, so its activation event was missed.
+        downloadIncompleteMultipolygons();
     }
 
     @Override
