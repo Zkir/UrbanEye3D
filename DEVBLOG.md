@@ -1,5 +1,13 @@
 # Development History
 
+## Dec 15, 2026
+
+* **Fixed a hang on macOS.** JOSM could freeze forever at "Rendering data set..." on the first download
+  of a session, when an app that uses macOS Accessibility (window managers, launchers, automation tools)
+  was running. The 3D window now prepares OpenGL in the background when the first map opens and appears
+  a moment after the first download. If OpenGL cannot be initialized (or takes longer than a minute),
+  JOSM keeps working and shows a notification instead of the 3D window.
+
 ## Version 2.11.0 (Dec 13, 2026) 
 
 ## Dec 12, 2026

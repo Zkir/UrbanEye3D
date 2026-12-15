@@ -26,7 +26,11 @@ public class OpenFelisEditorAction extends JosmAction {
 
     @Override
     public void actionPerformed(java.awt.event.ActionEvent e) {
-        var renderer = UrbanEye3dPlugin.get3DWindow().getRenderer3D();
+        var dialog = UrbanEye3dPlugin.get3DWindow();
+        if (dialog == null) {
+            return; // no 3D window yet (OpenGL still initializing, failed, or no map open)
+        }
+        var renderer = dialog.getRenderer3D();
         if (renderer == null || MainApplication.getMap() == null) {
             return;
         }

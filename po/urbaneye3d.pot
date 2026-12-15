@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:36:03+0300\n"
+"POT-Creation-Date: 2026-12-15 17:25:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -30,7 +30,7 @@ msgstr ""
 msgid "Automatically download incomplete multipolygons"
 msgstr ""
 
-#: src/main/java/ru/zkir/urbaneye3d/validator/SpatialConsistencyChecks.java:225
+#: src/main/java/ru/zkir/urbaneye3d/validator/SpatialConsistencyChecks.java:224
 msgid "Building height ({0}m) and calculated part height ({1}m) differ significantly"
 msgstr ""
 
@@ -110,7 +110,7 @@ msgstr ""
 msgid "Number of MSAA samples for smoother edges. 0 means disabled. Higher values improve quality but may reduce performance. Changes require JOSM restart."
 msgstr ""
 
-#: src/main/java/ru/zkir/urbaneye3d/Renderer3D.java:499
+#: src/main/java/ru/zkir/urbaneye3d/Renderer3D.java:498
 msgid "Objects: {0}, Faces: {1}, Avg frame time: {2} ms"
 msgstr ""
 
@@ -185,18 +185,22 @@ msgstr ""
 
 #: src/main/java/ru/zkir/urbaneye3d/DialogWindow3D.java:57
 #: src/main/java/ru/zkir/urbaneye3d/DialogWindow3D.java:60
-#: src/main/java/ru/zkir/urbaneye3d/UrbanEye3dPreferences.java:153
+#: src/main/java/ru/zkir/urbaneye3d/UrbanEye3dPreferences.java:152
 msgid "Urban Eye 3D"
+msgstr ""
+
+#: src/main/java/ru/zkir/urbaneye3d/UrbanEye3dPlugin.java:89
+msgid "Urban Eye 3D: OpenGL could not be initialized. The 3D window is disabled."
 msgstr ""
 
 #: src/main/java/ru/zkir/urbaneye3d/josmactions/OpenF4MapAction.java:21
 msgid "UrbanEye3D: Open in F4 Map"
 msgstr ""
 
-#: src/main/java/ru/zkir/urbaneye3d/josmactions/ResetCameraAction.java:18
-#: src/main/java/ru/zkir/urbaneye3d/josmactions/ToggleFakeAOAction.java:16
-#: src/main/java/ru/zkir/urbaneye3d/josmactions/ToggleSatelliteAction.java:18
 #: src/main/java/ru/zkir/urbaneye3d/josmactions/ToggleWireframeAction.java:18
+#: src/main/java/ru/zkir/urbaneye3d/josmactions/ToggleSatelliteAction.java:18
+#: src/main/java/ru/zkir/urbaneye3d/josmactions/ToggleFakeAOAction.java:16
+#: src/main/java/ru/zkir/urbaneye3d/josmactions/ResetCameraAction.java:18
 msgid "UrbanEye3D: {0}"
 msgstr ""
 
