@@ -8,6 +8,9 @@
   models follow the `direction` tag, and can be resized and recoloured. <br />
   ![artwork_statue.png](docs/images/model_previews/artwork_statue.png)
   ![artwork_statue.png](docs/images/model_previews/artwork_equestrian_statue.png)
+* Statues are recoloured correctly now. The `colour` tag paints the figure, the horse or the sculpture
+  itself, while the pedestal stays stone-grey. Before, the tag was ignored for statues tagged
+  `historic=memorial`, and where it did work it could paint the pedestal instead of the artwork.
 
 ## Dec 15, 2026
 

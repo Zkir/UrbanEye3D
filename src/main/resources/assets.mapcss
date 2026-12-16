@@ -298,6 +298,7 @@ node[traffic_calming=table] {
     model: "/models/memorial_statue.obj";
     rotatable: true;
     scalable: true;
+	colorable: true;
 }
 
 *[historic=monument][memorial=statue][statue=equestrian],
@@ -305,6 +306,7 @@ node[traffic_calming=table] {
     model: "/models/memorial_equestrian_statue.obj";
     rotatable: true;
     scalable: true;
+	colorable: true;
 }
 
 *[historic=memorial][memorial=stone] {

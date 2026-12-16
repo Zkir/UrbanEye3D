@@ -5,6 +5,7 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -17,6 +18,9 @@ public class ObjImporter {
 
     /**
      * A simple data structure to hold the raw data from an OBJ file.
+     * Materials keep the order in which they are declared in the MTL file: the first material is the
+     * one the plugin repaints for "colorable" models, so the order is meaningful and must not depend
+     * on hashing.
      */
     private static class ModelData {
         public final List<Point3D> vertices = new ArrayList<>();
@@ -24,7 +28,7 @@ public class ObjImporter {
         public final List<int[]> faces = new ArrayList<>();
         public final List<int[]> faceUVs = new ArrayList<>();
         public final List<String> faceMaterials = new ArrayList<>();
-        public final Map<String, MaterialInfo> materials = new HashMap<>();
+        public final Map<String, MaterialInfo> materials = new LinkedHashMap<>();
         public String textureName;
     }
 
@@ -39,7 +43,7 @@ public class ObjImporter {
     }
 
     private Map<String, MaterialInfo> parseMtlFile(String mtlPath) throws IOException {
-        Map<String, MaterialInfo> materials = new HashMap<>();
+        Map<String, MaterialInfo> materials = new LinkedHashMap<>();
         String currentMtlName = null;
         float currentR = 1.0f, currentG = 1.0f, currentB = 1.0f;
         float currentAlpha = 1.0f;
