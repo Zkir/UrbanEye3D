@@ -1,7 +1,9 @@
 package ru.zkir.urbaneye3d.utils;
 
 import com.drew.lang.annotations.NotNull;
+import org.openstreetmap.josm.data.osm.Node;
 import org.openstreetmap.josm.data.osm.OsmPrimitive;
+import org.openstreetmap.josm.data.osm.Way;
 import ru.zkir.urbaneye3d.Materials;
 
 import java.awt.*;
@@ -168,6 +170,26 @@ public class OsmDataWasher {
         } catch (NumberFormatException e) {
             return null;
         }
+    }
+
+    /**
+     * Width of a road that a point object (a gate, for example) stands on, if it is mapped.
+     * Only parent ways of the node are checked, and the widest road wins, because a gate
+     * spanning several carriageways must not be narrower than any of them.
+     * Returns null if the node is not on a road or the road has no usable width tag.
+     */
+    public static Double getParentRoadWidth(Node node) {
+        double widest = 0;
+        for (Way way : node.getParentWays()) {
+            if (!way.hasKey("highway")) {
+                continue;
+            }
+            double width = getTagD("width", way, 0.0);
+            if (width > widest) {
+                widest = width;
+            }
+        }
+        return widest > 0 ? widest : null;
     }
 
     @NotNull

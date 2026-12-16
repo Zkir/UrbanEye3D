@@ -89,16 +89,20 @@ public class MapCSSTest {
         // 2. Validate that all referenced resources exist
         List<String> resourcePaths = new ArrayList<>();
 
+        // Commented out rules are not references, and the path examples in the file header are not
+        // references either. Only the active style is checked.
+        String activeContent = content.replaceAll("(?s)/\\*.*?\\*/", "");
+
         // Find paths in url("...")
         Pattern urlPattern = Pattern.compile("url\\s*\\((['\"]?)(.*?)\\1\\)");
-        java.util.regex.Matcher urlMatcher = urlPattern.matcher(content);
+        java.util.regex.Matcher urlMatcher = urlPattern.matcher(activeContent);
         while (urlMatcher.find()) {
             resourcePaths.add(urlMatcher.group(2));
         }
 
         // Find paths in fill-image: "..."; image: "..."; icon-image: "..."
         Pattern imagePattern = Pattern.compile("(?:repeat-image|fill-image|icon-image|image)\\s*:\\s*['\"]([^'\"]*?)['\"]");
-        java.util.regex.Matcher imageMatcher = imagePattern.matcher(content);
+        java.util.regex.Matcher imageMatcher = imagePattern.matcher(activeContent);
         while (imageMatcher.find()) {
             resourcePaths.add(imageMatcher.group(1));
         }

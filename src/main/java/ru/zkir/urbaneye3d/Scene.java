@@ -440,6 +440,7 @@ public class Scene {
                 // Check if rotation is allowed or automatic orientation is requested
                 Double direction = null;
                 Double spanLimit = null;
+                Double roadWidth = null;
                 Double translationZ = OsmDataWasher.getTagD("min_height", nodeEnriched, 0);
                 if (isRotatable) { //rotatable means that direction tag is defined for this object
                     if (node.hasKey("direction")) {
@@ -493,6 +494,10 @@ public class Scene {
                                 direction = calculateOrientationByParent((Node)node, way -> way.hasKey("highway"), false);
                             }
                         }
+                        // A gate spans a road, so a mapped road width is the width of the gate.
+                        // It is asked even when the gate is aligned along a barrier, because the usual
+                        // case is exactly a gate in a fence across a road.
+                        roadWidth = OsmDataWasher.getParentRoadWidth((Node) node);
                     }
 
                     // Automatic orientation if direction is missing and snap_to_roads is enabled
@@ -506,15 +511,21 @@ public class Scene {
                     }
                 }
 
-                // Width of a point gate is limited by the barrier way it belongs to.
-                // The model spans its local X axis, so it is squeezed along X only, keeping the height.
-                if (spanLimit != null) {
-                    double modelWidth = mesh.getMaxBounds().x - mesh.getMinBounds().x;
-                    if (modelWidth > spanLimit && modelWidth > 1e-6) {
+                // Width of a point gate comes from the road it spans, otherwise it is the width of the
+                // model. The barrier way only puts an upper limit on it: a gate must not reach further
+                // than the neighbouring nodes of the way, but it is never stretched to them.
+                // The model spans its local X axis, so it is resized along X only, keeping the height.
+                double modelWidth = mesh.getMaxBounds().x - mesh.getMinBounds().x;
+                if (modelWidth > 1e-6) {
+                    double wantedWidth = roadWidth != null ? roadWidth : modelWidth;
+                    if (spanLimit != null) {
+                        wantedWidth = Math.min(wantedWidth, spanLimit);
+                    }
+                    if (Math.abs(modelWidth - wantedWidth) > 1e-6) {
                         if (instanceMesh == mesh) {
                             instanceMesh = mesh.clone();
                         }
-                        instanceMesh.scale(spanLimit / modelWidth, 1.0, 1.0);
+                        instanceMesh.scale(wantedWidth / modelWidth, 1.0, 1.0);
                     }
                 }
 

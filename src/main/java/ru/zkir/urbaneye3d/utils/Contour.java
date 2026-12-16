@@ -149,6 +149,12 @@ public class Contour {
                         }
 
                         if (!node.hasTag("barrier", "entrance")) {
+                            // A gate that spans a road inherits the mapped road width, and the hole in the
+                            // barrier has to follow it, otherwise the wall would grow through the gate.
+                            Double roadWidth = OsmDataWasher.getParentRoadWidth(node);
+                            if (roadWidth != null) {
+                                gapWidth = Math.min(gapWidth, roadWidth);
+                            }
                             // Gates must not reach further than the neighbouring nodes of this way.
                             if (i > 0) {
                                 Point2D prev = getNodeLocalCoords(way.getNode(i - 1), center);
