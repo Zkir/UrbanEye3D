@@ -324,9 +324,10 @@
   </node>
   <node id='-7130922' action='modify' visible='true' lat='55.05074209511' lon='37.04342575883'>
     <tag k='artwork_type' v='statue' />
+    <tag k='direction' v='180' />
     <tag k='tourism' v='artwork' />
   </node>
-  <node id='-7130923' action='modify' visible='true' lat='55.05074141057' lon='37.04347296044'>
+  <node id='-7130923' action='modify' visible='true' lat='55.05073969921' lon='37.04349476878'>
     <tag k='artwork_type' v='sculpture' />
     <tag k='tourism' v='artwork' />
   </node>
@@ -640,6 +641,12 @@
   <node id='-10563883' action='modify' visible='true' lat='55.05788131055' lon='37.04324717333' />
   <node id='-10563886' action='modify' visible='true' lat='55.05786038955' lon='37.04309922907' />
   <node id='-10563887' action='modify' visible='true' lat='55.05784873395' lon='37.04301680569' />
+  <node id='-10580675' action='modify' visible='true' lat='55.05074089699' lon='37.04346130971'>
+    <tag k='artwork_type' v='statue' />
+    <tag k='direction' v='180' />
+    <tag k='statue' v='equestrian' />
+    <tag k='tourism' v='artwork' />
+  </node>
   <way id='-15212' action='modify' visible='true'>
     <nd ref='-7130748' />
     <nd ref='-7130749' />

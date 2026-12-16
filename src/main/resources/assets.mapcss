@@ -266,7 +266,26 @@ node[traffic_calming=table] {
     orientation: align_with_parent;
 }
 
-/* Memorial */
+/* Artworks */
+*[tourism=artwork][artwork_type=statue],
+*[tourism=artwork][artwork_type=sculpture],
+*[tourism=artwork][artwork_type=installation] {
+    model: "/models/sculpture_abstract_spiral.obj";
+    rotatable: true;
+    scalable: true;
+	colorable: true;
+}
+
+/* we do not have particular tag for a human figure yet */
+*[tourism=artwork][artwork_type=statue][!statue] {
+    model: "/models/artwork_statue.obj"; 
+}
+
+*[tourism=artwork][artwork_type=statue][statue=equestrian]{
+    model: "/models/artwork_equestrian_statue.obj"; 
+}
+
+/* Memorials */
 *[historic=memorial][!memorial],
 *[historic=memorial][memorial=bust] {
     model: "/models/memorial_bust.obj";
@@ -321,16 +340,6 @@ node[traffic_calming=table] {
 }
 
 *[historic=memorial][memorial=sculpture] {
-    model: "/models/sculpture_abstract_spiral.obj";
-    rotatable: true;
-    scalable: true;
-	colorable: true;
-}
-
-/* Artwork */
-*[tourism=artwork][artwork_type=statue], 
-*[tourism=artwork][artwork_type=sculpture],
-*[tourism=artwork][artwork_type=installation] {
     model: "/models/sculpture_abstract_spiral.obj";
     rotatable: true;
     scalable: true;

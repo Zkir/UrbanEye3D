@@ -5,6 +5,8 @@ Model previews are rendered by `ModelPreviewTest` into `docs/images/model_previe
 
 | Preview | Resource Path | Details | Attribution/Source | License |
 |---|---|---|---|---|
+| <img src="images/model_previews/artwork_equestrian_statue.png" width="96" alt="preview"> | `/models/artwork_equestrian_statue.obj` | 118&nbsp;faces | Zkir/Deepseek, UrbanEye3D own work | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| <img src="images/model_previews/artwork_statue.png" width="96" alt="preview"> | `/models/artwork_statue.obj` | 60&nbsp;faces | Zkir/Deepseek, UrbanEye3D own work | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | <img src="images/model_previews/barrier_block.png" width="96" alt="preview"> | `/models/barrier_block.obj` | 105&nbsp;faces | Zkir/Gemini, UrbanEye3D own work | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | <img src="images/model_previews/barrier_bollard.png" width="96" alt="preview"> | `/models/barrier_bollard.obj` | 35&nbsp;faces | Zkir/Gemini, UrbanEye3D own work | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | <img src="images/model_previews/barrier_gate.png" width="96" alt="preview"> | `/models/barrier_gate.obj` | 22&nbsp;faces | Zkir, UrbanEye3D own work | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |

@@ -1,6 +1,13 @@
 # Development History
 
-## Version 2.11.0 (Dec 13, 2026) 
+## Dec 16, 2026
+
+* Rendering of `tourism=artwork` improved. A statue (`artwork_type=statue`) is now rendered as a human figure, and
+  one tagged `statue=equestrian` as a rider on a horse — both without a pedestal, unlike the memorial
+  models, which keep theirs. Sculptures and installations still use the abstract shape. Both new
+  models follow the `direction` tag, and can be resized and recoloured. <br />
+  ![artwork_statue.png](docs/images/model_previews/artwork_statue.png)
+  ![artwork_statue.png](docs/images/model_previews/artwork_equestrian_statue.png)
 
 ## Dec 15, 2026
 
@@ -14,6 +21,8 @@
 * Scrub is scrub now: areas tagged `natural=scrub` are filled with 3D bushes instead of staying flat.
   Like forests, they follow the "Forest density" setting, but the bushes are placed closer to each
   other, because a bush is much smaller than a tree.
+  
+## Version 2.11.0 (Dec 13, 2026)   
 
 ## Dec 12, 2026
 
