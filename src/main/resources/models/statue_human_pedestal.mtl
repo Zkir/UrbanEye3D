@@ -1,4 +1,4 @@
-# UrbanEye3D Memorial Statue Material
+# UrbanEye3D Memorial Statue Material 
 # The first material declared here is the one the plugin repaints for colorable objects,
 # so the figure comes first and the pedestal comes last.
 newmtl bronze

@@ -1,6 +1,6 @@
 # Blender 5.0.1
 # www.blender.org
-mtllib artwork_equestrian_statue.mtl
+mtllib statue_equestrian.mtl
 o equestrian_statue
 v -0.319038 0.000010 0.790786
 v -0.324701 0.000010 -0.770141

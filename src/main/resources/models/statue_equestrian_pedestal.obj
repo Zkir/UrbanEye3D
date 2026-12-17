@@ -1,6 +1,6 @@
-# Blender 5.0.1
+# Blender 5.0.1 
 # www.blender.org
-mtllib memorial_equestrian_statue.mtl
+mtllib statue_equestrian_pedestal.mtl
 o equestrian_statue
 v -0.383278 0.000000 0.855542
 v -0.389456 -0.000000 -0.834382

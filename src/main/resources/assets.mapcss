@@ -278,19 +278,19 @@ node[traffic_calming=table] {
 
 /* we do not have particular tag for a human figure yet */
 *[tourism=artwork][artwork_type=statue][!statue] {
-    model: "/models/artwork_statue.obj"; 
+    model: "/models/statue_human.obj"; 
 }
 
 *[tourism=artwork][artwork_type=statue][statue=equestrian]{
-    model: "/models/artwork_equestrian_statue.obj"; 
+    model: "/models/statue_equestrian.obj"; 
 }
 
 *[tourism=artwork][artwork_type=statue][!statue][support=pedestal] {
-    model: "/models/memorial_statue.obj"; 
+    model: "/models/statue_human_pedestal.obj"; 
 }
 
 *[tourism=artwork][artwork_type=statue][statue=equestrian][support=pedestal]{
-    model: "/models/memorial_equestrian_statue.obj"; 
+    model: "/models/statue_equestrian_pedestal.obj"; 
 }
 
 
@@ -304,7 +304,7 @@ node[traffic_calming=table] {
 
 *[historic=monument][memorial=statue],
 *[historic=memorial][memorial=statue] {
-    model: "/models/memorial_statue.obj";
+    model: "/models/statue_human_pedestal.obj";
     rotatable: true;
     scalable: true;
 	colorable: true;
@@ -313,7 +313,7 @@ node[traffic_calming=table] {
 
 *[historic=monument][memorial=statue][statue=equestrian],
 *[historic=memorial][memorial=statue][statue=equestrian] {
-    model: "/models/memorial_equestrian_statue.obj";
+    model: "/models/statue_equestrian_pedestal.obj";
     rotatable: true;
     scalable: true;
 	colorable: true;
@@ -321,12 +321,12 @@ node[traffic_calming=table] {
 
 *[historic=monument][memorial=statue][support=ground],
 *[historic=memorial][memorial=statue][support=ground] {
-    model: "/models/artwork_statue.obj"; 
+    model: "/models/statue_human.obj"; 
 }
 
 *[historic=monument][memorial=statue][statue=equestrian][support=ground],
 *[historic=memorial][memorial=statue][statue=equestrian][support=ground] {
-    model: "/models/artwork_equestrian_statue.obj"; 
+    model: "/models/statue_equestrian.obj"; 
 }
 
 *[historic=memorial][memorial=stone] {

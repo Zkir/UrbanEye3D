@@ -1,6 +1,6 @@
-# Blender 5.0.1
+# Blender 5.0.1 
 # www.blender.org
-mtllib artwork_statue.mtl
+mtllib statue_human.mtl
 o abstract_figure
 v -0.374671 0.000007 -0.374671
 v 0.374671 0.000007 -0.374671

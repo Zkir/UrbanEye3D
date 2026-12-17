@@ -62,10 +62,10 @@ public class AssetListTest {
         MASTER_ASSET_LIST.put("/models/picnic_table.obj",           new AssetInfo("UrbanEye3D own work", "Zkir/Gemini", "CC0 1.0"));
         MASTER_ASSET_LIST.put("/models/memorial_obelisk.obj",       new AssetInfo("UrbanEye3D own work", "Zkir/Gemini", "CC0 1.0"));
         MASTER_ASSET_LIST.put("/models/memorial_bust.obj",          new AssetInfo("UrbanEye3D own work", "Zkir/Gemini", "CC0 1.0"));
-        MASTER_ASSET_LIST.put("/models/memorial_statue.obj",         new AssetInfo("UrbanEye3D own work", "Zkir/Deepseek", "CC0 1.0"));
-        MASTER_ASSET_LIST.put("/models/memorial_equestrian_statue.obj", new AssetInfo("UrbanEye3D own work", "Zkir/Deepseek", "CC0 1.0"));
-        MASTER_ASSET_LIST.put("/models/artwork_equestrian_statue.obj", new AssetInfo("UrbanEye3D own work", "Zkir/Deepseek", "CC0 1.0"));
-        MASTER_ASSET_LIST.put("/models/artwork_statue.obj",  new AssetInfo("UrbanEye3D own work", "Zkir/Deepseek", "CC0 1.0"));
+        MASTER_ASSET_LIST.put("/models/statue_human_pedestal.obj",  new AssetInfo("UrbanEye3D own work", "Zkir/Deepseek", "CC0 1.0"));
+        MASTER_ASSET_LIST.put("/models/statue_equestrian_pedestal.obj", new AssetInfo("UrbanEye3D own work", "Zkir/Deepseek", "CC0 1.0"));
+        MASTER_ASSET_LIST.put("/models/statue_human.obj",           new AssetInfo("UrbanEye3D own work", "Zkir/Deepseek", "CC0 1.0"));
+        MASTER_ASSET_LIST.put("/models/statue_equestrian.obj",      new AssetInfo("UrbanEye3D own work", "Zkir/Deepseek", "CC0 1.0"));
         MASTER_ASSET_LIST.put("/models/memorial_stone.obj",         new AssetInfo("UrbanEye3D own work", "Zkir/Gemini", "CC0 1.0"));
         MASTER_ASSET_LIST.put("/models/memorial_stele.obj",         new AssetInfo("UrbanEye3D own work", "Zkir/Gemini", "CC0 1.0"));
         MASTER_ASSET_LIST.put("/models/memorial_stele_star.obj",    new AssetInfo("UrbanEye3D own work", "Zkir/Gemini", "CC0 1.0"));

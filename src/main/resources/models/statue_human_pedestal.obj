@@ -1,6 +1,6 @@
-# Blender 5.0.1
+# Blender 5.0.1 
 # www.blender.org
-mtllib memorial_statue.mtl
+mtllib statue_human_pedestal.mtl
 o abstract_figure
 v -0.449605 -0.000000 -0.449605
 v 0.449605 -0.000000 -0.449605
