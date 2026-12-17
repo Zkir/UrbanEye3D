@@ -258,7 +258,7 @@ The plugin visualizes various types of memorials and artworks.
 - A `memorial=statue` gets a human figure on a pedestal; adding `statue=equestrian` selects a rider on a horse instead. 
 - **Support:** `support=ground` draws a statue standing directly on the ground, without a pedestal.
 - The `direction` tag can be used to rotate the memorial.
-- **Colour:** the `colour` tag repaints the figure or the horse; the pedestal keeps its stone colour.
+- **Colour:** the `colour` tag repaints the main body of the memorial — the figure, the horse, the bust or the stone; pedestals and plaques keep their own colour.
 
 ![equestrian statue](images/equestrian_statue.png)
 

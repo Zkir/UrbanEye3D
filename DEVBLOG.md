@@ -7,6 +7,9 @@
   ground by default, and `support=pedestal` adds one. This works for both the human figure and the
   equestrian model, for `historic=memorial`, `historic=monument` and `tourism=artwork` alike, so the
   same two shapes serve statues mapped with or without a base.
+* Busts and memorial stones can be recoloured now. The `colour` tag paints the bust itself and the
+  stone body, while the pedestal under a bust and the plaque on a stone keep their usual colour.
+  Before, both were always drawn in their model colours.
 
 ## Dec 16, 2026
 
