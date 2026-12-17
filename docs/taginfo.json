@@ -1,6 +1,6 @@
 {
   "data_format" : 1,
-  "data_updated" : "20261215T161916Z",
+  "data_updated" : "20261217T010258Z",
   "project" : {
     "name" : "Urban Eye 3D",
     "description" : "JOSM plugin for 3D visualization of buildings",
@@ -1348,6 +1348,14 @@
   }, {
     "key" : "subject:wikidata",
     "description" : "Used to infer flag colour/texture for man_mad=flagpole objects"
+  }, {
+    "key" : "support",
+    "value" : "ground",
+    "description" : "Used to select a statue model without a pedestal."
+  }, {
+    "key" : "support",
+    "value" : "pedestal",
+    "description" : "Used to select a statue model with a pedestal."
   }, {
     "key" : "surface",
     "value" : "dirt",

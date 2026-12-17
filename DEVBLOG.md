@@ -1,5 +1,13 @@
 # Development History
 
+## Dec 17, 2026
+
+* The `support` tag now chooses whether a statue stands on a pedestal. A memorial statue is drawn on
+  a pedestal by default, and `support=ground` takes the pedestal away; an artwork statue stands on the
+  ground by default, and `support=pedestal` adds one. This works for both the human figure and the
+  equestrian model, for `historic=memorial`, `historic=monument` and `tourism=artwork` alike, so the
+  same two shapes serve statues mapped with or without a base.
+
 ## Dec 16, 2026
 
 * Rendering of `tourism=artwork` improved. A statue (`artwork_type=statue`) is now rendered as a human figure, and

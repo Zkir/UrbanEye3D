@@ -285,6 +285,15 @@ node[traffic_calming=table] {
     model: "/models/artwork_equestrian_statue.obj"; 
 }
 
+*[tourism=artwork][artwork_type=statue][!statue][support=pedestal] {
+    model: "/models/memorial_statue.obj"; 
+}
+
+*[tourism=artwork][artwork_type=statue][statue=equestrian][support=pedestal]{
+    model: "/models/memorial_equestrian_statue.obj"; 
+}
+
+
 /* Memorials */
 *[historic=memorial][!memorial],
 *[historic=memorial][memorial=bust] {
@@ -301,12 +310,23 @@ node[traffic_calming=table] {
 	colorable: true;
 }
 
+
 *[historic=monument][memorial=statue][statue=equestrian],
 *[historic=memorial][memorial=statue][statue=equestrian] {
     model: "/models/memorial_equestrian_statue.obj";
     rotatable: true;
     scalable: true;
 	colorable: true;
+}
+
+*[historic=monument][memorial=statue][support=ground],
+*[historic=memorial][memorial=statue][support=ground] {
+    model: "/models/artwork_statue.obj"; 
+}
+
+*[historic=monument][memorial=statue][statue=equestrian][support=ground],
+*[historic=memorial][memorial=statue][statue=equestrian][support=ground] {
+    model: "/models/artwork_equestrian_statue.obj"; 
 }
 
 *[historic=memorial][memorial=stone] {

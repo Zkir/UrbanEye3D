@@ -256,7 +256,9 @@ The plugin visualizes various types of memorials and artworks.
 - `historic=monument`: Recognized as well, but only together with a `memorial=*` subtype; such objects use the same models as memorials.
 - The `memorial=*` tag defines the subtype: `statue`, `sculpture`, `bust`, `stone`, `stele`, `obelisk` or `war_memorial`.
 - A `memorial=statue` gets a human figure on a pedestal; adding `statue=equestrian` selects a rider on a horse instead. 
+- **Support:** `support=ground` draws a statue standing directly on the ground, without a pedestal.
 - The `direction` tag can be used to rotate the memorial.
+- **Colour:** the `colour` tag repaints the figure or the horse; the pedestal keeps its stone colour.
 
 ![equestrian statue](images/equestrian_statue.png)
 
@@ -271,6 +273,9 @@ The plugin visualizes various types of memorials and artworks.
 
 - `tourism=artwork`: Rendered as a 3D model.
 - The `artwork_type=*` tag defines the subtype: `statue`, `sculpture` or `installation`.
+- A `artwork_type=statue` is rendered as a human figure standing on the ground; adding `statue=equestrian` selects a rider on a horse instead.
+- **Support:** `support=pedestal` puts such a statue on a pedestal.
+- **Colour:** the `colour` tag repaints the artwork itself; a pedestal or a base keeps its own colour.
 
 ### Dynamic Scaling
 
