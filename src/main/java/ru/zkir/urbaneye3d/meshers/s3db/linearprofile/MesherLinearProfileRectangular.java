@@ -31,7 +31,7 @@ public class MesherLinearProfileRectangular  { //extends RoofGenerator
            return  null;
         }
 
-        boolean nowalls = (wallHeight <= minHeight); //Note that it's rather just degenerate walls. Triangle wall faces may still be generated
+        boolean nowalls = !building.hasWalls(); //Note that it's rather just degenerate walls. Triangle wall faces may still be generated
 
         // 1. Рассчитать длины сторон
         double[] sideLengths = new double[4];

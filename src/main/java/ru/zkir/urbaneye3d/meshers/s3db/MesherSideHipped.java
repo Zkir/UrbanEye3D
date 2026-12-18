@@ -63,7 +63,7 @@ public class MesherSideHipped extends RoofGenerator {
         }
 
         int wallIdx;
-        if (wallHeight > minHeight) {
+        if (building.hasWalls()) {
             wallIdx = mesh.verts.size();
             for (Point2D p : basePoints) {
                 mesh.verts.add(new Point3D(p.x, p.y, wallHeight));
@@ -102,7 +102,7 @@ public class MesherSideHipped extends RoofGenerator {
         int eave2_idx0 = g2_idx1;
         int eave2_idx1 = g1_idx0;
 
-        if (wallHeight > minHeight) {
+        if (building.hasWalls()) {
             mesh.addWallFace(new int[]{baseIdx + eave1_idx0, baseIdx + eave1_idx1, wallIdx + eave1_idx1, wallIdx + eave1_idx0});
             mesh.addWallFace(new int[]{baseIdx + eave2_idx0, baseIdx + eave2_idx1, wallIdx + eave2_idx1, wallIdx + eave2_idx0});
 

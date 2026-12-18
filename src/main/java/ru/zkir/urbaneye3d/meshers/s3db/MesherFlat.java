@@ -123,7 +123,7 @@ public class MesherFlat extends RoofGenerator{
                 verts.add(new Point3D(p.x, p.y, minHeight));
             }
 
-            if (wallHeight > minHeight) {
+            if (building.hasWalls()) {
                 contourWallTopVertexStartIndices.add(verts.size());
                 for (Point2D p : contour) {
                     verts.add(new Point3D(p.x, p.y, wallHeight));
@@ -145,7 +145,7 @@ public class MesherFlat extends RoofGenerator{
         }
 
         // Create main wall faces (between minHeight and wallHeight)
-        if (wallHeight > minHeight) {
+        if (building.hasWalls()) {
             for (int c = 0; c < contours.size(); c++) {
                 List<Point2D> contour = contours.get(c);
                 int n = contour.size();

@@ -78,7 +78,7 @@ public class MesherHalfHipped extends RoofGenerator {
         }
 
         int wallIdx = baseIdx;
-        if (wallHeight > minHeight) {
+        if (building.hasWalls()) {
             wallIdx = mesh.verts.size();
             for (Point2D pt : p) {
                 mesh.verts.add(new Point3D(pt.x, pt.y, wallHeight));
@@ -102,7 +102,7 @@ public class MesherHalfHipped extends RoofGenerator {
 
         // 6. Create faces
         // Create Walls only if they have height
-        if (wallHeight > minHeight) {
+        if (building.hasWalls()) {
             // Create walls (Quads)
             mesh.addWallFace(new int[]{baseIdx + 0, baseIdx + 1, wallIdx + 1, wallIdx + 0});
             mesh.addWallFace(new int[]{baseIdx + 1, baseIdx + 2, wallIdx + 2, wallIdx + 1});

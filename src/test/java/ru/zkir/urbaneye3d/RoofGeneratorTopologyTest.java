@@ -357,7 +357,7 @@ class RoofGeneratorTopologyTest {
         ArrayList<Point2D> base = createRectangularBase(25, 10);
         for (RoofShapes roof_shape: RoofShapes.values()){
 
-            BuildingRecipe test_building = createTestBuilding(base, roof_shape, 2, 9, 11);
+            BuildingRecipe test_building = createTestBuilding(base, roof_shape, 5.28, 17.34, 22.62);
             Mesh mesh = roof_shape.getMesher().generate(test_building);
             if (SAVE_TEST_RESULTS_TO_FILE) {
                 saveMeshToObj(mesh, TEST_OUTPUT_DIR + "/AllRoofShapesNoWalls/" + roof_shape +".obj");
@@ -371,8 +371,7 @@ class RoofGeneratorTopologyTest {
         ArrayList<Point2D> base = createPentagonalBase();
         for (RoofShapes roof_shape: RoofShapes.values()) {
             //some roofs still do not support arbitrary bases
-            if (roof_shape == RoofShapes.HALF_HIPPED ||
-                   roof_shape == RoofShapes.CROSS_GABLED ){
+            if (roof_shape == RoofShapes.HALF_HIPPED || roof_shape == RoofShapes.CROSS_GABLED ){
                 continue;
             }
             BuildingRecipe test_building = createTestBuilding(base, roof_shape, 0, 5, 11);
@@ -389,11 +388,10 @@ class RoofGeneratorTopologyTest {
         ArrayList<Point2D> base = createPentagonalBase();
         for (RoofShapes roof_shape: RoofShapes.values()) {
             //some roofs still do not support arbitrary base
-            if (roof_shape == RoofShapes.HALF_HIPPED || //roof_shape == RoofShapes.STEPS ||
-                    roof_shape == RoofShapes.MANSARD|| roof_shape == RoofShapes.CROSS_GABLED ){
+            if (roof_shape == RoofShapes.HALF_HIPPED || roof_shape == RoofShapes.CROSS_GABLED ){
                 continue;
             }
-            BuildingRecipe test_building = createTestBuilding(base, roof_shape, 0, 10, 10);
+            BuildingRecipe test_building = createTestBuilding(base, roof_shape, 5.28, 17.34, 22.62);
             Mesh mesh = roof_shape.getMesher().generate(test_building);
             if (SAVE_TEST_RESULTS_TO_FILE) {
                 saveMeshToObj(mesh, TEST_OUTPUT_DIR + "/NonRectangularNoWalls/" + roof_shape +".obj");

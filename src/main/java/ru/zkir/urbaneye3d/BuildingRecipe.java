@@ -125,6 +125,18 @@ public class BuildingRecipe {
         this.hyperboloidMiddleRate = hyperboloidMiddleRate != null ? hyperboloidMiddleRate : this.hyperboloidTopRate;
     }
 
+    /**
+     * Height tags are decimal, so `height - roof:height` can exceed `min_height` by a floating point
+     * glitch only (22.62 - 17.34 = 5.280000000000001 against min_height=5.28). The vertex cache of Mesh
+     * merges such coincident vertices, so a wall layer thinner than this must be treated as absent:
+     * otherwise wall faces reference vertices which were never created.
+     */
+    public static final double WALL_HEIGHT_EPS = 1e-3;
+
+    public boolean hasWalls() {
+        return wallHeight - minHeight > WALL_HEIGHT_EPS;
+    }
+
     public List<Point2D> getContour() {
         return contour.outerRings.isEmpty() ? new ArrayList<>() : contour.outerRings.get(0);
     }

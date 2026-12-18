@@ -2,6 +2,11 @@
 
 ## Version 2.11.1 (Dec 18, 2026)   
 
+### Dec 18, 2026
+
+* Fixed a bug where a building (building part) with degenerate walls (`height` - `min_height` = `roof:height`) could,
+  in certain cases, cause the scene to freeze. Now building parts standing on columns or above a passage always appear as expected.
+
 ### Dec 17, 2026
 
 * The `support` tag now chooses whether a statue stands on a pedestal. A memorial statue is drawn on

@@ -39,7 +39,7 @@ public class MesherCrossGabled extends RoofGenerator{
 
         // 2. Wall top vertices (at the height of the eaves)
         int wallIdx;
-        if (wallHeight > minHeight) {
+        if (building.hasWalls()) {
             wallIdx = mesh.verts.size();
             for (Point2D p : basePoints) {
                 mesh.verts.add(new Point3D(p.x, p.y, wallHeight));
@@ -78,7 +78,7 @@ public class MesherCrossGabled extends RoofGenerator{
         // --- Create Faces ---
 
         // Create Walls only if they have height
-        if (wallHeight > minHeight) {
+        if (building.hasWalls()) {
             // in case of cross_gabled roof all the walls are pentagon
             mesh.addWallFace(new int[]{baseIdx + a_idx, baseIdx + b_idx, wallIdx + b_idx, rab_idx, wallIdx + a_idx});
             mesh.addWallFace(new int[]{baseIdx + b_idx, baseIdx + c_idx, wallIdx + c_idx, rbc_idx, wallIdx + b_idx});

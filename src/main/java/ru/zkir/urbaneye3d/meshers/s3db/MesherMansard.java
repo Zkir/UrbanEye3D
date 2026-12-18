@@ -34,7 +34,7 @@ public class MesherMansard extends RoofGenerator {
 
         // 2. Wall top vertices
         int wallIdx;
-        if (wallHeight > minHeight) {
+        if (building.hasWalls()) {
             wallIdx = verts.size();
             for (Point2D p : basePoints) {
                 verts.add(new Point3D(p.x, p.y, wallHeight));
@@ -104,7 +104,7 @@ public class MesherMansard extends RoofGenerator {
         mesh.addRoofFace(new int[]{insetIdx + g2_idx1, ridge2Idx, insetIdx + g2_idx0});
 
         // --- Create Walls and Bottom ---
-        if (wallHeight > minHeight) {
+        if (building.hasWalls()) {
             for (int i = 0; i < n; i++) {
                 int next = (i + 1) % n;
                 mesh.addWallFace(new int[]{baseIdx + i, baseIdx + next, wallIdx + next, wallIdx + i});

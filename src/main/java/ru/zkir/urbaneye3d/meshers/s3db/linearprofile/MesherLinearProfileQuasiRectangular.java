@@ -97,7 +97,7 @@ public class MesherLinearProfileQuasiRectangular {
         debugMsg("\nDEBUG: RoofProfile.init() entry");
 
         this.building = building;
-        this.noWalls = (building.wallHeight <= building.minHeight);
+        this.noWalls = !building.hasWalls();
 
         polygon = new Polygon(building.getContour());
 

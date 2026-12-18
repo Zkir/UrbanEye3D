@@ -21,6 +21,8 @@ e.g. as a building (part) or a `man_made` feature.
   fit into a fence section.
 * Areas tagged `natural=scrub` are filled with 3D bushes instead of staying flat. They follow the
   "Forest density" setting.
+* Fixed a bug where a building (building part) with degenerate walls (`height` - `min_height` = `roof:height`) could,
+  in certain cases, cause the scene to freeze. Now building parts standing on columns or above a passage, always appear as expected.
 
 ## Under the hood
 

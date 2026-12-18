@@ -92,7 +92,7 @@ public class MesherConicProfile extends RoofGenerator{
         }
 
         // Create walls
-        if (minHeight < wallHeight) { // Only create walls if there's a height difference
+        if (building.hasWalls()) { // Only create walls if there's a height difference
             for (int i = 0; i < n; i++) {
                 mesh.verts.add(new Point3D(basePoints.get(i).x, basePoints.get(i).y, z1));
             }
@@ -118,7 +118,7 @@ public class MesherConicProfile extends RoofGenerator{
         int centreIdx = mesh.verts.size() - 1;
 
         // Create roof faces
-        int indexOffset = (minHeight < wallHeight) ? n : 0; // Adjust offset if walls were created
+        int indexOffset = building.hasWalls() ? n : 0; // Adjust offset if walls were created
 
         for (int j = 0; j < rows - 1; j++) {
             for (int i = 0; i < n - 1; i++) {
