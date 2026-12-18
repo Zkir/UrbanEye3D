@@ -1,6 +1,8 @@
 # Development History
 
-## Dec 17, 2026
+## Version 2.11.1 (Dec 18, 2026)   
+
+### Dec 17, 2026
 
 * The `support` tag now chooses whether a statue stands on a pedestal. A memorial statue is drawn on
   a pedestal by default, and `support=ground` takes the pedestal away; an artwork statue stands on the
@@ -11,19 +13,19 @@
   stone body, while the pedestal under a bust and the plaque on a stone keep their usual colour.
   Before, both were always drawn in their model colours.
 
-## Dec 16, 2026
+### Dec 16, 2026
 
 * Rendering of `tourism=artwork` improved. A statue (`artwork_type=statue`) is now rendered as a human figure, and
   one tagged `statue=equestrian` as a rider on a horse — both without a pedestal, unlike the memorial
   models, which keep theirs. Sculptures and installations still use the abstract shape. Both new
   models follow the `direction` tag, and can be resized and recoloured. <br />
-  ![artwork_statue.png](docs/images/model_previews/artwork_statue.png)
-  ![artwork_statue.png](docs/images/model_previews/artwork_equestrian_statue.png)
+  ![statue_human.png](docs/images/model_previews/statue_human.png)
+  ![statue_equestrian.png](docs/images/model_previews/statue_equestrian.png)
 * Statues are recoloured correctly now. The `colour` tag paints the figure, the horse or the sculpture
   itself, while the pedestal stays stone-grey. Before, the tag was ignored for statues tagged
   `historic=memorial`, and where it did work it could paint the pedestal instead of the artwork.
 
-## Dec 15, 2026
+### Dec 15, 2026
 
 * Point gates (`barrier=gate`, `lift_gate`, `wicket_gate`) no longer stick out of a short piece of
   fence or wall. A gate now never reaches further than the neighbouring nodes of the barrier way it
@@ -38,14 +40,14 @@
   
 ## Version 2.11.0 (Dec 13, 2026)   
 
-## Dec 12, 2026
+### Dec 12, 2026
 
 * As is well known, there is no such thing as a flying building. Nevertheless, the `building=roof` tag deserves special handling. 
 Now, if such a building has no parts, a canopy consisting of a roof supported by pillars is created.
 
 ![building=roof](docs/images/building_roof.png)
 
-## Dec 11, 2026
+### Dec 11, 2026
 
 * Two new memorial models arrived. `memorial=statue` is now rendered as a full figure on a pedestal
   instead of reusing the bust, and a statue tagged `statue=equestrian` gets a dedicated model of a
@@ -56,7 +58,7 @@ Now, if such a building has no parts, a canopy consisting of a roof supported by
   If you know Blender, your help would be very welcome.
 
 
-## Dec 5, 2026
+### Dec 5, 2026
 
 * Selecting objects in the 3D window now works the way it does in the JOSM map. A plain click still
   selects just the clicked object; **Shift+click adds** it to the selection instead of replacing the
@@ -69,13 +71,13 @@ Now, if such a building has no parts, a canopy consisting of a roof supported by
   the seasonal look and per-tree variety are one step away. All 38 species were re-baked with the
   current SeedThree generator.
 
-## Dec 4, 2026
+### Dec 4, 2026
 
 * Tree textures from SeedThree are baked now with realistic light: a low sun with shadows, so
   leaves shade each other: a crown is lit from above, in shade at the base and varied
   across its surface. 
 
-## Dec 3, 2026
+### Dec 3, 2026
 
 * The pipeline that builds the plugin's tree species database works again. Plants of the World Online, which
   was used to validate OSM species name, now refuses scripts behind a bot wall. So this stage of the pipeline 
@@ -83,7 +85,7 @@ Now, if such a building has no parts, a canopy consisting of a roof supported by
   is now downloaded and processed offline. 
 
 
-## Dec 1, 2026
+### Dec 1, 2026
 
 * The species-specific tree textures nearly doubled: from 20 to **38** species. The
   [SeedThree](https://github.com/SkyeShark/SeedThree) library grew a set of European street trees —
