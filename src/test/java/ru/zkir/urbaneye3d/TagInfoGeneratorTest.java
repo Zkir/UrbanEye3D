@@ -134,6 +134,7 @@ public class TagInfoGeneratorTest {
         TAG_DESCRIPTIONS.put("memorial=stone", "A memorial stone or boulder with a plaque, rendered as a 3D model.");
         TAG_DESCRIPTIONS.put("memorial=stele", "A stone stele or vertical slab with carvings, rendered as a 3D model.");
         TAG_DESCRIPTIONS.put("memorial=stolperstein", "A Stolperstein (stumbling stone) memorial, rendered as a small concrete block with a brass top.");
+        TAG_DESCRIPTIONS.put("memorial=eternal_flame", "An eternal flame, rendered as a star-shaped burner with a flame rising out of it.");
         TAG_DESCRIPTIONS.put("fire_hydrant:type=pillar", "Traditional fire hydrant shape. Also the default one.");
         TAG_DESCRIPTIONS.put("fire_hydrant:type=underground", "Underground hydrants are NOT rendered!");
         TAG_DESCRIPTIONS.put("public_transport=platform", "A place where passengers board or alight from public transport. Rendered as a bus stop sign or as a sheltered stop.");

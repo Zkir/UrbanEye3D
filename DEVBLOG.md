@@ -1,6 +1,13 @@
 # Development History
 
-## Version 2.11.1 (Dec 18, 2026)   
+### Dec 19, 2026
+
+* Support for eternal flames (`memorial=eternal_flame`) has been added.  Such an object is drawn as a
+  five-pointed star plate set into the ground with a flame rising out of its centre. The `colour` tag paints the star;
+  the flame keeps its own colours, since it is drawn from a texture. The subtype also works for `historic=monument`. <br />
+  ![eternal flame](docs/images/model_previews/memorial_eternal_flame.png)
+
+## Version 2.11.1 (Dec 18, 2026)
 
 ### Dec 18, 2026
 

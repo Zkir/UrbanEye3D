@@ -370,6 +370,14 @@ node[traffic_calming=table] {
 	colorable: true;
 }
 
+/* Flame rising from a star-shaped burner: the star is the colorable part,
+   the flame quads keep their own texture.  */
+*[historic=monument][memorial=eternal_flame],
+*[historic=memorial][memorial=eternal_flame] {
+    model: "/models/memorial_eternal_flame.obj";
+	colorable: true;
+}
+
 /* Railway */
 node[railway=buffer_stop] {
     model: "/models/railway_buffer_stop.obj";

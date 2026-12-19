@@ -844,6 +844,10 @@
     "description" : "A memorial bust, rendered as a 3D model on a pedestal."
   }, {
     "key" : "memorial",
+    "value" : "eternal_flame",
+    "description" : "An eternal flame, rendered as a star-shaped burner with a flame rising out of it."
+  }, {
+    "key" : "memorial",
     "value" : "obelisk",
     "description" : "A memorial obelisk, rendered as a 3D model."
   }, {

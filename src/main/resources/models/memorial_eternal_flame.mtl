@@ -1,0 +1,35 @@
+# Blender 5.0.1 MTL File: 'None'
+# www.blender.org
+
+# The first material declared here is the one the plugin repaints for colorable objects,
+# so the stone star comes first and the textured flame comes last. Do not rely on the
+# order a 3D editor exports them in.
+newmtl stone
+Ns 10.000005
+Ka 1.000000 1.000000 1.000000
+Kd 0.420000 0.420000 0.430000
+Ks 0.050000 0.050000 0.050000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl metal
+Ns 60.000008
+Ka 1.000000 1.000000 1.000000
+Kd 0.180000 0.170000 0.160000
+Ks 0.350000 0.350000 0.350000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+
+newmtl flame
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 1.000000 0.550000 0.150000
+Ni 1.000000
+d 1.000000
+illum 1
+map_Kd memorial_eternal_flame.png

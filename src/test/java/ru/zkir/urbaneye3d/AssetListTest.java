@@ -71,6 +71,7 @@ public class AssetListTest {
         MASTER_ASSET_LIST.put("/models/memorial_stele_star.obj",    new AssetInfo("UrbanEye3D own work", "Zkir/Gemini", "CC0 1.0"));
         MASTER_ASSET_LIST.put("/models/sculpture_abstract_spiral.obj", new AssetInfo("UrbanEye3D own work", "Zkir/Gemini", "CC0 1.0"));
         MASTER_ASSET_LIST.put("/models/memorial_stolperstein.obj",  new AssetInfo("UrbanEye3D own work", "Zkir/Gemini", "CC0 1.0"));
+        MASTER_ASSET_LIST.put("/models/memorial_eternal_flame.obj",  new AssetInfo("UrbanEye3D own work", "Zkir/Claude", "CC0 1.0"));
         MASTER_ASSET_LIST.put("/models/railway_buffer_stop.obj",    new AssetInfo("UrbanEye3D own work", "Zkir/Gemini", "CC0 1.0"));
         MASTER_ASSET_LIST.put("/models/traffic_bump.obj",           new AssetInfo("UrbanEye3D own work", "Zkir", "CC0 1.0"));
         MASTER_ASSET_LIST.put("/models/traffic_hump.obj",           new AssetInfo("UrbanEye3D own work", "Zkir", "CC0 1.0"));
@@ -97,6 +98,8 @@ public class AssetListTest {
 
         MASTER_ASSET_LIST.put("/textures/bushes/rose_bush.png",
                 new AssetInfo("https://pngtree.com/freepng/blooming-red-rose-bush_19859191.html?sol=downref&id=bef", "Pngtree", "Pngtree Free"));
+        MASTER_ASSET_LIST.put("/models/memorial_eternal_flame.png",
+                new AssetInfo("UrbanEye3D own work", "Zkir/Claude", "CC0 1.0"));
     }
     private static final Map<String, String> LICENSE_URLS = new HashMap<>();
     static {
