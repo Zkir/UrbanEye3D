@@ -24,6 +24,8 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import static ru.zkir.urbaneye3d.RenderableElement.isPrimitiveUnderground;
+import static ru.zkir.urbaneye3d.UrbanEye3dPlugin.DEFAULT_JET_HEIGHT;
+import static ru.zkir.urbaneye3d.UrbanEye3dPlugin.DEFAULT_JET_SPACING;
 import static ru.zkir.urbaneye3d.UrbanEye3dPlugin.DEFAULT_SHRUB_HEIGHT;
 import static ru.zkir.urbaneye3d.UrbanEye3dPlugin.DEFAULT_TREE_HEIGHT;
 import static ru.zkir.urbaneye3d.utils.OsmDataWasher.getTagD;
@@ -649,7 +651,7 @@ public class Scene {
         }
 
         /*
-         * Forests and scrub
+         * Forests, scrub and other polygons filled with point objects
          */
         int forestDensitySetting = Config.getPref().getInt("urbaneye3d.forest-density", 50);
         if (forestDensitySetting > 0) {
@@ -663,6 +665,7 @@ public class Scene {
                 String nodeValue = null;
                 Double minDist = null;
                 Double baseHeight = null;
+                double heightVariance = 0.5; // 0.5 gives 0.75..1.25 of the nominal height
 
                 if (primitive.hasTag("natural", "wood") || primitive.hasTag("landuse", "forest")) {
                     nodeKey =   "natural";
@@ -678,6 +681,15 @@ public class Scene {
                     // bushes are packed at about their own width.
                     minDist =   DEFAULT_SHRUB_HEIGHT / Math.sqrt(densityRatio);
                     baseHeight = DEFAULT_SHRUB_HEIGHT;
+                } else if (primitive.hasTag("amenity", "fountain") && primitive.hasTag("fountain", "splash_pad")) {
+                    nodeKey =   "fountain";
+                    nodeValue = "jet_water";
+                    // A splash pad is designed as a grid of jets, so their distance is the design
+                    // distance and the "forest density" preference must not thin them out.
+                    // The jets are identical by design too: no height variance.
+                    minDist =   DEFAULT_JET_SPACING;
+                    baseHeight = DEFAULT_JET_HEIGHT;
+                    heightVariance = 0;
                 }
                 if  (nodeKey != null) {
 
@@ -714,7 +726,8 @@ public class Scene {
                             LatLon treeOrigin = FlatEarth.fromLocalCoords(p.x, p.y, center);
 
                             // Randomize height slightly. (probably could be a parameter)
-                            double objectHeight = baseHeight * (0.75 + random.nextDouble() / 2); //50% variance
+                            // heightVariance = 0.5 keeps the previous 0.75..1.25 spread, 0 gives the nominal height.
+                            double objectHeight = baseHeight * (1 - heightVariance / 2 + random.nextDouble() * heightVariance);
 
                             // Synthetic tags for the individual tree or bush
                             Map<String, String> treeTags = new HashMap<>(primitive.getInterestingTags());

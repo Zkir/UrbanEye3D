@@ -246,6 +246,15 @@ The correlation between these tags and flag texture/color is determined based on
 - `man_made=water_well`: Rendered as a traditional wooden well with side posts and a gable roof. 
 - If some value for `pump` is present (except 'no'), it is rendered as a standpipe.
 
+### Fountains
+
+- `amenity=fountain`: Rendered as a decorative fountain by default: a round two-tier stone basin with a jet of water in the centre.
+- `amenity=fountain` + `fountain=jet_water`, `fountain=splash_pad` or `natural=water`: Rendered as a water
+  jet about three metres high, without a basin. Such fountains have no stone base of their own, and a
+  fountain mapped as water sits in a pond that is already painted on the ground plane.
+- An area tagged `amenity=fountain` + `fountain=splash_pad` is filled with a grid of such water jets.
+- **Colour:** the `colour` or `material` tag repaints the stone basin (if any); the water jet keeps its own texture.
+
 ## Memorials and Artworks
 
 The plugin visualizes various types of memorials and artworks.

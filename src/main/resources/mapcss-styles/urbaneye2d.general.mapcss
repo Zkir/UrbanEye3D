@@ -329,6 +329,12 @@ area|z13-[natural=mud] {
     z-index: -990;
 }
 
+/* A splash pad is a dry pond with a grid of jets. Its fill is a pale blue, distinctly cooler than
+   the ground (#f1eee8) but still far from real water (#4050C0) and from a pool (#b5d0d0). */
+area|z14-[fountain=splash_pad] {
+    fill-color: #d9e7f4;
+}
+
 area|z10-[natural=land] {
     fill-color: #f2efe9;
     z-index: -999;

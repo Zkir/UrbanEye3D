@@ -293,8 +293,8 @@ class SceneTest {
         expectedByType.put(RenderableElement.ElementSource.BUILDING, 5243); //with polygonal memorials and building=roof generated parts: roofs and columns
         expectedByType.put(RenderableElement.ElementSource.BARRIER, 475);
         expectedByType.put(RenderableElement.ElementSource.MAN_MADE, 1);
-        expectedByType.put(RenderableElement.ElementSource.PREMADE_MODEL, 1133);
-        expectedByType.put(RenderableElement.ElementSource.BILLBOARD, 5562); //including the trees generated inside forests
+        expectedByType.put(RenderableElement.ElementSource.PREMADE_MODEL, 1140);
+        expectedByType.put(RenderableElement.ElementSource.BILLBOARD, 5580); //including the trees generated inside forests
         expectedByType.put(RenderableElement.ElementSource.PROCEDURAL_MODEL, 38);
 
         // Every known kind must match its own number, not just the maps as wholes:

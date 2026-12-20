@@ -49,6 +49,34 @@ Some other wishes:
 	* Implement `butterfly`  roof. Note that the first attempt to implement it has failed. Just a new profile is not enough. Some significant changes are required in MesherLinerProfile to support such 'inverse' geometry.
 
 
+## Scattered objects: generalize the hardcoded "forest" filling
+
+**Current state (code):** In `Scene.calculateUpdate()` polygons are filled with point objects via `PoissonDiskSampler` (seeded by `primitive.getId()`), creating virtual nodes with the same `primitiveId` and synthetic tags/height. The cases are hardcoded:
+- `natural=wood` / `landuse=forest` -> `natural=tree`, spacing derived from `urbaneye3d.forest-density` and `DEFAULT_TREE_HEIGHT`, height randomized (±25%).
+- `natural=scrub` -> `natural=shrub`, spacing derived from `urbaneye3d.forest-density` and `DEFAULT_SHRUB_HEIGHT`, height randomized (±25%).
+- `amenity=fountain` + `fountain=splash_pad` -> `fountain=jet_water`, fixed spacing/height (`DEFAULT_JET_SPACING` / `DEFAULT_JET_HEIGHT`), no density scaling, no height variance.
+
+**Idea:** replace this hardcoded branching with a data-driven rule (e.g. in `assets.mapcss`) that defines what to scatter and the spacing/density, so adding a new scattered type does not require Java changes. `Scene` would only place points; the point object's kind/model would be resolved through the existing `AssetConfig`.
+
+**What the config must contain:** the parameters that `Scene` now hardcodes — the tag/value added to each generated point (`scatter-key` / `scatter-value`), base `scatter-spacing` (m), `scatter-height` (m), `scatter-height-variance` (0.5 = random 0.75..1.25 of base height, 0 = identical points), and `scatter-use-density` (whether spacing is divided by `sqrt(forest-density / 100)`). The billboard/model itself stays in the existing `node[...]` rule of the same file:
+```
+area[natural=wood],
+area[landuse=forest] {
+    new-key: "natural";
+    new-value: "tree";
+    spacing: 3.0;
+    height: 9; 
+    height-variance: 0.5; 
+}
+
+```
+The numbers are the current constants (`DEFAULT_TREE_HEIGHT=9`, `DEFAULT_SHRUB_HEIGHT=1.5`, `DEFAULT_JET_HEIGHT=3`, `DEFAULT_JET_SPACING=1`). 
+
+**Open points:**
+- Per-object spacing/density in data (explicit distance and/or density), and how it interacts with the global "Forest density" preference.
+- Stable layout when a polygon is edited or spacing changes (seed is currently the primitive id).
+- Reuse the normal node-rendering path for generated points (TODO in `Scene.calculateUpdate()`). The scatter code now synthesizes tags and resolves the billboard/size/renderable itself; instead it could create virtual nodes and feed them through the same point-object processing used for real nodes above.
+
 ## Plan for Screen-Space Ambient Occlusion (SSAO) Implementation
 
 Implementing SSAO requires a shift from the immediate-mode rendering pipeline to a modern, shader-based, multi-pass approach.

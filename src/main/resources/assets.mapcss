@@ -193,6 +193,22 @@ node[man_made=water_well][pump][pump!=no] {
 	colorable: true;
 }
 
+/* Fountain: the stone basins are colorable, the water jets keep their texture. */
+*[amenity=fountain][fountain!=jet_water][fountain!=splash_pad][natural!=water] {
+    model: "/models/fountain.obj";
+	colorable: true;
+}
+
+/* A fountain mapped as water gets just the jet: the pond and its surface are painted
+   by the ground style, so a stone basin standing in the middle of it would look wrong. */
+*[amenity=fountain][fountain=jet_water],
+*[amenity=fountain][fountain=splash_pad],
+*[amenity=fountain][natural=water] {
+    billboard: "/models/fountain_jet.png";
+    height: 3;
+    width: 1.0;
+ }
+
 /* Barriers */
 node[barrier=block] {
     model: "/models/barrier_block.obj";

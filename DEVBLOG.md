@@ -1,5 +1,21 @@
 # Development History
 
+### Dec 23, 2026
+
+* A splash pad mapped as an area (`amenity=fountain` + `fountain=splash_pad`) is now shown as a grid of water jets filling the whole area. In the 2D ground style such an area is also painted with a pale blue fill to stand out from the surrounding ground.
+
+### Dec 20, 2026
+
+* Support for fountains (`amenity=fountain`) has been added. A fountain is drawn as a decorative one by default: a round two-tier
+  stone basin with a jet of water rising from the centre. The stone can be recoloured with the `colour`
+  or `material` tags, while the water jet keeps its own texture. <br />
+  ![fountain](docs/images/model_previews/fountain.png) ![fountain jet](src/main/resources/models/fountain_jet.png)
+* A fountain without a stone basin of its own is now drawn as a water jet only, about three metres high.
+  This covers `amenity=fountain` tagged `fountain=jet_water` or `fountain=splash_pad`, and a fountain mapped
+  as water itself (`natural=water`), where the pond and its surface already come from the ground style, so
+  the bare spray is all such a fountain adds to the scene. <br />
+  
+
 ### Dec 19, 2026
 
 * Support for eternal flames (`memorial=eternal_flame`) has been added.  Such an object is drawn as a

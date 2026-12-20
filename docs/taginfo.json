@@ -84,6 +84,10 @@
     "description" : "A drinking water point, rendered as a 3D model (water column)."
   }, {
     "key" : "amenity",
+    "value" : "fountain",
+    "description" : "A fountain that can have cultural, decorational or historical significance or which serves a recreational purpose."
+  }, {
+    "key" : "amenity",
     "value" : "grave_yard",
     "description" : "Used for 2D ground plane rendering"
   }, {
@@ -369,6 +373,14 @@
   }, {
     "key" : "flag:wikidata",
     "description" : "Used to select the proper flag texture."
+  }, {
+    "key" : "fountain",
+    "value" : "jet_water",
+    "description" : "Rendered as a water jet without a stone basin."
+  }, {
+    "key" : "fountain",
+    "value" : "splash_pad",
+    "description" : "Rendered as a water jet without a stone basin."
   }, {
     "key" : "generator:method",
     "value" : "wind_turbine",

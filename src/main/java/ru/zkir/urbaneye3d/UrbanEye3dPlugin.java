@@ -27,6 +27,8 @@ public class UrbanEye3dPlugin extends Plugin {
     public static final boolean INHERIT_HEIGHT_FROM_PARENT = false;
     public static final double DEFAULT_TREE_HEIGHT = 9;
     public static final double DEFAULT_SHRUB_HEIGHT = 1.5;
+    public static final double DEFAULT_JET_HEIGHT = 3;
+    public static final double DEFAULT_JET_SPACING = 1;
     public static final double MAX_FOREST_DENSITY = 0.05;  // trees per square meter.
 
     /**
