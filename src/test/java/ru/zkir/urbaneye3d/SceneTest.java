@@ -21,6 +21,7 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 import ru.zkir.urbaneye3d.utils.FlatEarth;
 import ru.zkir.urbaneye3d.utils.ObjImporter;
@@ -280,14 +281,35 @@ class SceneTest {
         }
 
         // Assert: Verify the outcome
-        //  Exact number of  buildings/objects is not so important.
-        //  We just need to understand how the picture changes.
-        long NumberOfObjects = scene.renderableElements.stream().filter(e -> e.getMesh().textureName == null).count();
-        final int MIN_OBJECTS = 6916;
-        final int MAX_OBJECTS = 6916; //with polygonal memorials and building=roof generated parts: roofs and columns
+        //  The exact numbers are not so important by themselves.
+        //  What matters is that the composition of the scene does not change silently.
+        //  Every "kind" of object is counted separately.
+        Map<RenderableElement.ElementSource, Integer> objectsByType = new TreeMap<>();
+        for (var re : scene.renderableElements) {
+            objectsByType.merge(re.elementSource, 1, Integer::sum);
+        }
 
-        // number of objects should match
-        assertTrue(NumberOfObjects >= MIN_OBJECTS && NumberOfObjects <= MAX_OBJECTS, "Number of objects " + NumberOfObjects + " is NOT in the reasonable range " + MIN_OBJECTS + ".." + MAX_OBJECTS);
+        Map<RenderableElement.ElementSource, Integer> expectedByType = new TreeMap<>();
+        expectedByType.put(RenderableElement.ElementSource.BUILDING, 5240); //with polygonal memorials and building=roof generated parts: roofs and columns
+        expectedByType.put(RenderableElement.ElementSource.BARRIER, 502);
+        expectedByType.put(RenderableElement.ElementSource.MAN_MADE, 1);
+        expectedByType.put(RenderableElement.ElementSource.PREMADE_MODEL, 1132);
+        expectedByType.put(RenderableElement.ElementSource.BILLBOARD, 5560); //including the trees generated inside forests
+        expectedByType.put(RenderableElement.ElementSource.PROCEDURAL_MODEL, 42);
+
+        // Every known kind must match its own number, not just the maps as wholes:
+        // this keeps the message about the changed category specific.
+        for (Map.Entry<RenderableElement.ElementSource, Integer> expected : expectedByType.entrySet()) {
+            assertEquals(expected.getValue(), objectsByType.getOrDefault(expected.getKey(), 0),
+                    "Number of " + expected.getKey() + " objects differs. ");
+        }
+
+        // And the total must be exactly the sum of the numbers above. If Scene starts producing
+        // a kind of element that is not in the list, its own count is not checked, but the totals
+        // stop matching, so a new ElementSource cannot slip into the scene unnoticed.
+        int expectedTotal = expectedByType.values().stream().mapToInt(Integer::intValue).sum();
+        assertEquals(expectedTotal, scene.renderableElements.size(),
+                "Total number of objects is not the sum of the counts by type.");
 
         long NumberOfBuildingPassagesCut =    scene.renderableElements.stream().filter(e -> e.building_passages > 0).count();
         long NumberOfBuildingPassagesFailed = scene.renderableElements.stream().filter(e -> e.building_passages < 0).count();

@@ -377,6 +377,8 @@ public class Scene {
                 }
 
                 Mesh mesh = null;
+                //How the mesh of this object is obtained: see RenderableElement.ElementSource
+                var assetType = RenderableElement.ElementSource.PREMADE_MODEL;
                 if (rule.properties.containsKey("procedure")) {
                     String procedure = rule.properties.get("procedure");
 
@@ -386,6 +388,7 @@ public class Scene {
                         continue;
                     }
                     mesh = generator.generate(nodeEnriched, new SplittableRandom(node.getId()));
+                    assetType = RenderableElement.ElementSource.PROCEDURAL_MODEL;
 
                 } else if (rule.properties.containsKey("model")) {
                     boolean isColorable = "true".equals(rule.properties.get("colorable"));
@@ -430,6 +433,7 @@ public class Scene {
                     }
 
                     mesh = RenderableElement.createBillboard(texturePath, width, height);
+                    assetType = RenderableElement.ElementSource.BILLBOARD;
                 }
 
                 Mesh instanceMesh = mesh;
@@ -555,7 +559,7 @@ public class Scene {
                 }
 
                 RenderableElement element = null;
-                element = RenderableElement.createFromModel(node, node.getBBox().getCenter(), instanceMesh, direction, translationZ);
+                element = RenderableElement.createFromModel(node, node.getBBox().getCenter(), instanceMesh, direction, translationZ, assetType);
 
 
                 if (element != null) {
@@ -738,7 +742,7 @@ public class Scene {
                             // A bush billboard is as wide as it is tall, see the node[natural=shrub] rule
                             double width = isScrub ? baseHeight : baseHeight * 0.9;
                             var mesh =  RenderableElement.createBillboard(texturePath, width, baseHeight);
-                            RenderableElement element = RenderableElement.createFromModel(primitive, treeOrigin, mesh, 0 ,0);
+                            RenderableElement element = RenderableElement.createFromModel(primitive, treeOrigin, mesh, 0 ,0, RenderableElement.ElementSource.BILLBOARD);
                             if (element != null) {
                                 newElements.add(element);
                             }

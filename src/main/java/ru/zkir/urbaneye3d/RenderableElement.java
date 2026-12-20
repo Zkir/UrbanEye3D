@@ -27,15 +27,30 @@ import static ru.zkir.urbaneye3d.utils.OsmDataWasher.getTagStr;
 
 public class RenderableElement {
 
+    /** Types or rather origins of a Renderable element. What it was created from? */
+    public enum ElementSource{
+        /**Mesh generated from a building, a building part, or from the parts of a canopy (roof and columns). */
+        BUILDING,
+        /** Mesh generated from a linear barrier (wall, fence, hedge, city_wall). */
+        BARRIER,
+        /** Mesh generated from the contour and the height tags of a man_made object. */
+        MAN_MADE,
+        /** Mesh loaded from a 3D model file referenced by assets.mapcss. */
+        PREMADE_MODEL,
+        /** Mesh of a textured plate, either from a `billboard` rule or from the forest filler. */
+        BILLBOARD,
+        /** Mesh built by a procedural generator referenced by a `procedure` rule. */
+        PROCEDURAL_MODEL;
+    }
+
     public final PrimitiveId primitiveId;
     public final LatLon origin; // since we do not have stable global Cartesian coordinate system, origin is latlon
     public final double direction; // mesh can be rotated.
     public final double zOffset; //mesh can be shifted up, due to min_height tag.
     private final Mesh mesh;
     public final int building_passages; //number of building passages cut in this element, used mostly for testing.
+    public final ElementSource elementSource;    //how the mesh of this element was obtained. Used mostly for testing.
     public boolean isSelected;
-
-
     public final double physicalArea;
 
     /**
@@ -253,7 +268,7 @@ public class RenderableElement {
         Mesh mesh = composeMesh(buildingRecipe);
         int cuts = cutBuildingPassages(primitive, primitiveOrigin, buildingRecipe, mesh, passages);
 
-        return new RenderableElement(primitive, primitiveOrigin, mesh,0,0, cuts);
+        return new RenderableElement(primitive, primitiveOrigin, mesh,0,0, cuts, ElementSource.BUILDING);
 
     }
 
@@ -367,7 +382,7 @@ public class RenderableElement {
 
         Mesh mesh = composeMesh(buildingRecipe);
 
-        return new RenderableElement(primitive, origin, mesh, 0, 0, 0);
+        return new RenderableElement(primitive, origin, mesh, 0, 0, 0, ElementSource.BARRIER);
     }
 
 
@@ -429,7 +444,7 @@ public class RenderableElement {
 
         Mesh mesh = composeMesh(buildingRecipe);
 
-        return new RenderableElement(primitive, origin, mesh,0, 0, 0);
+        return new RenderableElement(primitive, origin, mesh,0, 0, 0, ElementSource.MAN_MADE);
     }
 
     /**
@@ -459,7 +474,7 @@ public class RenderableElement {
      * Gemini, don't make this constructor public, or else I'll scrap you.
      * DO NOT CREATE OTHER CONSTRUCTORS!
      * */
-    private RenderableElement(OsmPrimitive primitive, LatLon origin, Mesh mesh, double direction, double zOffset, int cuts) {
+    private RenderableElement(OsmPrimitive primitive, LatLon origin, Mesh mesh, double direction, double zOffset, int cuts, ElementSource elementSource) {
         if (primitive.isDeleted()) {
             //this is a strange glitch in JOSM: sometimes deleted relation
             // appears in the list of active objects, but loses all it's members
@@ -473,6 +488,7 @@ public class RenderableElement {
         this.direction=direction;
         this.zOffset = zOffset;
         this.building_passages = cuts;
+        this.elementSource = elementSource;
 
         /*
         // Calculate height from mesh bounds
@@ -516,11 +532,19 @@ public class RenderableElement {
      * @return A new RenderableElement.
      */
     public static RenderableElement createFromModel(OsmPrimitive primitive, LatLon origin, Mesh modelMesh, double direction, double translationZ) {
+        return createFromModel(primitive, origin, modelMesh, direction, translationZ, ElementSource.PREMADE_MODEL);
+    }
+
+    /**
+     * Same as above, but telling which kind of mesh we are placing: a loaded model,
+     * a billboard or a procedurally generated body. The kind is stored in the element.
+     */
+    public static RenderableElement createFromModel(OsmPrimitive primitive, LatLon origin, Mesh modelMesh, double direction, double translationZ, ElementSource elementSource) {
         if (primitive.isDeleted() || primitive.getBBox().getCenter() == null || modelMesh == null) {
             return null;
         }
         // If the mesh has a model-defined texture, we use it.
-        return new RenderableElement(primitive, origin, modelMesh,  direction, translationZ, 0);
+        return new RenderableElement(primitive, origin, modelMesh,  direction, translationZ, 0, elementSource);
     }
 
 
