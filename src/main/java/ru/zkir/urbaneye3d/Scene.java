@@ -659,18 +659,27 @@ public class Scene {
                 if (primitive instanceof Node || !isPrimitiveComplete(primitive)) {
                     continue;
                 }
+                String nodeKey = null;
+                String nodeValue = null;
+                Double minDist = null;
+                Double baseHeight = null;
 
-                boolean isScrub = primitive.hasTag("natural", "scrub");
-
-                if (isScrub || primitive.hasTag("natural", "wood") || primitive.hasTag("landuse", "forest")) {
+                if (primitive.hasTag("natural", "wood") || primitive.hasTag("landuse", "forest")) {
+                    nodeKey =   "natural";
+                    nodeValue = "tree";
                     // Trees and bushes differ in size by a factor of six, so the spacing between the
                     // generated objects must depend on the object size, not on a single tree constant.
-                    // The user requested R = DEFAULT_TREE_HEIGHT / 3.0 at full density for trees;
-                    // bushes are packed at about their own width.
                     // We scale R inversely with the square root of density to maintain uniform coverage.
-                    double minDist = isScrub
-                            ? DEFAULT_SHRUB_HEIGHT / Math.sqrt(densityRatio)
-                            : (DEFAULT_TREE_HEIGHT / 3.0) / Math.sqrt(densityRatio);
+                    minDist =   (DEFAULT_TREE_HEIGHT / 3.0) / Math.sqrt(densityRatio);
+                    baseHeight = DEFAULT_TREE_HEIGHT;
+                } else if  (primitive.hasTag("natural", "scrub")) {
+                    nodeKey =   "natural";
+                    nodeValue = "shrub";
+                    // bushes are packed at about their own width.
+                    minDist =   DEFAULT_SHRUB_HEIGHT / Math.sqrt(densityRatio);
+                    baseHeight = DEFAULT_SHRUB_HEIGHT;
+                }
+                if  (nodeKey != null) {
 
                     Contour forestContour = new Contour(primitive);
                     LatLon center = primitive.getBBox().getCenter();
@@ -689,27 +698,33 @@ public class Scene {
                     for (int i = 0; i < forestGeom.getNumGeometries(); i++) {
                         Polygon forestPolygon = (Polygon) forestGeom.getGeometryN(i);
 
-
                         PreparedGeometry preparedPolygon = PreparedGeometryFactory.prepare(forestPolygon);
                         Envelope envelope = forestPolygon.getEnvelopeInternal();
 
                         List<Point2D> treePoints = PoissonDiskSampler.generatePoints(envelope, minDist, preparedPolygon, random);
 
                         for (Point2D p : treePoints) {
+                            // 1. First of all our virtual nodes for trees should be initialized.
+                            //    Some tags should be cleared (like landuse=forest itself), some could be inherited.
+                            //    Also new key value pair should be assigned, to indicate transition from forest to a tree
+                            // 2. The rest should be the same as in normal process for primitive processing
+                            //    e.g `natural=tree` gets its normal model
+                            //    TODO: use the same code as in the cycle above
+
                             LatLon treeOrigin = FlatEarth.fromLocalCoords(p.x, p.y, center);
 
-                            // Randomize height slightly (bushes keep the nominal shrub height)
-                            double baseHeight = isScrub
-                                    ? DEFAULT_SHRUB_HEIGHT
-                                    : DEFAULT_TREE_HEIGHT * (0.75 + random.nextDouble() / 2); //50% variance
+                            // Randomize height slightly. (probably could be a parameter)
+                            double objectHeight = baseHeight * (0.75 + random.nextDouble() / 2); //50% variance
 
                             // Synthetic tags for the individual tree or bush
                             Map<String, String> treeTags = new HashMap<>(primitive.getInterestingTags());
-                            treeTags.put("natural", isScrub ? "shrub" : "tree");
-                            treeTags.remove("landuse"); // prevent wood/forest from inflating scores
+                            treeTags.remove("landuse");
+                            treeTags.remove("natural");
+                            //  new tags, defining the point object are inserted
+                            treeTags.put(nodeKey, nodeValue);
 
                             // Handle mixed forest
-                            if (!isScrub && "mixed".equals(treeTags.get("leaf_type"))) {
+                            if ("mixed".equals(treeTags.get("leaf_type"))) {
                                 if (random.nextBoolean()) {
                                     treeTags.put("leaf_type", "broadleaved");
                                 } else {
@@ -718,17 +733,14 @@ public class Scene {
                                 //treeTags.remove("leaf_type");
                             }
                             Node dummyNode = new Node();
-                            // Leaf type makes no sense for a shrub: the bush model is chosen by natural=shrub
-                            if (!isScrub && !treeTags.containsKey("leaf_type")) {
+                            if ("tree".equals(treeTags.get("natural"))) {
+                                // this tag enrichment is done for trees only, in the same way as in the normal process for real nodes.
                                 treeTags = TreeSpeciesDatabase.getInstance().enrichTags(treeTags, center, new Random(dummyNode.getId()));
                             }
 
-                            if (!isScrub) {
-                                treeTags.put("height", String.valueOf(baseHeight));
-                            }
+                            treeTags.put("height", String.valueOf(objectHeight));
 
                             // Query AssetConfig to determine the correct texture based on enriched tags
-
                             dummyNode.setKeys(treeTags);
                             AssetRule treeRule = assetConfig.findBestMatch(dummyNode);
                             String texturePath;
@@ -738,10 +750,13 @@ public class Scene {
                                 UrbanEye3dPlugin.debugMsg("Unable to find proper tree model for forest " + primitive.getPrimitiveId() );
                                 continue;// we cannot generate tree without texture.
                             }
+                            double defaultHeight = treeRule.properties.containsKey("height") ? Double.parseDouble(treeRule.properties.get("height")) : 1.0;
+                            double defaultWidth = treeRule.properties.containsKey("width") ? Double.parseDouble(treeRule.properties.get("width")) : 0.9*defaultHeight;
 
-                            // A bush billboard is as wide as it is tall, see the node[natural=shrub] rule
-                            double width = isScrub ? baseHeight : baseHeight * 0.9;
-                            var mesh =  RenderableElement.createBillboard(texturePath, width, baseHeight);
+                            double aspectRatio = defaultWidth/defaultHeight;
+
+                            double width = objectHeight * aspectRatio;
+                            var mesh =  RenderableElement.createBillboard(texturePath, width, objectHeight);
                             RenderableElement element = RenderableElement.createFromModel(primitive, treeOrigin, mesh, 0 ,0, RenderableElement.ElementSource.BILLBOARD);
                             if (element != null) {
                                 newElements.add(element);
