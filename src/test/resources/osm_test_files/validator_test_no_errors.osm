@@ -1,157 +1,191 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <osm version='0.6' generator='JOSM'>
-  <node id='-49825' action='modify' visible='true' lat='55.76355821087' lon='37.59423732567' />
-  <node id='-49826' action='modify' visible='true' lat='55.76392497665' lon='37.59460417366' />
-  <node id='-49827' action='modify' visible='true' lat='55.76392497665' lon='37.59423732567' />
-  <node id='-49828' action='modify' visible='true' lat='55.76355821087' lon='37.59460417366' />
-  <node id='-49829' action='modify' visible='true' lat='55.76355821087' lon='37.59497102165' />
-  <node id='-49830' action='modify' visible='true' lat='55.76355821087' lon='37.59533786964' />
-  <node id='-49831' action='modify' visible='true' lat='55.76392497665' lon='37.59533786964' />
-  <node id='-49832' action='modify' visible='true' lat='55.76392497665' lon='37.59497102165' />
-  <node id='-49833' action='modify' visible='true' lat='55.76355566761' lon='37.59548913625' />
-  <node id='-49834' action='modify' visible='true' lat='55.76355566761' lon='37.59658968022' />
-  <node id='-49835' action='modify' visible='true' lat='55.76392243341' lon='37.59658968022' />
-  <node id='-49836' action='modify' visible='true' lat='55.76392243341' lon='37.59548913625' />
-  <node id='-49837' action='modify' visible='true' lat='55.76342389393' lon='37.59465054176' />
-  <node id='-49838' action='modify' visible='true' lat='55.76341911394' lon='37.59510366603' />
-  <node id='-49839' action='modify' visible='true' lat='55.76317344599' lon='37.59509547874' />
-  <node id='-49840' action='modify' visible='true' lat='55.76317822601' lon='37.59464235448' />
-  <node id='-49841' action='modify' visible='true' lat='55.76451274176' lon='37.59450120049' />
-  <node id='-49842' action='modify' visible='true' lat='55.76420432156' lon='37.59450568994' />
-  <node id='-49843' action='modify' visible='true' lat='55.76420730418' lon='37.59515305779' />
-  <node id='-49844' action='modify' visible='true' lat='55.76451572436' lon='37.59514856835' />
-  <node id='-49866' action='modify' visible='true' lat='55.76451421876' lon='37.59482177937' />
-  <node id='-49915' action='modify' visible='true' lat='55.76420580185' lon='37.59482698222' />
-  <node id='-50036' action='modify' visible='true' lat='55.76288438296' lon='37.59420721471'>
+  <node id='-10626136' action='modify' visible='true' lat='55.76355821087' lon='37.59423732567' />
+  <node id='-10626137' action='modify' visible='true' lat='55.76392497665' lon='37.59460417366' />
+  <node id='-10626138' action='modify' visible='true' lat='55.76392497665' lon='37.59423732567' />
+  <node id='-10626139' action='modify' visible='true' lat='55.76355821087' lon='37.59460417366' />
+  <node id='-10626140' action='modify' visible='true' lat='55.76355821087' lon='37.59497102165' />
+  <node id='-10626141' action='modify' visible='true' lat='55.76355821087' lon='37.59533786964' />
+  <node id='-10626142' action='modify' visible='true' lat='55.76392497665' lon='37.59533786964' />
+  <node id='-10626143' action='modify' visible='true' lat='55.76392497665' lon='37.59497102165' />
+  <node id='-10626144' action='modify' visible='true' lat='55.76355566761' lon='37.59548913625' />
+  <node id='-10626145' action='modify' visible='true' lat='55.76355566761' lon='37.59658968022' />
+  <node id='-10626146' action='modify' visible='true' lat='55.76392243341' lon='37.59658968022' />
+  <node id='-10626147' action='modify' visible='true' lat='55.76392243341' lon='37.59548913625' />
+  <node id='-10626148' action='modify' visible='true' lat='55.76342389393' lon='37.59465054176' />
+  <node id='-10626149' action='modify' visible='true' lat='55.76341911394' lon='37.59510366603' />
+  <node id='-10626150' action='modify' visible='true' lat='55.76317344599' lon='37.59509547874' />
+  <node id='-10626151' action='modify' visible='true' lat='55.76317822601' lon='37.59464235448' />
+  <node id='-10626152' action='modify' visible='true' lat='55.76451274176' lon='37.59450120049' />
+  <node id='-10626153' action='modify' visible='true' lat='55.76420432156' lon='37.59450568994' />
+  <node id='-10626154' action='modify' visible='true' lat='55.76420730418' lon='37.59515305779' />
+  <node id='-10626155' action='modify' visible='true' lat='55.76451572436' lon='37.59514856835' />
+  <node id='-10626156' action='modify' visible='true' lat='55.76451421876' lon='37.59482177937' />
+  <node id='-10626157' action='modify' visible='true' lat='55.76420580185' lon='37.59482698222' />
+  <node id='-10626158' action='modify' visible='true' lat='55.76288438296' lon='37.59420721471'>
     <tag k='natural' v='tree' />
     <tag k='species' v='Acer platanoides' />
   </node>
-  <node id='-50254' action='modify' visible='true' lat='55.76288040855' lon='37.59480060144'>
+  <node id='-10626159' action='modify' visible='true' lat='55.76288040855' lon='37.59480060144'>
     <tag k='natural' v='tree' />
     <tag k='species' v='Acer platanoides &apos;Globosum&apos;' />
   </node>
-  <node id='-50279' action='modify' visible='true' lat='55.76289233179' lon='37.59525976975'>
+  <node id='-10626160' action='modify' visible='true' lat='55.76289233179' lon='37.59525976975'>
     <tag k='natural' v='tree' />
     <tag k='species' v='Platanus x acerifolia' />
   </node>
-  <node id='-50304' action='modify' visible='true' lat='55.76288438296' lon='37.59566753794'>
+  <node id='-10626161' action='modify' visible='true' lat='55.76288438296' lon='37.59566753794'>
     <tag k='natural' v='tree' />
     <tag k='species' v='× Hesperotropsis leylandii' />
   </node>
-  <node id='-52182' action='modify' visible='true' lat='55.76289758745' lon='37.59603983032'>
+  <node id='-10626162' action='modify' visible='true' lat='55.76289758745' lon='37.59603983032'>
     <tag k='description' v='No species is sad, but it&apos;s not an error' />
     <tag k='natural' v='tree' />
   </node>
-  <node id='-52285' action='modify' visible='true' lat='55.76309591872' lon='37.59560623533'>
+  <node id='-10626163' action='modify' visible='true' lat='55.76309591872' lon='37.59560623533'>
     <tag k='genus' v='Pinus' />
     <tag k='natural' v='tree' />
   </node>
-  <node id='-52286' action='modify' visible='true' lat='55.76309591872' lon='37.59660623533'>
+  <node id='-10626164' action='modify' visible='true' lat='55.76309591872' lon='37.59660623533'>
     <tag k='description' v='Botanical validator only learned about trees, so other objects are ignored' />
     <tag k='natural' v='shrub' />
     <tag k='species' v='Unknown species' />
   </node>
-  <node id='-52395' action='modify' visible='true' lat='55.76406122921' lon='37.59461266851'>
+  <node id='-10626165' action='modify' visible='true' lat='55.76406122921' lon='37.59461266851'>
     <tag k='natural' v='tree' />
     <tag k='species' v='Ulmus &apos;Sapporo Autumn Gold&apos;' />
   </node>
-  <node id='-52444' action='modify' visible='true' lat='55.76406122921' lon='37.59528986952'>
+  <node id='-10626166' action='modify' visible='true' lat='55.76406122921' lon='37.59528986952'>
     <tag k='natural' v='tree' />
     <tag k='species' v='Malus &apos;Evereste&apos;' />
   </node>
-  <way id='-14082' action='modify' visible='true' version='1'>
-    <nd ref='-49825' />
-    <nd ref='-49830' />
-    <nd ref='-49831' />
-    <nd ref='-49827' />
-    <nd ref='-49825' />
+  <node id='-10626296' action='modify' visible='true' lat='55.76440459852' lon='37.59559704512' />
+  <node id='-10626315' action='modify' visible='true' lat='55.76423139726' lon='37.5955961155' />
+  <node id='-10626334' action='modify' visible='true' lat='55.76423046859' lon='37.59614276405' />
+  <node id='-10626359' action='modify' visible='true' lat='55.76440366986' lon='37.59614369367' />
+  <node id='-10626610' action='modify' visible='true' lat='55.76440417925' lon='37.59584384692' />
+  <node id='-10626786' action='modify' visible='true' lat='55.76423097798' lon='37.5958429173' />
+  <way id='-16197' action='modify' visible='true' version='1'>
+    <nd ref='-10626136' />
+    <nd ref='-10626141' />
+    <nd ref='-10626142' />
+    <nd ref='-10626138' />
+    <nd ref='-10626136' />
     <tag k='building' v='yes' />
   </way>
-  <way id='-14083' action='modify' visible='true' version='1'>
-    <nd ref='-49825' />
-    <nd ref='-49828' />
-    <nd ref='-49826' />
-    <nd ref='-49827' />
-    <nd ref='-49825' />
+  <way id='-16198' action='modify' visible='true' version='1'>
+    <nd ref='-10626136' />
+    <nd ref='-10626139' />
+    <nd ref='-10626137' />
+    <nd ref='-10626138' />
+    <nd ref='-10626136' />
     <tag k='building:part' v='yes' />
     <tag k='height' v='10' />
     <tag k='roof:orientation' v='across' />
     <tag k='roof:shape' v='gabled' />
   </way>
-  <way id='-14084' action='modify' visible='true' version='1'>
-    <nd ref='-49828' />
-    <nd ref='-49829' />
-    <nd ref='-49832' />
-    <nd ref='-49826' />
-    <nd ref='-49828' />
+  <way id='-16199' action='modify' visible='true' version='1'>
+    <nd ref='-10626139' />
+    <nd ref='-10626140' />
+    <nd ref='-10626143' />
+    <nd ref='-10626137' />
+    <nd ref='-10626139' />
     <tag k='building:part' v='yes' />
     <tag k='height' v='20' />
     <tag k='roof:shape' v='hipped' />
   </way>
-  <way id='-14085' action='modify' visible='true' version='1'>
-    <nd ref='-49829' />
-    <nd ref='-49830' />
-    <nd ref='-49831' />
-    <nd ref='-49832' />
-    <nd ref='-49829' />
+  <way id='-16200' action='modify' visible='true' version='1'>
+    <nd ref='-10626140' />
+    <nd ref='-10626141' />
+    <nd ref='-10626142' />
+    <nd ref='-10626143' />
+    <nd ref='-10626140' />
     <tag k='building:part' v='yes' />
     <tag k='height' v='10' />
     <tag k='roof:orientation' v='across' />
     <tag k='roof:shape' v='gabled' />
   </way>
-  <way id='-14086' action='modify' visible='true'>
-    <nd ref='-49833' />
-    <nd ref='-49834' />
-    <nd ref='-49835' />
-    <nd ref='-49836' />
-    <nd ref='-49833' />
+  <way id='-16201' action='modify' visible='true'>
+    <nd ref='-10626144' />
+    <nd ref='-10626145' />
+    <nd ref='-10626146' />
+    <nd ref='-10626147' />
+    <nd ref='-10626144' />
     <tag k='building' v='yes' />
     <tag k='description' v='Building with no parts is OK.' />
   </way>
-  <way id='-14087' action='modify' visible='true'>
-    <nd ref='-49837' />
-    <nd ref='-49838' />
-    <nd ref='-49839' />
-    <nd ref='-49840' />
-    <nd ref='-49837' />
+  <way id='-16202' action='modify' visible='true'>
+    <nd ref='-10626148' />
+    <nd ref='-10626149' />
+    <nd ref='-10626150' />
+    <nd ref='-10626151' />
+    <nd ref='-10626148' />
     <tag k='building' v='yes' />
     <tag k='description' v='Building with roof:shape=many is OK' />
   </way>
-  <way id='-14110' action='modify' visible='true'>
-    <nd ref='-49866' />
-    <nd ref='-49841' />
-    <nd ref='-49842' />
-    <nd ref='-49915' />
+  <way id='-16203' action='modify' visible='true'>
+    <nd ref='-10626156' />
+    <nd ref='-10626152' />
+    <nd ref='-10626153' />
+    <nd ref='-10626157' />
   </way>
-  <way id='-14202' action='modify' visible='true'>
-    <nd ref='-49915' />
-    <nd ref='-49843' />
-    <nd ref='-49844' />
-    <nd ref='-49866' />
+  <way id='-16204' action='modify' visible='true'>
+    <nd ref='-10626157' />
+    <nd ref='-10626154' />
+    <nd ref='-10626155' />
+    <nd ref='-10626156' />
   </way>
-  <way id='-14209' action='modify' visible='true'>
-    <nd ref='-49866' />
-    <nd ref='-49915' />
+  <way id='-16205' action='modify' visible='true'>
+    <nd ref='-10626156' />
+    <nd ref='-10626157' />
   </way>
-  <relation id='-3008' action='modify' visible='true'>
-    <member type='way' ref='-14110' role='outer' />
-    <member type='way' ref='-14202' role='outer' />
+  <way id='-16226' action='modify' visible='true'>
+    <nd ref='-10626296' />
+    <nd ref='-10626315' />
+    <nd ref='-10626786' />
+    <nd ref='-10626334' />
+    <nd ref='-10626359' />
+    <nd ref='-10626610' />
+    <nd ref='-10626296' />
+    <tag k='building' v='yes' />
+  </way>
+  <way id='-16251' action='modify' visible='true'>
+    <nd ref='-10626296' />
+    <nd ref='-10626610' />
+    <nd ref='-10626786' />
+    <nd ref='-10626315' />
+    <nd ref='-10626296' />
+    <tag k='building:part' v='yes' />
+    <tag k='est_height' v='6' />
+  </way>
+  <way id='-16259' action='modify' visible='true'>
+    <nd ref='-10626359' />
+    <nd ref='-10626334' />
+    <nd ref='-10626786' />
+    <nd ref='-10626610' />
+    <nd ref='-10626359' />
+    <tag k='building:part' v='yes' />
+    <tag k='est_height' v='8' />
+  </way>
+  <relation id='-4391' action='modify' visible='true'>
+    <member type='way' ref='-16203' role='outer' />
+    <member type='way' ref='-16204' role='outer' />
     <tag k='building' v='yes' />
     <tag k='height' v='15' />
     <tag k='type' v='multipolygon' />
   </relation>
-  <relation id='-3009' action='modify' visible='true'>
-    <member type='way' ref='-14209' role='outer' />
-    <member type='way' ref='-14110' role='outer' />
+  <relation id='-4392' action='modify' visible='true'>
+    <member type='way' ref='-16205' role='outer' />
+    <member type='way' ref='-16203' role='outer' />
     <tag k='building:part' v='yes' />
     <tag k='height' v='7' />
     <tag k='roof:direction' v='270' />
     <tag k='roof:shape' v='skillion' />
     <tag k='type' v='multipolygon' />
   </relation>
-  <relation id='-3010' action='modify' visible='true'>
-    <member type='way' ref='-14209' role='outer' />
-    <member type='way' ref='-14202' role='outer' />
+  <relation id='-4393' action='modify' visible='true'>
+    <member type='way' ref='-16205' role='outer' />
+    <member type='way' ref='-16204' role='outer' />
     <tag k='building:part' v='yes' />
     <tag k='height' v='15 m' />
     <tag k='roof:shape' v='gabled' />

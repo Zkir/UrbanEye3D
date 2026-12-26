@@ -1,6 +1,6 @@
 {
   "data_format" : 1,
-  "data_updated" : "20261217T010258Z",
+  "data_updated" : "20261226T013837Z",
   "project" : {
     "name" : "Urban Eye 3D",
     "description" : "JOSM plugin for 3D visualization of buildings",
@@ -339,6 +339,9 @@
     "key" : "emergency",
     "value" : "fire_hydrant",
     "description" : "A fire hydrant, rendered as a 3D model."
+  }, {
+    "key" : "est_height",
+    "description" : "A strange alternative tag for the total height of the building."
   }, {
     "key" : "fire_hydrant:type",
     "value" : "pillar",

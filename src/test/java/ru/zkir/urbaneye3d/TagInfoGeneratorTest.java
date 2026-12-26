@@ -96,6 +96,7 @@ public class TagInfoGeneratorTest {
         TAG_DESCRIPTIONS.put("building:colour", "Specifies the color of the building's walls.");
         TAG_DESCRIPTIONS.put("building:material", "Specifies the material of the building's walls. Used for texturing and shading.");
         TAG_DESCRIPTIONS.put("building:height", "An alternative tag for the total height of the building, including the roof, in meters.");
+        TAG_DESCRIPTIONS.put("est_height", "A strange alternative tag for the total height of the building.");
         TAG_DESCRIPTIONS.put("building:levels", "The number of floors (levels) of a building or a building part. Used to calculate height if not specified explicitly.");
         TAG_DESCRIPTIONS.put("building:min_level", "The number of floors to offset the building from the ground. Used to calculate min_height if not specified explicitly.");
         TAG_DESCRIPTIONS.put("colour", "Specifies the color of the object, especially barrier or man-made.");

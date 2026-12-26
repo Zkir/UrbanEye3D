@@ -134,7 +134,7 @@ public class TagChecks extends Test {
         }
 
         if (p.hasKey("building:part") && !p.get("building:part").equals("no")) {
-            if (!p.hasKey("height") && !p.hasKey("building:levels")) {
+            if (!p.hasKey("height") && !p.hasKey("est_height") && !p.hasKey("building:levels")) {
                 errors.add(TestError.builder(this, Severity.WARNING, NO_HEIGHT_OR_LEVELS_SPECIFIED)
                         .message(tr("Building part without height"))
                         .primitives(p)

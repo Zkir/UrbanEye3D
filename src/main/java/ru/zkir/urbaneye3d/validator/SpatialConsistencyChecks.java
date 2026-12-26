@@ -165,18 +165,25 @@ public class SpatialConsistencyChecks extends Test {
      * It's a simplified version in comparison with what we have is RenderableElement.createBuildingOrPartRecipe()
      * We do not use any default height, because for the purposes of validator it is not needed. */
     private double getPrimitiveHeight(OsmPrimitive p) {
+        //First try: from height tag.
         Double height = OsmDataWasher.getTagD("height", p.getInterestingTags(), null);
         if (height != null) {
-            //First try: from height tag.
             return height;
-        } else {
-            //Second try: from building:levels and roof:levels
-            Double building_levels = OsmDataWasher.getTagD("building:levels", p.getInterestingTags(), null);
-            Double roof_levels = OsmDataWasher.getTagD("roof:levels", p.getInterestingTags(), 0);
-            if (building_levels != null) {
-                return (building_levels + roof_levels) * DEFAULT_LEVEL_HEIGHT;
-            }
         }
+
+        height = OsmDataWasher.getTagD("est_height", p.getInterestingTags(), null);
+        //Second try: from est_height tag.
+        if (height != null) {
+            return height;
+        }
+
+        //Third try: from building:levels and roof:levels
+        Double building_levels = OsmDataWasher.getTagD("building:levels", p.getInterestingTags(), null);
+        Double roof_levels = OsmDataWasher.getTagD("roof:levels", p.getInterestingTags(), 0);
+        if (building_levels != null) {
+            return (building_levels + roof_levels) * DEFAULT_LEVEL_HEIGHT;
+        }
+
         return 0.0; // No height information
     }
 

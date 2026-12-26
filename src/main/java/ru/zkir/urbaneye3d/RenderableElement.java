@@ -60,6 +60,10 @@ public class RenderableElement {
             height = getTagD("building:height", primitiveTags, parentTags);
         }
 
+        if ( height==null ) {
+            height = getTagD("est_height", primitiveTags, parentTags);
+        }
+
         Double levels = getTagD("building:levels", primitiveTags, parentTags);
         Double minHeight = getTagD("min_height", primitiveTags, parentTags);
         Double minLevel = getTagD("building:min_level", primitiveTags, parentTags);
