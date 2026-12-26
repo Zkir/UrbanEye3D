@@ -238,6 +238,7 @@ public class TagInfoGeneratorTest {
         TAG_DESCRIPTIONS.put("man_made=tower",                "Can be rendered as 3D object");
         TAG_DESCRIPTIONS.put("man_made=water_tower",          "Can be rendered as 3D object");
         TAG_DESCRIPTIONS.put("man_made=water_well",           "A water well, rendered as a 3D model.");
+        TAG_DESCRIPTIONS.put("man_made=water_tap",            "A water tap/standpipe, rendered as a 3D water column model.");
         TAG_DESCRIPTIONS.put("pump=no",                       "Used with water wells to trigger a 'traditional' windlass well model.");
         TAG_DESCRIPTIONS.put("man_made=chimney",              "Industrial chimney. Can be rendered as 3D object with frustum or cylinder shape");
         TAG_DESCRIPTIONS.put("man_made=street_cabinet",       "A utility cabinet for street infrastructure (electrical, telecom). Box-like structure respecting width/length/height tags.");

@@ -245,6 +245,7 @@ The correlation between these tags and flag texture/color is determined based on
 
 - `man_made=water_well`: Rendered as a traditional wooden well with side posts and a gable roof. 
 - If some value for `pump` is present (except 'no'), it is rendered as a standpipe.
+- `man_made=water_tap`: Rendered as a water column/standpipe.
 
 ### Fountains
 

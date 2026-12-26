@@ -826,6 +826,10 @@
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "man_made",
+    "value" : "water_tap",
+    "description" : "A water tap/standpipe, rendered as a 3D water column model."
+  }, {
+    "key" : "man_made",
     "value" : "water_tower",
     "description" : "Can be rendered as 3D object"
   }, {

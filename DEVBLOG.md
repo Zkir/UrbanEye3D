@@ -1,5 +1,9 @@
 # Development History
 
+### Dec 26, 2026
+
+* A water tap mapped as `man_made=water_tap` is now shown as a 3D water column, the same model already used for drinking water points and pumped wells.
+
 ### Dec 23, 2026
 
 * A splash pad mapped as an area (`amenity=fountain` + `fountain=splash_pad`) is now shown as a grid of water jets filling the whole area. In the 2D ground style such an area is also painted with a pale blue fill to stand out from the surrounding ground.
