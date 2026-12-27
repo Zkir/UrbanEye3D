@@ -39,7 +39,7 @@ The following tags are used to determine the dimensions of the building:
 
 ### Color and Material
 
-- `building:colour` or `colour`: The color of the building's walls.
+- `building:colour`: The color of the building's walls.
 - `roof:colour`: The color of the roof.
 - `building:material`: The material of the walls. This can influence the default color.
 - `roof:material`: The material of the roof. This can influence the default color.
@@ -194,7 +194,7 @@ Like buildings, these objects obey the `height` and `min_height` tags, and addit
 
 -   Nodes tagged with `amenity=bench` are rendered using a pre-defined 3D model.
 -   The orientation of the bench can be specified using the `direction` tag (in degrees or cardinal points like N, NE, etc.).
--   Currently, the model is rendered with its default colors, and the `colour` tag is not supported for this object.
+-   The `colour` (and `material`) tag sets the colour of the bench.
 
 ### Advertising Columns
 
