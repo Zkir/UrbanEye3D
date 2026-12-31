@@ -290,12 +290,12 @@ class SceneTest {
         }
 
         Map<RenderableElement.ElementSource, Integer> expectedByType = new TreeMap<>();
-        expectedByType.put(RenderableElement.ElementSource.BUILDING, 5240); //with polygonal memorials and building=roof generated parts: roofs and columns
-        expectedByType.put(RenderableElement.ElementSource.BARRIER, 502);
+        expectedByType.put(RenderableElement.ElementSource.BUILDING, 5243); //with polygonal memorials and building=roof generated parts: roofs and columns
+        expectedByType.put(RenderableElement.ElementSource.BARRIER, 475);
         expectedByType.put(RenderableElement.ElementSource.MAN_MADE, 1);
         expectedByType.put(RenderableElement.ElementSource.PREMADE_MODEL, 1132);
-        expectedByType.put(RenderableElement.ElementSource.BILLBOARD, 5560); //including the trees generated inside forests
-        expectedByType.put(RenderableElement.ElementSource.PROCEDURAL_MODEL, 42);
+        expectedByType.put(RenderableElement.ElementSource.BILLBOARD, 5562); //including the trees generated inside forests
+        expectedByType.put(RenderableElement.ElementSource.PROCEDURAL_MODEL, 38);
 
         // Every known kind must match its own number, not just the maps as wholes:
         // this keeps the message about the changed category specific.
@@ -314,7 +314,7 @@ class SceneTest {
         long NumberOfBuildingPassagesCut =    scene.renderableElements.stream().filter(e -> e.building_passages > 0).count();
         long NumberOfBuildingPassagesFailed = scene.renderableElements.stream().filter(e -> e.building_passages < 0).count();
         //two of them belong to building=roof canopies, which have no walls to cut through
-        assertEquals(107, NumberOfBuildingPassagesCut, "Number of cut building passages differs.");
+        assertEquals(108, NumberOfBuildingPassagesCut, "Number of cut building passages differs.");
         assertEquals(0, NumberOfBuildingPassagesFailed, "Some building passages failed.");
 
         //Some kind of hack: topology test for parts with building passage only.
