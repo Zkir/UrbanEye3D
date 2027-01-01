@@ -144,7 +144,6 @@ area|z9-[landuse=farmyard] {
     fill-color: #ddbf92;
 }
 
-area|z9-[landuse=farm],
 area|z9-[landuse=farmland] {
     fill-color: #ead8bd;
 }

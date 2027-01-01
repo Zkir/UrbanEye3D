@@ -1,6 +1,6 @@
 {
   "data_format" : 1,
-  "data_updated" : "20261226T013837Z",
+  "data_updated" : "20270101T160629Z",
   "project" : {
     "name" : "Urban Eye 3D",
     "description" : "JOSM plugin for 3D visualization of buildings",
@@ -582,10 +582,6 @@
   }, {
     "key" : "landuse",
     "value" : "construction",
-    "description" : "Used for 2D ground plane rendering"
-  }, {
-    "key" : "landuse",
-    "value" : "farm",
     "description" : "Used for 2D ground plane rendering"
   }, {
     "key" : "landuse",
