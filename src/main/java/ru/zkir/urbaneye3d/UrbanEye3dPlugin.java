@@ -29,6 +29,12 @@ public class UrbanEye3dPlugin extends Plugin {
     public static final double DEFAULT_SHRUB_HEIGHT = 1.5;
     public static final double MAX_FOREST_DENSITY = 0.05;  // trees per square meter.
 
+    /**
+     * Line separator for the generated Markdown reports. With core.autocrlf=true a report
+     * written with a hardcoded "\n" shows up as modified with an empty diff after each build.
+     */
+    public static final String DOC_LINE_SEPARATOR = System.lineSeparator();
+
     private static boolean f4mapMenuInitialized = false;
 
     public UrbanEye3dPlugin(PluginInformation info) {

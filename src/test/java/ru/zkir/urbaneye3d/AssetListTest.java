@@ -263,6 +263,8 @@ public class AssetListTest {
                     ));
                 });
 
-        Files.write(Paths.get("docs/ASSET-LIST.md"), markdownBuilder.toString().getBytes(StandardCharsets.UTF_8));
+        // Platform line separator, see UrbanEye3dPlugin.DOC_LINE_SEPARATOR.
+        Files.write(Paths.get("docs/ASSET-LIST.md"),
+                markdownBuilder.toString().replace("\n", UrbanEye3dPlugin.DOC_LINE_SEPARATOR).getBytes(StandardCharsets.UTF_8));
     }
 }

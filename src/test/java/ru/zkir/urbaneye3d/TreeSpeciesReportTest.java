@@ -59,6 +59,7 @@ public class TreeSpeciesReportTest {
         }
 
         Files.createDirectories(Paths.get("docs"));
-        Files.write(Paths.get("docs/tree_species.md"), sb.toString().getBytes(StandardCharsets.UTF_8));
+        Files.write(Paths.get("docs/tree_species.md"),
+                sb.toString().replace("\n", UrbanEye3dPlugin.DOC_LINE_SEPARATOR).getBytes(StandardCharsets.UTF_8));
     }
 }

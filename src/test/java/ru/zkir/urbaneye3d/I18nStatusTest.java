@@ -82,7 +82,7 @@ public class I18nStatusTest {
         }
 
         // 5. Write the report file
-        Files.write(reportFile, markdownBuilder.toString().getBytes(StandardCharsets.UTF_8));
+        Files.write(reportFile, markdownBuilder.toString().replace("\n", UrbanEye3dPlugin.DOC_LINE_SEPARATOR).getBytes(StandardCharsets.UTF_8));
         System.out.println("Successfully generated translation status report at: " + reportFile);
     }
 
